@@ -1,9 +1,15 @@
 // components/ChristmasSection.tsx
+"use client"
 import React from "react"
 import Link from "next/link"
 import { ArrowRight, ShieldCheck } from "lucide-react"
+import { Button } from "./ui/button"
+import { useRouter } from "next/navigation"
 
 const ChristmasSection = () => {
+
+  const router = useRouter();
+
   return (
     <section
       id="christmas"
@@ -44,6 +50,13 @@ const ChristmasSection = () => {
                 Ask about the campaign
                 <ArrowRight size={16} className="text-[#D8C18B]" />
               </Link>
+              <Button
+                onClick={()=> router.push("/christmas-campaign")}
+                className="mt-8 inline-flex min-h-[48px] items-center gap-3 rounded-sm bg-[#142943] px-7 py-3.5 text-sm font-bold text-white transition-all duration-300 hover:bg-[#A95F48]"
+              >
+                Ask about the campaign
+                <ArrowRight size={16} className="text-[#D8C18B]" />
+              </Button>
             </div>
 
             {/* Christmas Artwork */}

@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { Gift, Menu, Sparkles, X } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { DEMO_NAV_LINKS, DEMO_ORG } from '../../data/christmasDemoData';
+import Link from 'next/link';
 
 interface DemoNavbarProps {
   onTryEntryClick: () => void;
@@ -37,7 +38,7 @@ export function DemoNavbar({ onTryEntryClick }: DemoNavbarProps) {
       {/* Main Navigation Bar */}
       <header className="relative z-30 border-b border-[#e5dfd2] bg-[#FFFEFA]">
         <div className="mx-auto flex h-[80px] max-w-[1200px] items-center justify-between gap-6 px-4 sm:px-6 lg:px-8">
-          <a
+          <Link
             href="#top"
             onClick={() => setMobileOpen(false)}
             className="inline-flex shrink-0 items-center gap-3 text-[#1A3150] focus-visible:rounded"
@@ -48,7 +49,7 @@ export function DemoNavbar({ onTryEntryClick }: DemoNavbarProps) {
             <span className="font-display text-base font-extrabold tracking-tight text-[#1A3150] whitespace-nowrap sm:text-lg">
               Community Giving Foundation — UK
             </span>
-          </a>
+          </Link>
 
           <button
             type="button"

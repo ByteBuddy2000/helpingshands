@@ -44,12 +44,12 @@ export interface PolicyItem {
 
 export const DEMO_ORG = {
   name: 'Community Giving Foundation — UK',
-  demoBanner: 'EDUCATIONAL DEMO · MOCK DATA ONLY · NO REAL SUBMISSIONS OR PAYMENTS',
+  demoBanner: '🎄✨🎁 The season of gifts, glamour & exciting surprises is here! Entries open 1st December, close 23rd December, with the grand draw on 24th December. Let the magic begin! ❤️🥂',
   theme: 'Sharing Love, Hope and Happiness This Christmas',
   campaignTitle: 'Christmas Giveaway 2026',
   year: '2026',
   email: 'hello@communitygiving.example',
-  location: 'United Kingdom (Illustrative Demo)',
+  location: 'United Kingdom',
   heroImage: '/src/assets/images/christmas_hero_banner_1795684559790.jpg',
   heroImageAlt:
     'Community members gathered inside a sunlit British town hall decorated with evergreen garlands, golden lights, and seasonal hampers',

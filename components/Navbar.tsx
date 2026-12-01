@@ -1,9 +1,10 @@
 "use client"
 import { useState } from "react"
-import { ArrowRight, MapPin, Menu, X } from "lucide-react"
+import { ArrowRight, MapPin, Menu, Sparkles, X } from "lucide-react"
 import { BRAND_CONTACT, InfoModalKey, NAV_ITEMS } from "../data/aboutData"
 import Image from "next/image"
 import Link from "next/link"
+import { DEMO_ORG } from "@/data/christmasDemoData"
 
 interface NavbarProps {
   onOpenInfo: (key: InfoModalKey) => void
@@ -36,13 +37,25 @@ export function Navbar({ onOpenInfo, onContactClick }: NavbarProps) {
   return (
     <div id="top">
       {/* Preserved Top Strip */}
-      <div className="hidden bg-[#162842] text-[#DBCEAC]">
-        <div className="mx-auto flex min-h-[34px] max-w-[1200px] items-center justify-between px-4 text-[10px] font-bold tracking-[0.15em] sm:px-6 lg:px-8">
-          <span>{BRAND_CONTACT.tagline}</span>
-          <span className="inline-flex items-center gap-1.5 tracking-[0.08em]">
-            <MapPin className="h-3.5 w-3.5 text-[#C6B993]" aria-hidden="true" />
-            <span>{BRAND_CONTACT.location}</span>
-          </span>
+      {/* Educational Demo Marquee Banner */}
+      <div className="overflow-hidden bg-[#162842] text-[#DBCEAC]">
+        <div className="flex min-h-[34px] items-center">
+          <div className="animate-marquee flex w-max shrink-0 items-center gap-12 whitespace-nowrap px-4 text-[10px] font-bold tracking-[0.15em]">
+            {[1, 2, 3, 4].map((item) => (
+              <div key={item} className="flex items-center gap-3">
+                <span>{DEMO_ORG.demoBanner}</span>
+
+                <Sparkles
+                  className="h-3.5 w-3.5 text-[#C6B993]"
+                  aria-hidden="true"
+                />
+
+                <span className="tracking-[0.08em] text-[#C6B993]">
+                  {DEMO_ORG.location}
+                </span>
+              </div>
+            ))}
+          </div>
         </div>
       </div>
 
@@ -50,7 +63,7 @@ export function Navbar({ onOpenInfo, onContactClick }: NavbarProps) {
       <header className="relative z-30 border-b border-[#e8e2d5] bg-[#FFFEFA]">
         <div className="mx-auto flex h-[84px] max-w-[1200px] items-center justify-between gap-6 px-4 sm:px-6 lg:px-8">
           <Link
-            href="#top"
+            href="/"
             onClick={() => setMobileOpen(false)}
             className="inline-flex shrink-0 items-center focus-visible:rounded"
             aria-label="Helping Hands Company — UK Branch home"
@@ -92,11 +105,10 @@ export function Navbar({ onOpenInfo, onContactClick }: NavbarProps) {
                   href={item.href}
                   onClick={(e) => handleNavClick(e, item.href, item.sectionKey)}
                   aria-current={isAbout ? "page" : undefined}
-                  className={`shrink-0 border-b-2 py-1 whitespace-nowrap transition-colors duration-150 ${
-                    isAbout
+                  className={`shrink-0 border-b-2 py-1 whitespace-nowrap transition-colors duration-150 ${isAbout
                       ? "border-[#C6B993] text-[#1A3150]"
                       : "border-transparent hover:border-[#C6B993] hover:text-[#1A3150]"
-                  }`}
+                    }`}
                 >
                   {item.label}
                 </a>
@@ -137,11 +149,10 @@ export function Navbar({ onOpenInfo, onContactClick }: NavbarProps) {
                       handleNavClick(e, item.href, item.sectionKey)
                     }
                     aria-current={isAbout ? "page" : undefined}
-                    className={`flex min-h-[44px] items-center rounded px-3 text-sm font-semibold transition-colors ${
-                      isAbout
+                    className={`flex min-h-[44px] items-center rounded px-3 text-sm font-semibold transition-colors ${isAbout
                         ? "bg-[#f5f2eb] text-[#1A3150]"
                         : "text-[#4a5a6f] hover:bg-[#f5f2eb] hover:text-[#1A3150]"
-                    }`}
+                      }`}
                   >
                     {item.label}
                   </a>

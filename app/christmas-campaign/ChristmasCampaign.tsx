@@ -1,16 +1,21 @@
 "use client"
+import { BranchInfoModal } from '@/components/BranchInfoModal';
+import { Navbar } from '@/components/Navbar';
 // import { MotionConfig } from 'framer-motion';
 import { ScrollProgressBar } from '@/components/ScrollReveal';
 import { CampaignIntroAndPrizes } from '@/components/christmas/CampaignIntroAndPrizes';
 import { ChristmasHero } from '@/components/christmas/ChristmasHero';
-import { DemoNavbar } from '@/components/christmas/DemoNavbar';
 import { EventsCarouselSection } from '@/components/christmas/EventsCarouselSection';
 import { GovernanceAndContactSection } from '@/components/christmas/GovernanceAndContactSection';
 import { HowToEnterAndFormSection } from '@/components/christmas/HowToEnterAndFormSection';
 import { TimelineAndEligibilitySection } from '@/components/christmas/TimelineAndEligibilitySection';
+import type { InfoModalKey } from '@/data/aboutData';
 import Link from 'next/link';
+import { useState } from 'react';
 
 export default function ChristmasCampaign() {
+  const [activeInfoKey, setActiveInfoKey] = useState<InfoModalKey | null>(null)
+ 
   const scrollToSection = (selector: string) => {
     const el = document.querySelector(selector);
     if (el) {
@@ -30,8 +35,10 @@ export default function ChristmasCampaign() {
         Skip to main content
       </Link>
 
-      <DemoNavbar onTryEntryClick={() => scrollToSection('#enter')} />
-
+      <Navbar
+        onOpenInfo={(key) => setActiveInfoKey(key)}
+        onContactClick={() => scrollToSection("#contact")}
+      />
       <main id="main-content">
         <ChristmasHero
           onTryForm={() => scrollToSection('#enter')}
@@ -48,6 +55,12 @@ export default function ChristmasCampaign() {
 
         <GovernanceAndContactSection />
       </main>
+
+      <BranchInfoModal
+        activeKey={activeInfoKey}
+        onClose={() => setActiveInfoKey(null)}
+        onProceedToEnquiry={() => scrollToSection('#enter')}
+      />
     </div>
     // </MotionConfig>
   );
