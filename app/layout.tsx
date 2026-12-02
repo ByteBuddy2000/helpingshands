@@ -6,6 +6,7 @@ import SessionWrapper from "@/components/SessionWrapper/SessionWrapper"
 import BrowserProtection from "@/components/Security/BrowserProtection"
 import { TooltipProvider } from "@/components/ui/tooltip"
 import ScrollToTop from "@/components/ScrollToTop"
+import AutomaticPopup from "@/components/AutomaticPopup"
 
 const fontSans = Geist({
   subsets: ["latin"],
@@ -25,7 +26,7 @@ export const metadata = {
     "community support",
     "assistance platform",
   ],
-    
+
   icons: {
     icon: "/logo.png",
   },
@@ -47,9 +48,18 @@ export default function RootLayout({
         <ThemeProvider>
           <TooltipProvider>
             <SessionWrapper>
-              {/* <BrowserProtection /> */}
+              <BrowserProtection />
 
               {children}
+
+
+              <AutomaticPopup
+                images={{
+                  first: "/resources/1000429147.jpg",
+                  second: "/resources/1000429147.jpg",
+                  third: "/resources/1000429147.jpg",
+                }}
+              />
               <ScrollToTop />
             </SessionWrapper>
           </TooltipProvider>

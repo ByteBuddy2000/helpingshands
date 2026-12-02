@@ -20,7 +20,8 @@ export function ApproachSection() {
     <section
       id="approach"
       aria-labelledby="approach-heading"
-      className="bg-[#1A3150] py-16 text-[#FFFEFA] sm:py-22 lg:py-26"
+      className="hidden bg-[#1A3150] py-16 text-[#FFFEFA] sm:py-22 lg:py-26"
+      // className="bg-[#1A3150] py-16 text-[#FFFEFA] sm:py-22 lg:py-26"
     >
       <div className="mx-auto max-w-[1200px] px-4 sm:px-6 lg:px-8">
         <RevealFromBottom distance={32}>
