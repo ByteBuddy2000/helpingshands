@@ -1,109 +1,119 @@
-import { useState } from 'react';
+import { useState } from "react"
 import {
   AlertCircle,
   CheckCircle2,
   RotateCcw,
   ShieldCheck,
   Sparkles,
-} from 'lucide-react';
-import { AnimatePresence, motion } from 'framer-motion';
-import { Button } from '@/components/ui/button';
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import { Checkbox } from '@/components/ui/checkbox';
+} from "lucide-react"
+import { AnimatePresence, motion } from "framer-motion"
+import { Button } from "@/components/ui/button"
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
+import { Checkbox } from "@/components/ui/checkbox"
 // import { Input } from '@/components/ui/input';
-import { Label } from '@/components/ui/label';
+import { Label } from "@/components/ui/label"
 import {
   Select,
   SelectContent,
   SelectItem,
   SelectTrigger,
   SelectValue,
-} from '@/components/ui/select';
-import { HOW_TO_ENTER_STEPS } from '../../data/christmasDemoData';
-import { RevealFromBottom, StaggerGroup, StaggerItem } from '@/components/ScrollReveal';
-import { Input } from '../ui/input';
+} from "@/components/ui/select"
+import { HOW_TO_ENTER_STEPS } from "../../data/christmasDemoData"
+import {
+  RevealFromBottom,
+  StaggerGroup,
+  StaggerItem,
+} from "@/components/ScrollReveal"
+import { Input } from "../ui/input"
 
 interface SimulatedFormState {
-  fullName: string;
-  email: string;
-  country: string;
-  phone: string;
-  isAdult: boolean;
-  oneEntryConfirmed: boolean;
-  termsAccepted: boolean;
+  fullName: string
+  email: string
+  country: string
+  phone: string
+  isAdult: boolean
+  oneEntryConfirmed: boolean
+  termsAccepted: boolean
 }
 
 const INITIAL_FORM: SimulatedFormState = {
-  fullName: '',
-  email: '',
-  country: '',
-  phone: '',
+  fullName: "",
+  email: "",
+  country: "",
+  phone: "",
   isAdult: false,
   oneEntryConfirmed: false,
   termsAccepted: false,
-};
+}
 
 const ELIGIBLE_REGIONS = [
-  'United Kingdom (Demo)',
-  'England (Demo)',
-  'Scotland (Demo)',
-  'Wales (Demo)',
-  'Northern Ireland (Demo)',
-];
+  "United Kingdom (Demo)",
+  "England (Demo)",
+  "Scotland (Demo)",
+  "Wales (Demo)",
+  "Northern Ireland (Demo)",
+]
 
 export function HowToEnterAndFormSection() {
-  const [form, setForm] = useState<SimulatedFormState>(INITIAL_FORM);
-  const [errorMsg, setErrorMsg] = useState<string>('');
-  const [receiptCode, setReceiptCode] = useState<string | null>(null);
+  const [form, setForm] = useState<SimulatedFormState>(INITIAL_FORM)
+  const [errorMsg, setErrorMsg] = useState<string>("")
+  const [receiptCode, setReceiptCode] = useState<string | null>(null)
 
   const fillSampleEntry = () => {
-    setErrorMsg('');
-    setReceiptCode(null);
+    setErrorMsg("")
+    setReceiptCode(null)
     setForm({
-      fullName: 'Alex Taylor (Demo)',
-      email: 'alex.demo@example.com',
-      country: 'United Kingdom (Demo)',
-      phone: '07700 900123 (Sample)',
+      fullName: "Alex Taylor (Demo)",
+      email: "alex.demo@example.com",
+      country: "United Kingdom (Demo)",
+      phone: "07700 900123 (Sample)",
       isAdult: true,
       oneEntryConfirmed: true,
       termsAccepted: true,
-    });
-  };
+    })
+  }
 
   const resetForm = () => {
-    setForm(INITIAL_FORM);
-    setErrorMsg('');
-    setReceiptCode(null);
-  };
+    setForm(INITIAL_FORM)
+    setErrorMsg("")
+    setReceiptCode(null)
+  }
 
   const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
-    e.preventDefault();
-    setErrorMsg('');
+    e.preventDefault()
+    setErrorMsg("")
 
     if (form.fullName.trim().length < 2) {
-      setErrorMsg('Please enter a sample name (at least 2 characters) to test the demo form.');
-      return;
+      setErrorMsg(
+        "Please enter a sample name (at least 2 characters) to test the demo form."
+      )
+      return
     }
 
-    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
     if (!emailRegex.test(form.email.trim())) {
-      setErrorMsg('Please enter a valid sample email format (e.g., alex.demo@example.com).');
-      return;
+      setErrorMsg(
+        "Please enter a valid sample email format (e.g., alex.demo@example.com)."
+      )
+      return
     }
 
     if (!form.country) {
-      setErrorMsg('Please select an illustrative country or UK region.');
-      return;
+      setErrorMsg("Please select an illustrative country or UK region.")
+      return
     }
 
     if (!form.isAdult || !form.oneEntryConfirmed || !form.termsAccepted) {
-      setErrorMsg('Please tick all three simulated confirmation checkboxes before submitting.');
-      return;
+      setErrorMsg(
+        "Please tick all three simulated confirmation checkboxes before submitting."
+      )
+      return
     }
 
-    const randomDigits = Math.floor(1000 + Math.random() * 9000);
-    setReceiptCode(`DEMO-2026-${randomDigits}`);
-  };
+    const randomDigits = Math.floor(1000 + Math.random() * 9000)
+    setReceiptCode(`DEMO-2026-${randomDigits}`)
+  }
 
   return (
     <section
@@ -116,19 +126,22 @@ export function HowToEnterAndFormSection() {
           {/* Left: How to Enter 5-step workflow */}
           <div className="lg:col-span-5">
             <RevealFromBottom distance={32}>
-              <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-[#B66D50]">
+              <p className="text-[11px] font-bold tracking-[0.2em] text-[#B66D50] uppercase">
                 How to Participate · Educational Demo
               </p>
               <h2
                 id="how-to-enter-heading"
-                className="text-balance mt-3 font-display text-[clamp(1.85rem,3vw,2.65rem)] font-extrabold leading-[1.12] tracking-[-0.035em] text-[#1A3150]"
+                className="font-display mt-3 text-[clamp(1.85rem,3vw,2.65rem)] leading-[1.12] font-extrabold tracking-[-0.035em] text-balance text-[#1A3150]"
               >
-                Five transparent steps,{' '}
-                <span className="text-[#8a7040]">zero fees at every stage.</span>
+                Five transparent steps,{" "}
+                <span className="text-[#8a7040]">
+                  zero fees at every stage.
+                </span>
               </h2>
               <p className="mt-4 text-[15px] leading-[1.8] text-[#4a5a6f]">
-                This demonstration models a clear, honest entry experience. Participation requires no
-                purchase, donation, or fee of any kind.
+                This demonstration models a clear, honest entry experience.
+                Participation requires no purchase, donation, or fee of any
+                kind.
               </p>
             </RevealFromBottom>
 
@@ -136,7 +149,7 @@ export function HowToEnterAndFormSection() {
               {HOW_TO_ENTER_STEPS.map((item) => (
                 <StaggerItem key={item.step}>
                   <div className="flex items-start gap-4 rounded-lg border border-[#e5dfd2] bg-[#FEFDFA] p-4">
-                    <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-md bg-[#1A3150] font-display text-xs font-extrabold tabular-nums text-[#C6B993]">
+                    <span className="font-display flex h-9 w-9 shrink-0 items-center justify-center rounded-md bg-[#1A3150] text-xs font-extrabold text-[#C6B993] tabular-nums">
                       {item.step}
                     </span>
                     <div>
@@ -154,25 +167,33 @@ export function HowToEnterAndFormSection() {
 
             <RevealFromBottom distance={24} delay={0.14}>
               <div className="mt-6 flex items-start gap-3 rounded-lg border border-[#C6B993] bg-[#1A3150] p-4 text-xs leading-relaxed text-[#FFFEFA]">
-                <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-[#C6B993]" aria-hidden="true" />
+                <ShieldCheck
+                  className="mt-0.5 h-4 w-4 shrink-0 text-[#C6B993]"
+                  aria-hidden="true"
+                />
                 <p>
-                  <strong className="text-[#C6B993]">Fee-Free Pledge:</strong> There are no entry,
-                  claim, delivery, or processing fees. Never share banking logins or security codes.
+                  <strong className="text-[#C6B993]">Fee-Free Pledge:</strong>{" "}
+                  There are no entry, claim, delivery, or processing fees. Never
+                  share banking logins or security codes.
                 </p>
               </div>
             </RevealFromBottom>
           </div>
 
           {/* Right: Simulated Entry Form */}
-          <RevealFromBottom distance={40} delay={0.08} className="lg:col-span-7">
+          <RevealFromBottom
+            distance={40}
+            delay={0.08}
+            className="lg:col-span-7"
+          >
             <Card className="rounded-xl border border-[#DBCEAC] bg-[#FEFDFA] p-6 text-[#17263d] shadow-md ring-0 sm:p-8">
               <CardHeader className="border-b border-[#e5dfd2] p-0 pb-5">
                 <div className="flex flex-wrap items-center justify-between gap-3">
                   <div>
-                    <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-[#B66D50]">
+                    <p className="text-[11px] font-bold tracking-[0.18em] text-[#B66D50] uppercase">
                       Simulated Entry Form · Demo Only
                     </p>
-                    <CardTitle className="mt-1 font-display text-2xl font-extrabold tracking-[-0.025em] text-[#1A3150]">
+                    <CardTitle className="font-display mt-1 text-2xl font-extrabold tracking-[-0.025em] text-[#1A3150]">
                       Test the Entry Experience
                     </CardTitle>
                   </div>
@@ -183,7 +204,10 @@ export function HowToEnterAndFormSection() {
                     onClick={fillSampleEntry}
                     className="h-9 cursor-pointer gap-1.5 rounded border-[#C6B993] bg-[#f5f2eb] px-3.5 text-xs font-bold text-[#1A3150] hover:bg-[#DBCEAC]/50"
                   >
-                    <Sparkles className="h-3.5 w-3.5 text-[#B66D50]" aria-hidden="true" />
+                    <Sparkles
+                      className="h-3.5 w-3.5 text-[#B66D50]"
+                      aria-hidden="true"
+                    />
                     <span>Fill Sample Demo Entry</span>
                   </Button>
                 </div>
@@ -194,9 +218,11 @@ export function HowToEnterAndFormSection() {
                     aria-hidden="true"
                   />
                   <span>
-                    <strong className="text-[#1A3150]">Do not enter real personal details.</strong>{' '}
-                    This simulated form runs locally in your browser memory—nothing is saved,
-                    transmitted, or billed.
+                    <strong className="text-[#1A3150]">
+                      Do not enter real personal details.
+                    </strong>{" "}
+                    This simulated form runs locally in your browser
+                    memory—nothing is saved, transmitted, or billed.
                   </span>
                 </div>
               </CardHeader>
@@ -218,23 +244,30 @@ export function HowToEnterAndFormSection() {
                           aria-hidden="true"
                         />
                         <div>
-                          <p className="text-xs font-bold uppercase tracking-[0.16em] text-[#8a7040]">
+                          <p className="text-xs font-bold tracking-[0.16em] text-[#8a7040] uppercase">
                             Educational Simulation Complete
                           </p>
-                          <h3 className="mt-1 font-display text-xl font-extrabold text-[#1A3150]">
+                          <h3 className="font-display mt-1 text-xl font-extrabold text-[#1A3150]">
                             Sample Entry Receipt: {receiptCode}
                           </h3>
                           <p className="mt-2 text-sm leading-relaxed text-[#4a5a6f]">
-                            Simulated entrant <strong className="text-[#1A3150]">{form.fullName}</strong>{' '}
-                            ({form.country}) passed client-side validation. No data was stored or
-                            sent to any server, and no fees apply.
+                            Simulated entrant{" "}
+                            <strong className="text-[#1A3150]">
+                              {form.fullName}
+                            </strong>{" "}
+                            ({form.country}) passed client-side validation. No
+                            data was stored or sent to any server, and no fees
+                            apply.
                           </p>
                           <Button
                             type="button"
                             onClick={resetForm}
                             className="mt-5 h-10 cursor-pointer gap-2 rounded bg-[#162842] px-5 text-xs font-bold text-[#FFFEFA] hover:bg-[#213C5C]"
                           >
-                            <RotateCcw className="h-3.5 w-3.5 text-[#C6B993]" aria-hidden="true" />
+                            <RotateCcw
+                              className="h-3.5 w-3.5 text-[#C6B993]"
+                              aria-hidden="true"
+                            />
                             <span>Reset Demo Form</span>
                           </Button>
                         </div>
@@ -254,15 +287,21 @@ export function HowToEnterAndFormSection() {
                         <div>
                           <Label
                             htmlFor="demo-fullname"
-                            className="text-xs font-bold uppercase tracking-[0.08em] text-[#1A3150]"
+                            className="text-xs font-bold tracking-[0.08em] text-[#1A3150] uppercase"
                           >
-                            Sample Full Name <span className="text-[#B66D50]">*</span>
+                            Sample Full Name{" "}
+                            <span className="text-[#B66D50]">*</span>
                           </Label>
                           <Input
                             id="demo-fullname"
                             type="text"
                             value={form.fullName}
-                            onChange={(e) => setForm((p) => ({ ...p, fullName: e.target.value }))}
+                            onChange={(e) =>
+                              setForm((p) => ({
+                                ...p,
+                                fullName: e.target.value,
+                              }))
+                            }
                             placeholder="e.g., Alex Taylor (Demo)"
                             className="mt-2 h-11 rounded border-[#d6cfc0] bg-[#FFFEFA] px-3.5 text-sm text-[#17263d]"
                           />
@@ -271,15 +310,18 @@ export function HowToEnterAndFormSection() {
                         <div>
                           <Label
                             htmlFor="demo-email"
-                            className="text-xs font-bold uppercase tracking-[0.08em] text-[#1A3150]"
+                            className="text-xs font-bold tracking-[0.08em] text-[#1A3150] uppercase"
                           >
-                            Sample Email Address <span className="text-[#B66D50]">*</span>
+                            Sample Email Address{" "}
+                            <span className="text-[#B66D50]">*</span>
                           </Label>
                           <Input
                             id="demo-email"
                             type="email"
                             value={form.email}
-                            onChange={(e) => setForm((p) => ({ ...p, email: e.target.value }))}
+                            onChange={(e) =>
+                              setForm((p) => ({ ...p, email: e.target.value }))
+                            }
                             placeholder="alex.demo@example.com"
                             className="mt-2 h-11 rounded border-[#d6cfc0] bg-[#FFFEFA] px-3.5 text-sm text-[#17263d]"
                           />
@@ -290,13 +332,16 @@ export function HowToEnterAndFormSection() {
                         <div>
                           <Label
                             htmlFor="demo-country"
-                            className="text-xs font-bold uppercase tracking-[0.08em] text-[#1A3150]"
+                            className="text-xs font-bold tracking-[0.08em] text-[#1A3150] uppercase"
                           >
-                            Country / Region <span className="text-[#B66D50]">*</span>
+                            Country / Region{" "}
+                            <span className="text-[#B66D50]">*</span>
                           </Label>
                           <Select
                             value={form.country}
-                            onValueChange={(val) => setForm((p) => ({ ...p, country: val ?? '' }))}
+                            onValueChange={(val) =>
+                              setForm((p) => ({ ...p, country: val ?? "" }))
+                            }
                           >
                             <SelectTrigger
                               id="demo-country"
@@ -317,7 +362,7 @@ export function HowToEnterAndFormSection() {
                         <div>
                           <Label
                             htmlFor="demo-phone"
-                            className="text-xs font-bold uppercase tracking-[0.08em] text-[#1A3150]"
+                            className="text-xs font-bold tracking-[0.08em] text-[#1A3150] uppercase"
                           >
                             Sample Phone (Optional)
                           </Label>
@@ -325,7 +370,9 @@ export function HowToEnterAndFormSection() {
                             id="demo-phone"
                             type="tel"
                             value={form.phone}
-                            onChange={(e) => setForm((p) => ({ ...p, phone: e.target.value }))}
+                            onChange={(e) =>
+                              setForm((p) => ({ ...p, phone: e.target.value }))
+                            }
                             placeholder="07700 900123 (Optional)"
                             className="mt-2 h-11 rounded border-[#d6cfc0] bg-[#FFFEFA] px-3.5 text-sm text-[#17263d]"
                           />
@@ -338,7 +385,10 @@ export function HowToEnterAndFormSection() {
                             id="demo-age"
                             checked={form.isAdult}
                             onCheckedChange={(checked) =>
-                              setForm((p) => ({ ...p, isAdult: checked === true }))
+                              setForm((p) => ({
+                                ...p,
+                                isAdult: checked === true,
+                              }))
                             }
                             className="mt-0.5 border-[#1A3150]"
                           />
@@ -346,7 +396,8 @@ export function HowToEnterAndFormSection() {
                             htmlFor="demo-age"
                             className="cursor-pointer text-xs leading-relaxed font-medium text-[#17263d]"
                           >
-                            I confirm this simulated entrant is 18 years or older.
+                            I confirm this simulated entrant is 18 years or
+                            older.
                           </Label>
                         </div>
 
@@ -355,7 +406,10 @@ export function HowToEnterAndFormSection() {
                             id="demo-one-entry"
                             checked={form.oneEntryConfirmed}
                             onCheckedChange={(checked) =>
-                              setForm((p) => ({ ...p, oneEntryConfirmed: checked === true }))
+                              setForm((p) => ({
+                                ...p,
+                                oneEntryConfirmed: checked === true,
+                              }))
                             }
                             className="mt-0.5 border-[#1A3150]"
                           />
@@ -363,8 +417,8 @@ export function HowToEnterAndFormSection() {
                             htmlFor="demo-one-entry"
                             className="cursor-pointer text-xs leading-relaxed font-medium text-[#17263d]"
                           >
-                            I understand this educational demo illustrates a one-entry-per-person
-                            rule.
+                            I understand this educational demo illustrates a
+                            one-entry-per-person rule.
                           </Label>
                         </div>
 
@@ -373,7 +427,10 @@ export function HowToEnterAndFormSection() {
                             id="demo-terms"
                             checked={form.termsAccepted}
                             onCheckedChange={(checked) =>
-                              setForm((p) => ({ ...p, termsAccepted: checked === true }))
+                              setForm((p) => ({
+                                ...p,
+                                termsAccepted: checked === true,
+                              }))
                             }
                             className="mt-0.5 border-[#1A3150]"
                           />
@@ -381,8 +438,9 @@ export function HowToEnterAndFormSection() {
                             htmlFor="demo-terms"
                             className="cursor-pointer text-xs leading-relaxed font-medium text-[#17263d]"
                           >
-                            I acknowledge this is a non-submitting educational simulation with no
-                            real prizes, fees, or data storage.
+                            I acknowledge this is a non-submitting educational
+                            simulation with no real prizes, fees, or data
+                            storage.
                           </Label>
                         </div>
                       </div>
@@ -416,5 +474,5 @@ export function HowToEnterAndFormSection() {
         </div>
       </div>
     </section>
-  );
+  )
 }

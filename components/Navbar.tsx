@@ -40,7 +40,7 @@ export function Navbar({ onOpenInfo, onContactClick }: NavbarProps) {
       {/* Educational Demo Marquee Banner */}
       <div className="overflow-hidden bg-[#162842] text-[#DBCEAC]">
         <div className="flex min-h-[34px] items-center">
-          <div className="animate-marquee flex w-max shrink-0 items-center gap-12 whitespace-nowrap px-4 text-[10px] font-bold tracking-[0.15em]">
+          <div className="animate-marquee flex w-max shrink-0 items-center gap-12 px-4 text-[10px] font-bold tracking-[0.15em] whitespace-nowrap">
             {[1, 2, 3, 4].map((item) => (
               <div key={item} className="flex items-center gap-3">
                 <span>{DEMO_ORG.demoBanner}</span>
@@ -105,10 +105,11 @@ export function Navbar({ onOpenInfo, onContactClick }: NavbarProps) {
                   href={item.href}
                   onClick={(e) => handleNavClick(e, item.href, item.sectionKey)}
                   aria-current={isAbout ? "page" : undefined}
-                  className={`shrink-0 border-b-2 py-1 whitespace-nowrap transition-colors duration-150 ${isAbout
+                  className={`shrink-0 border-b-2 py-1 whitespace-nowrap transition-colors duration-150 ${
+                    isAbout
                       ? "border-[#C6B993] text-[#1A3150]"
                       : "border-transparent hover:border-[#C6B993] hover:text-[#1A3150]"
-                    }`}
+                  }`}
                 >
                   {item.label}
                 </a>
@@ -149,10 +150,11 @@ export function Navbar({ onOpenInfo, onContactClick }: NavbarProps) {
                       handleNavClick(e, item.href, item.sectionKey)
                     }
                     aria-current={isAbout ? "page" : undefined}
-                    className={`flex min-h-[44px] items-center rounded px-3 text-sm font-semibold transition-colors ${isAbout
+                    className={`flex min-h-[44px] items-center rounded px-3 text-sm font-semibold transition-colors ${
+                      isAbout
                         ? "bg-[#f5f2eb] text-[#1A3150]"
                         : "text-[#4a5a6f] hover:bg-[#f5f2eb] hover:text-[#1A3150]"
-                      }`}
+                    }`}
                   >
                     {item.label}
                   </a>

@@ -102,7 +102,11 @@ export function HeroSection({
                 Kingdom.
               </p> */}
               <p className="mt-6 max-w-xl text-base leading-[1.75] text-[#FFFEFA]/88 sm:text-[17px]">
-                We believe meaningful support starts with genuine human connection. Through compassionate listening, practical guidance, and trusted connections to local community services, we help people across the United Kingdom feel heard, supported, and empowered.
+                We believe meaningful support starts with genuine human
+                connection. Through compassionate listening, practical guidance,
+                and trusted connections to local community services, we help
+                people across the United Kingdom feel heard, supported, and
+                empowered.
               </p>
             </RevealFromBottom>
 
@@ -253,7 +257,7 @@ export function HeroSection({
                 ✳
               </span>
 
-              <span className="absolute bottom-[15%] right-[8%] text-2xl text-[#D8C18B]">
+              <span className="absolute right-[8%] bottom-[15%] text-2xl text-[#D8C18B]">
                 ✦
               </span>
             </div>

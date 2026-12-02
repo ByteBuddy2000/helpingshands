@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState } from "react"
 import {
   Accessibility,
   CalendarDays,
@@ -7,9 +7,9 @@ import {
   Clock3,
   ExternalLink,
   MapPin,
-} from 'lucide-react';
-import { AnimatePresence, motion } from 'framer-motion';
-import { Button } from '@/components/ui/button';
+} from "lucide-react"
+import { AnimatePresence, motion } from "framer-motion"
+import { Button } from "@/components/ui/button"
 import {
   Dialog,
   DialogContent,
@@ -17,41 +17,45 @@ import {
   DialogFooter,
   DialogHeader,
   DialogTitle,
-} from '@/components/ui/dialog';
-import { CommunityEvent, DEMO_EVENTS } from '../../data/christmasDemoData';
-import { ResilientImage } from '../ResilientImage';
-import { RevealFromBottom } from '../ScrollReveal';
+} from "@/components/ui/dialog"
+import { CommunityEvent, DEMO_EVENTS } from "../../data/christmasDemoData"
+import { ResilientImage } from "../ResilientImage"
+import { RevealFromBottom } from "../ScrollReveal"
 
 export function EventsCarouselSection() {
-  const [currentIndex, setCurrentIndex] = useState(0);
-  const [direction, setDirection] = useState<1 | -1>(1);
-  const [selectedEvent, setSelectedEvent] = useState<CommunityEvent | null>(null);
+  const [currentIndex, setCurrentIndex] = useState(0)
+  const [direction, setDirection] = useState<1 | -1>(1)
+  const [selectedEvent, setSelectedEvent] = useState<CommunityEvent | null>(
+    null
+  )
 
-  const activeEvent = DEMO_EVENTS[currentIndex];
+  const activeEvent = DEMO_EVENTS[currentIndex]
 
   const goToIndex = (nextIndex: number) => {
-    const normalized = (nextIndex + DEMO_EVENTS.length) % DEMO_EVENTS.length;
-    setDirection(nextIndex >= currentIndex ? 1 : -1);
-    setCurrentIndex(normalized);
-  };
+    const normalized = (nextIndex + DEMO_EVENTS.length) % DEMO_EVENTS.length
+    setDirection(nextIndex >= currentIndex ? 1 : -1)
+    setCurrentIndex(normalized)
+  }
 
   const handlePrev = () => {
-    setDirection(-1);
-    setCurrentIndex((prev) => (prev - 1 + DEMO_EVENTS.length) % DEMO_EVENTS.length);
-  };
+    setDirection(-1)
+    setCurrentIndex(
+      (prev) => (prev - 1 + DEMO_EVENTS.length) % DEMO_EVENTS.length
+    )
+  }
 
   const handleNext = () => {
-    setDirection(1);
-    setCurrentIndex((prev) => (prev + 1) % DEMO_EVENTS.length);
-  };
+    setDirection(1)
+    setCurrentIndex((prev) => (prev + 1) % DEMO_EVENTS.length)
+  }
 
   const handleKeyDown = (e: React.KeyboardEvent<HTMLElement>) => {
-    if (e.key === 'ArrowLeft') {
-      handlePrev();
-    } else if (e.key === 'ArrowRight') {
-      handleNext();
+    if (e.key === "ArrowLeft") {
+      handlePrev()
+    } else if (e.key === "ArrowRight") {
+      handleNext()
     }
-  };
+  }
 
   return (
     <section
@@ -64,15 +68,17 @@ export function EventsCarouselSection() {
         <RevealFromBottom distance={32}>
           <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
             <div className="max-w-2xl">
-              <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-[#B66D50]">
+              <p className="text-[11px] font-bold tracking-[0.2em] text-[#B66D50] uppercase">
                 Community Events Showcase · Mock Schedule
               </p>
               <h2
                 id="events-carousel-heading"
-                className="text-balance mt-3 font-display text-[clamp(1.85rem,3vw,2.65rem)] font-extrabold leading-[1.12] tracking-[-0.035em] text-[#1A3150]"
+                className="font-display mt-3 text-[clamp(1.85rem,3vw,2.65rem)] leading-[1.12] font-extrabold tracking-[-0.035em] text-balance text-[#1A3150]"
               >
-                Five seasonal gatherings{' '}
-                <span className="text-[#8a7040]">bringing neighbours together.</span>
+                Five seasonal gatherings{" "}
+                <span className="text-[#8a7040]">
+                  bringing neighbours together.
+                </span>
               </h2>
             </div>
 
@@ -87,7 +93,7 @@ export function EventsCarouselSection() {
               >
                 <ChevronLeft className="h-5 w-5" aria-hidden="true" />
               </Button>
-              <span className="min-w-[60px] text-center font-display text-xs font-bold tabular-nums text-[#4a5a6f]">
+              <span className="font-display min-w-[60px] text-center text-xs font-bold text-[#4a5a6f] tabular-nums">
                 0{currentIndex + 1} / 0{DEMO_EVENTS.length}
               </span>
               <Button
@@ -134,25 +140,35 @@ export function EventsCarouselSection() {
                 {/* Slide Details */}
                 <div className="flex flex-col justify-between p-6 sm:p-8 lg:col-span-5 lg:p-10">
                   <div>
-                    <div className="flex flex-wrap items-center gap-2 text-xs font-bold uppercase tracking-[0.16em] text-[#B66D50]">
+                    <div className="flex flex-wrap items-center gap-2 text-xs font-bold tracking-[0.16em] text-[#B66D50] uppercase">
                       <span>{activeEvent.category}</span>
-                      <span aria-hidden="true" className="text-[#C6B993]">·</span>
+                      <span aria-hidden="true" className="text-[#C6B993]">
+                        ·
+                      </span>
                       <span className="text-[#8a7040]">Demo Event</span>
                     </div>
 
-                    <h3 className="mt-3 font-display text-2xl font-extrabold tracking-[-0.025em] text-[#1A3150]">
+                    <h3 className="font-display mt-3 text-2xl font-extrabold tracking-[-0.025em] text-[#1A3150]">
                       {activeEvent.title}
                     </h3>
 
                     <div className="mt-5 space-y-2.5 border-y border-[#e5dfd2] py-4 text-sm text-[#4a5a6f]">
                       <div className="flex items-center gap-2.5">
-                        <CalendarDays className="h-4 w-4 shrink-0 text-[#B66D50]" aria-hidden="true" />
-                        <span className="font-semibold text-[#1A3150]">{activeEvent.date}</span>
+                        <CalendarDays
+                          className="h-4 w-4 shrink-0 text-[#B66D50]"
+                          aria-hidden="true"
+                        />
+                        <span className="font-semibold text-[#1A3150]">
+                          {activeEvent.date}
+                        </span>
                         <span aria-hidden="true">·</span>
                         <span>{activeEvent.time}</span>
                       </div>
                       <div className="flex items-start gap-2.5">
-                        <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-[#B66D50]" aria-hidden="true" />
+                        <MapPin
+                          className="mt-0.5 h-4 w-4 shrink-0 text-[#B66D50]"
+                          aria-hidden="true"
+                        />
                         <span>{activeEvent.location}</span>
                       </div>
                     </div>
@@ -169,7 +185,10 @@ export function EventsCarouselSection() {
                       className="h-11 cursor-pointer gap-2 rounded bg-[#162842] px-5 text-xs font-bold text-[#FFFEFA] hover:bg-[#213C5C]"
                     >
                       <span>View Event Details</span>
-                      <ExternalLink className="h-3.5 w-3.5 text-[#C6B993]" aria-hidden="true" />
+                      <ExternalLink
+                        className="h-3.5 w-3.5 text-[#C6B993]"
+                        aria-hidden="true"
+                      />
                     </Button>
 
                     <span className="text-xs font-medium text-[#627285]">
@@ -184,31 +203,31 @@ export function EventsCarouselSection() {
           {/* Interactive Slide Selector Strip */}
           <div className="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-5">
             {DEMO_EVENTS.map((event, idx) => {
-              const isActive = idx === currentIndex;
+              const isActive = idx === currentIndex
               return (
                 <button
                   key={event.id}
                   type="button"
                   onClick={() => goToIndex(idx)}
-                  aria-current={isActive ? 'true' : undefined}
+                  aria-current={isActive ? "true" : undefined}
                   className={`flex cursor-pointer flex-col justify-between rounded-lg border p-3.5 text-left transition-colors duration-150 ${
                     isActive
-                      ? 'border-[#1A3150] bg-[#1A3150] text-[#FFFEFA]'
-                      : 'border-[#e5dfd2] bg-[#FEFDFA] text-[#17263d] hover:border-[#C6B993] hover:bg-[#f5f2eb]'
+                      ? "border-[#1A3150] bg-[#1A3150] text-[#FFFEFA]"
+                      : "border-[#e5dfd2] bg-[#FEFDFA] text-[#17263d] hover:border-[#C6B993] hover:bg-[#f5f2eb]"
                   }`}
                 >
                   <span
-                    className={`text-[10px] font-bold uppercase tracking-[0.14em] ${
-                      isActive ? 'text-[#C6B993]' : 'text-[#8a7040]'
+                    className={`text-[10px] font-bold tracking-[0.14em] uppercase ${
+                      isActive ? "text-[#C6B993]" : "text-[#8a7040]"
                     }`}
                   >
                     {event.date}
                   </span>
-                  <span className="mt-1.5 line-clamp-2 font-display text-xs font-bold leading-snug">
+                  <span className="font-display mt-1.5 line-clamp-2 text-xs leading-snug font-bold">
                     {event.title}
                   </span>
                 </button>
-              );
+              )
             })}
           </div>
         </RevealFromBottom>
@@ -218,7 +237,7 @@ export function EventsCarouselSection() {
       <Dialog
         open={Boolean(selectedEvent)}
         onOpenChange={(open) => {
-          if (!open) setSelectedEvent(null);
+          if (!open) setSelectedEvent(null)
         }}
       >
         <DialogContent className="max-w-xl rounded-xl border border-[#DBCEAC] bg-[#FFFEFA] p-0 text-[#17263d] sm:max-w-xl">
@@ -235,10 +254,10 @@ export function EventsCarouselSection() {
 
               <div className="p-6">
                 <DialogHeader>
-                  <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-[#B66D50]">
+                  <p className="text-[11px] font-bold tracking-[0.18em] text-[#B66D50] uppercase">
                     {selectedEvent.category} · Educational Demo Event
                   </p>
-                  <DialogTitle className="mt-1 font-display text-2xl font-extrabold tracking-[-0.025em] text-[#1A3150]">
+                  <DialogTitle className="font-display mt-1 text-2xl font-extrabold tracking-[-0.025em] text-[#1A3150]">
                     {selectedEvent.title}
                   </DialogTitle>
                   <DialogDescription className="mt-3 text-sm leading-[1.75] text-[#4a5a6f]">
@@ -248,26 +267,39 @@ export function EventsCarouselSection() {
 
                 <div className="mt-5 space-y-3 rounded-lg border border-[#e5dfd2] bg-[#f5f2eb] p-4 text-sm text-[#1A3150]">
                   <div className="flex items-center gap-2.5">
-                    <CalendarDays className="h-4 w-4 shrink-0 text-[#B66D50]" aria-hidden="true" />
+                    <CalendarDays
+                      className="h-4 w-4 shrink-0 text-[#B66D50]"
+                      aria-hidden="true"
+                    />
                     <span className="font-semibold">{selectedEvent.date}</span>
                   </div>
                   <div className="flex items-center gap-2.5">
-                    <Clock3 className="h-4 w-4 shrink-0 text-[#B66D50]" aria-hidden="true" />
+                    <Clock3
+                      className="h-4 w-4 shrink-0 text-[#B66D50]"
+                      aria-hidden="true"
+                    />
                     <span>{selectedEvent.time}</span>
                   </div>
                   <div className="flex items-start gap-2.5">
-                    <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-[#B66D50]" aria-hidden="true" />
+                    <MapPin
+                      className="mt-0.5 h-4 w-4 shrink-0 text-[#B66D50]"
+                      aria-hidden="true"
+                    />
                     <span>{selectedEvent.location}</span>
                   </div>
                   <div className="flex items-start gap-2.5">
-                    <Accessibility className="mt-0.5 h-4 w-4 shrink-0 text-[#B66D50]" aria-hidden="true" />
+                    <Accessibility
+                      className="mt-0.5 h-4 w-4 shrink-0 text-[#B66D50]"
+                      aria-hidden="true"
+                    />
                     <span>{selectedEvent.accessibilityNote}</span>
                   </div>
                 </div>
 
-                <DialogFooter className="mt-6 -mx-6 -mb-6 rounded-b-xl border-t border-[#e5dfd2] bg-[#f5f2eb] px-6 py-4">
+                <DialogFooter className="-mx-6 mt-6 -mb-6 rounded-b-xl border-t border-[#e5dfd2] bg-[#f5f2eb] px-6 py-4">
                   <p className="mr-auto self-center text-xs text-[#627285]">
-                    Illustrative event listing for educational demo purposes only.
+                    Illustrative event listing for educational demo purposes
+                    only.
                   </p>
                   <Button
                     type="button"
@@ -283,5 +315,5 @@ export function EventsCarouselSection() {
         </DialogContent>
       </Dialog>
     </section>
-  );
+  )
 }

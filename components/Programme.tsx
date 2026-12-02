@@ -117,16 +117,14 @@ export default function Programmes() {
         className="bg-[#f1eee5] px-5 py-20 sm:px-8 lg:px-10 lg:py-28"
       >
         <div className="mx-auto max-w-7xl">
-
           {/* Section Header */}
           <div className="mb-14">
-            <span className="mb-6 block text-[10px] font-bold uppercase tracking-[0.25em] text-[#b49555]">
+            <span className="mb-6 block text-[10px] font-bold tracking-[0.25em] text-[#b49555] uppercase">
               Our Programmes
             </span>
 
             <div className="grid gap-7 lg:grid-cols-2 lg:items-end">
-
-              <h2 className="text-4xl font-bold leading-[1.12] tracking-[-0.045em] text-[#1A3150] sm:text-5xl lg:text-[58px]">
+              <h2 className="text-4xl leading-[1.12] font-bold tracking-[-0.045em] text-[#1A3150] sm:text-5xl lg:text-[58px]">
                 Support shaped around
                 <br />
                 <em className="font-serif font-normal text-[#cbb681]">
@@ -135,25 +133,21 @@ export default function Programmes() {
               </h2>
 
               <p className="max-w-lg text-sm leading-7 text-[#65736a] sm:text-base lg:ml-auto">
-                These are areas of community support the organisation
-                aims to develop. Availability depends on confirmed
-                resources, local partners and published programme
-                criteria.
+                These are areas of community support the organisation aims to
+                develop. Availability depends on confirmed resources, local
+                partners and published programme criteria.
               </p>
-
             </div>
           </div>
 
           {/* Programme Grid */}
-          <div className="grid border-l border-t border-[#dcd5c5] sm:grid-cols-2 lg:grid-cols-3">
-
+          <div className="grid border-t border-l border-[#dcd5c5] sm:grid-cols-2 lg:grid-cols-3">
             {PROGRAMMES.map(({ number, title, description, Icon }) => (
               <article
                 key={number}
-                className="group relative flex min-h-[260px] flex-col border-b border-r border-[#dcd5c5] p-7 transition-colors duration-300 hover:bg-[#e9e5d9] sm:p-8 lg:p-9"
+                className="group relative flex min-h-[260px] flex-col border-r border-b border-[#dcd5c5] p-7 transition-colors duration-300 hover:bg-[#e9e5d9] sm:p-8 lg:p-9"
               >
                 <div className="mb-9 flex items-center justify-between">
-
                   <span className="text-xs font-bold tracking-[0.15em] text-[#b49555]">
                     {number}
                   </span>
@@ -163,20 +157,17 @@ export default function Programmes() {
                     strokeWidth={1.5}
                     className="text-[#315b4c] transition-transform duration-300 group-hover:-translate-y-1"
                   />
-
                 </div>
 
-                <h3 className="mb-3 text-xl font-semibold leading-snug tracking-tight text-[#1A3150]">
+                <h3 className="mb-3 text-xl leading-snug font-semibold tracking-tight text-[#1A3150]">
                   {title}
                 </h3>
 
                 <p className="text-sm leading-7 text-[#68766d]">
                   {description}
                 </p>
-
               </article>
             ))}
-
           </div>
         </div>
       </section>
@@ -188,20 +179,18 @@ export default function Programmes() {
         <section
           key={section.id}
           id={section.id}
-          className={`px-5 py-20 sm:px-8 lg:px-10 lg:py-28 ${index % 2 === 0
-              ? "bg-white"
-              : "bg-[#f1eee5]"
-            }`}
+          className={`px-5 py-20 sm:px-8 lg:px-10 lg:py-28 ${
+            index % 2 === 0 ? "bg-white" : "bg-[#f1eee5]"
+          }`}
         >
           <div className="mx-auto grid max-w-7xl gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:gap-20">
-
             {/* Left: Heading */}
             <div>
-              <span className="mb-7 block text-[10px] font-bold uppercase tracking-[0.25em] text-[#b49555]">
+              <span className="mb-7 block text-[10px] font-bold tracking-[0.25em] text-[#b49555] uppercase">
                 {section.kicker}
               </span>
 
-              <h2 className="text-4xl font-bold leading-[1.12] tracking-[-0.045em] text-[#1A3150] sm:text-5xl lg:text-[58px]">
+              <h2 className="text-4xl leading-[1.12] font-bold tracking-[-0.045em] text-[#1A3150] sm:text-5xl lg:text-[58px]">
                 {section.title}
                 <br />
 
@@ -213,7 +202,6 @@ export default function Programmes() {
 
             {/* Right: Description */}
             <div className="flex flex-col items-start">
-
               <div className="space-y-6">
                 {section.paragraphs.map((paragraph, paragraphIndex) => (
                   <p
@@ -244,7 +232,6 @@ export default function Programmes() {
                   />
                 </Link>
               )}
-
             </div>
           </div>
         </section>

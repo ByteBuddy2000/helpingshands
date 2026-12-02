@@ -20,18 +20,14 @@ const fontMono = Geist_Mono({
 
 export const metadata = {
   title: "helpingshands",
-  description: "helpingshands is a platform that connects people in need with those who can help. We provide a safe and secure environment for users to offer and request assistance, fostering a community of care and support.",
-  keywords: [
-    "helpingshands",
-    "community support",
-    "assistance platform",
-  ],
+  description:
+    "helpingshands is a platform that connects people in need with those who can help. We provide a safe and secure environment for users to offer and request assistance, fostering a community of care and support.",
+  keywords: ["helpingshands", "community support", "assistance platform"],
 
   icons: {
     icon: "/logo.png",
   },
-};
-
+}
 
 export default function RootLayout({
   children,
@@ -52,11 +48,10 @@ export default function RootLayout({
 
               {children}
 
-
               <AutomaticPopup
                 images={{
                   first: "/resources/1000429147.jpg",
-                  second: "/resources/1000429147.jpg",
+                  second: "/resources/1000429149.jpg",
                   third: "/resources/1000429147.jpg",
                 }}
               />

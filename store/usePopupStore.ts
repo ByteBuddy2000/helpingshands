@@ -20,11 +20,7 @@ export const usePopupStore = create<PopupStore>()(
       dismissedPopups: [],
 
       showPopup: (id) => {
-        const {
-          activePopup,
-          queuedPopups,
-          dismissedPopups,
-        } = get()
+        const { activePopup, queuedPopups, dismissedPopups } = get()
 
         // Do not show previously dismissed popups.
         if (dismissedPopups.includes(id)) return
@@ -45,11 +41,7 @@ export const usePopupStore = create<PopupStore>()(
       },
 
       closePopup: (id, remember = true) => {
-        const {
-          activePopup,
-          queuedPopups,
-          dismissedPopups,
-        } = get()
+        const { activePopup, queuedPopups, dismissedPopups } = get()
 
         // Only close the currently active popup.
         if (activePopup !== id) return

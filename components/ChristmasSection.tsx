@@ -7,8 +7,7 @@ import { Button } from "./ui/button"
 import { useRouter } from "next/navigation"
 
 const ChristmasSection = () => {
-
-  const router = useRouter();
+  const router = useRouter()
 
   return (
     <section
@@ -44,7 +43,7 @@ const ChristmasSection = () => {
               </p>
 
               <Button
-                onClick={()=> router.push("/christmas-campaign")}
+                onClick={() => router.push("/christmas-campaign")}
                 className="mt-8 inline-flex min-h-[48px] items-center gap-3 rounded-sm bg-[#142943] px-7 py-3.5 text-sm font-bold text-white transition-all duration-300 hover:bg-[#A95F48]"
               >
                 Ask about the campaign
@@ -58,11 +57,11 @@ const ChristmasSection = () => {
               className="relative flex min-h-[280px] items-center justify-center"
             >
               {/* Decorative Stars */}
-              <span className="animate animate-pulse absolute top-4 left-8 text-4xl text-[#C6B993]">
+              <span className="animate absolute top-4 left-8 animate-pulse text-4xl text-[#C6B993]">
                 ✦
               </span>
 
-              <span className="animate animate-pulse absolute top-10 right-8 text-3xl text-[#D8C18B]">
+              <span className="animate absolute top-10 right-8 animate-pulse text-3xl text-[#D8C18B]">
                 ✧
               </span>
 
@@ -77,8 +76,8 @@ const ChristmasSection = () => {
 
                   {/* Gift Bow */}
                   <div className="absolute -top-12 left-1/2 z-10 flex -translate-x-1/2">
-                    <div className="animate animate-spin h-12 w-12 -rotate-45 rounded-full border-[10px] border-[#A95F48]" />
-                    <div className="animate animate-spin -ml-3 h-12 w-12 rotate-45 rounded-full border-[10px] border-[#A95F48]" />
+                    <div className="animate h-12 w-12 -rotate-45 animate-spin rounded-full border-[10px] border-[#A95F48]" />
+                    <div className="animate -ml-3 h-12 w-12 rotate-45 animate-spin rounded-full border-[10px] border-[#A95F48]" />
                   </div>
                 </div>
 
@@ -87,7 +86,7 @@ const ChristmasSection = () => {
                 </div>
               </div>
 
-              <span className="animate animate-bounce absolute right-8 bottom-10 text-3xl text-[#C6B993]">
+              <span className="animate absolute right-8 bottom-10 animate-bounce text-3xl text-[#C6B993]">
                 ✦
               </span>
             </div>

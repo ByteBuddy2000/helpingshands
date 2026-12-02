@@ -156,7 +156,6 @@ const Hero2Section = () => {
           <span className="absolute right-[8%] bottom-[15%] text-2xl text-[#D8C18B]">
             ✦
           </span>
-          
         </div>
       </div>
 

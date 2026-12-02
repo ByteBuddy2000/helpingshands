@@ -1,26 +1,29 @@
-import { useState } from 'react';
-import { Gift, Menu, Sparkles, X } from 'lucide-react';
-import { Button } from '@/components/ui/button';
-import { DEMO_NAV_LINKS, DEMO_ORG } from '../../data/christmasDemoData';
-import Link from 'next/link';
+import { useState } from "react"
+import { Gift, Menu, Sparkles, X } from "lucide-react"
+import { Button } from "@/components/ui/button"
+import { DEMO_NAV_LINKS, DEMO_ORG } from "../../data/christmasDemoData"
+import Link from "next/link"
 
 interface DemoNavbarProps {
-  onTryEntryClick: () => void;
+  onTryEntryClick: () => void
 }
 
 export function DemoNavbar({ onTryEntryClick }: DemoNavbarProps) {
-  const [mobileOpen, setMobileOpen] = useState(false);
+  const [mobileOpen, setMobileOpen] = useState(false)
 
-  const handleLinkClick = (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
-    setMobileOpen(false);
-    if (href.startsWith('#')) {
-      const target = document.querySelector(href);
+  const handleLinkClick = (
+    e: React.MouseEvent<HTMLAnchorElement>,
+    href: string
+  ) => {
+    setMobileOpen(false)
+    if (href.startsWith("#")) {
+      const target = document.querySelector(href)
       if (target) {
-        e.preventDefault();
-        target.scrollIntoView({ behavior: 'smooth' });
+        e.preventDefault()
+        target.scrollIntoView({ behavior: "smooth" })
       }
     }
-  };
+  }
 
   return (
     <div id="top">
@@ -46,7 +49,7 @@ export function DemoNavbar({ onTryEntryClick }: DemoNavbarProps) {
             <span className="flex h-10 w-10 items-center justify-center rounded-lg bg-[#1A3150] text-[#C6B993]">
               <Gift className="h-5 w-5" aria-hidden="true" />
             </span>
-            <span className="font-display text-base font-extrabold tracking-tight text-[#1A3150] whitespace-nowrap sm:text-lg">
+            <span className="font-display text-base font-extrabold tracking-tight whitespace-nowrap text-[#1A3150] sm:text-lg">
               Community Giving Foundation — UK
             </span>
           </Link>
@@ -54,7 +57,9 @@ export function DemoNavbar({ onTryEntryClick }: DemoNavbarProps) {
           <button
             type="button"
             className="inline-flex h-11 w-11 items-center justify-center rounded text-[#1A3150] lg:hidden"
-            aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
+            aria-label={
+              mobileOpen ? "Close navigation menu" : "Open navigation menu"
+            }
             aria-expanded={mobileOpen}
             onClick={() => setMobileOpen((prev) => !prev)}
           >
@@ -74,7 +79,7 @@ export function DemoNavbar({ onTryEntryClick }: DemoNavbarProps) {
                 key={item.href}
                 href={item.href}
                 onClick={(e) => handleLinkClick(e, item.href)}
-                className="whitespace-nowrap shrink-0 border-b-2 border-transparent py-1 transition-colors duration-150 hover:border-[#C6B993] hover:text-[#1A3150]"
+                className="shrink-0 border-b-2 border-transparent py-1 whitespace-nowrap transition-colors duration-150 hover:border-[#C6B993] hover:text-[#1A3150]"
               >
                 {item.label}
               </a>
@@ -83,7 +88,7 @@ export function DemoNavbar({ onTryEntryClick }: DemoNavbarProps) {
             <Button
               type="button"
               onClick={onTryEntryClick}
-              className="h-10 cursor-pointer whitespace-nowrap shrink-0 rounded bg-[#162842] px-5 text-xs font-bold text-[#FFFEFA] hover:bg-[#213C5C]"
+              className="h-10 shrink-0 cursor-pointer rounded bg-[#162842] px-5 text-xs font-bold whitespace-nowrap text-[#FFFEFA] hover:bg-[#213C5C]"
             >
               Try Demo Entry
             </Button>
@@ -110,8 +115,8 @@ export function DemoNavbar({ onTryEntryClick }: DemoNavbarProps) {
               <Button
                 type="button"
                 onClick={() => {
-                  setMobileOpen(false);
-                  onTryEntryClick();
+                  setMobileOpen(false)
+                  onTryEntryClick()
                 }}
                 className="mt-2 h-11 w-full cursor-pointer rounded bg-[#162842] text-sm font-bold text-[#FFFEFA] hover:bg-[#213C5C]"
               >
@@ -122,5 +127,5 @@ export function DemoNavbar({ onTryEntryClick }: DemoNavbarProps) {
         )}
       </header>
     </div>
-  );
+  )
 }

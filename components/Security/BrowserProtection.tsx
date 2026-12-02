@@ -47,10 +47,7 @@ export default function BrowserProtection() {
 
     // Best-effort protection when the page becomes hidden.
     const handleVisibilityChange = () => {
-      body.classList.toggle(
-        "screenshot-protection-blur",
-        document.hidden
-      )
+      body.classList.toggle("screenshot-protection-blur", document.hidden)
     }
 
     // Blur protected content when the window loses focus.

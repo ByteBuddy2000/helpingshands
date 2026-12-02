@@ -5,7 +5,9 @@ import Image from "next/image"
 import { X, ImageIcon } from "lucide-react"
 
 import { usePopupStore, type PopupId } from "@/store/usePopupStore"
+import { useRouter } from "next/navigation"
 
+// Inside your AutomaticPopup component:
 interface AutomaticPopupProps {
   images?: {
     first?: string
@@ -14,30 +16,39 @@ interface AutomaticPopupProps {
   }
 }
 
+const POPUP_IMAGES = {
+  first: {
+    aspectRatio: "1169 / 1015",
+  },
+  second: {
+    aspectRatio: "1280 / 712",
+  },
+  third: {
+    aspectRatio: "1169 / 1015",
+  },
+} as const
+
 const POPUP_TIMINGS: {
   id: PopupId
   delay: number
   autoClose?: number
 }[] = [
-    {
-      id: "first",
-      delay: 3000,
-      autoClose: 3000,
-    },
-    {
-      id: "second",
-      delay: 7000,
-    },
-    {
-      id: "third",
-      delay: 30000,
-    },
-  ]
+  {
+    id: "first",
+    delay: 3000,
+    autoClose: 3000,
+  },
+  {
+    id: "second",
+    delay: 7000,
+  },
+  {
+    id: "third",
+    delay: 30000,
+  },
+]
 
-const POPUP_CONTENT: Record<
-  PopupId,
-  { alt: string; label: string }
-> = {
+const POPUP_CONTENT: Record<PopupId, { alt: string; label: string }> = {
   first: {
     alt: "First community announcement",
     label: "Community Announcement",
@@ -52,20 +63,13 @@ const POPUP_CONTENT: Record<
   },
 }
 
-export default function AutomaticPopup({
-  images = {},
-}: AutomaticPopupProps) {
-  const activePopup = usePopupStore(
-    (state) => state.activePopup
-  )
+export default function AutomaticPopup({ images = {} }: AutomaticPopupProps) {
+  const activePopup = usePopupStore((state) => state.activePopup)
+  const router = useRouter()
 
-  const showPopup = usePopupStore(
-    (state) => state.showPopup
-  )
+  const showPopup = usePopupStore((state) => state.showPopup)
 
-  const closePopup = usePopupStore(
-    (state) => state.closePopup
-  )
+  const closePopup = usePopupStore((state) => state.closePopup)
 
   // Schedule all three popups from initial mount.
   useEffect(() => {
@@ -124,35 +128,18 @@ export default function AutomaticPopup({
   return (
     <div
       key={activePopup}
-      className="
-  fixed inset-0 z-[9999]
-  flex flex-col items-center justify-start
-  overflow-y-auto
-  bg-[#15231d]/45
-  px-4 pt-[8vh] pb-8
-  backdrop-blur-md
-  animate-[popupFadeIn_0.35s_ease-out_both]
-"
+      className="fixed inset-0 z-[9999] flex animate-[popupFadeIn_0.35s_ease-out_both] flex-col items-center justify-start overflow-y-auto bg-[#15231d]/45 px-4 pt-[8vh] pb-8 backdrop-blur-md"
       onClick={() => closePopup(activePopup, true)}
     >
       {/* Image Container */}
       <div
-        role="dialog"
-        aria-modal="true"
-        aria-label={content.label}
-        className="
-  relative
-  w-[80%] max-w-[720px]
-  overflow-hidden
-  rounded-xl
-  bg-[#f1eee5]
-  shadow-[0_25px_80px_rgba(0,0,0,0.25)]
-  animate-[popupScaleIn_0.45s_ease-out_both]
-"
+        className="relative my-auto w-[80%] max-w-[720px] animate-[popupScaleIn_0.45s_ease-out_both] overflow-hidden bg-transparent"
         onClick={(event) => event.stopPropagation()}
       >
-        <div className="relative aspect-[4/3] w-full sm:aspect-[16/10]">
-
+        <div
+          className="relative w-full"
+          style={{ aspectRatio: POPUP_IMAGES[activePopup].aspectRatio }}
+        >
           {imageSrc ? (
             <Image
               src={imageSrc}
@@ -160,46 +147,29 @@ export default function AutomaticPopup({
               fill
               priority
               sizes="80vw"
-              className="object-cover"
+              className="object-contain"
             />
-          ) : (
-            <div className="flex h-full flex-col items-center justify-center gap-4 text-[#29483c]">
-              <div className="grid h-20 w-20 place-items-center rounded-full border border-[#29483c]/20">
-                <ImageIcon size={35} strokeWidth={1.2} />
-              </div>
-
-              <p className="text-sm font-semibold">
-                {content.label}
-              </p>
-
-              <p className="text-xs text-[#718078]">
-                Image placeholder
-              </p>
-            </div>
-          )}
-
+          ) : null}
         </div>
       </div>
 
-      {/* Circular Close Button */}
+      {/* Join Now Button */}
+      <button
+        type="button"
+        onClick={() => router.push("/christmas-campaign")}
+        className="mt-5 rounded-full bg-gradient-to-r from-[#29483c] via-[#3d6854] to-[#b49555] px-10 py-3 text-sm font-semibold tracking-wider text-white shadow-lg transition-all duration-300 hover:scale-105 hover:shadow-xl active:scale-95"
+      >
+        Join Now
+      </button>
+
+      {/* Close Button */}
       <button
         type="button"
         onClick={() => closePopup(activePopup, true)}
         aria-label="Close popup"
-        className="
-          my-5 grid h-11 w-11 shrink-0
-          place-items-center rounded-full
-          border border-white/70
-          bg-transparent text-white
-          transition-all duration-300
-          hover:rotate-90 hover:bg-white
-          hover:text-[#29483c]
-          focus-visible:outline-none
-          focus-visible:ring-2
-          focus-visible:ring-white
-        "
+        className="mt-4 flex h-9 w-9 items-center justify-center rounded-full border border-[#b49555]/70 text-[#b49555] transition-all duration-300 hover:bg-[#b49555] hover:text-white"
       >
-        <X size={19} strokeWidth={1.4} />
+        <X size={18} strokeWidth={1.5} />
       </button>
     </div>
   )
