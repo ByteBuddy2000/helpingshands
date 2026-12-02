@@ -1,13 +1,13 @@
+
 "use client"
 
 import { useEffect } from "react"
 import Image from "next/image"
-import { X, ImageIcon } from "lucide-react"
-
-import { usePopupStore, type PopupId } from "@/store/usePopupStore"
+import { X } from "lucide-react"
 import { useRouter } from "next/navigation"
 
-// Inside your AutomaticPopup component:
+import { usePopupStore, type PopupId } from "@/store/usePopupStore"
+
 interface AutomaticPopupProps {
   images?: {
     first?: string
@@ -17,15 +17,9 @@ interface AutomaticPopupProps {
 }
 
 const POPUP_IMAGES = {
-  first: {
-    aspectRatio: "1169 / 1015",
-  },
-  second: {
-    aspectRatio: "1280 / 712",
-  },
-  third: {
-    aspectRatio: "1169 / 1015",
-  },
+  first: { aspectRatio: "1169 / 1015" },
+  second: { aspectRatio: "1280 / 712" },
+  third: { aspectRatio: "1169 / 1015" },
 } as const
 
 const POPUP_TIMINGS: {
@@ -33,45 +27,27 @@ const POPUP_TIMINGS: {
   delay: number
   autoClose?: number
 }[] = [
-  {
-    id: "first",
-    delay: 3000,
-    autoClose: 3000,
-  },
-  {
-    id: "second",
-    delay: 7000,
-  },
-  {
-    id: "third",
-    delay: 30000,
-  },
+  { id: "first", delay: 3000, autoClose: 3000 },
+  { id: "second", delay: 7000 },
+  { id: "third", delay: 30000 },
 ]
 
-const POPUP_CONTENT: Record<PopupId, { alt: string; label: string }> = {
-  first: {
-    alt: "First community announcement",
-    label: "Community Announcement",
-  },
-  second: {
-    alt: "Second community announcement",
-    label: "Community Support",
-  },
-  third: {
-    alt: "Third community announcement",
-    label: "Helping Hands Update",
-  },
+const POPUP_CONTENT: Record<PopupId, { alt: string }> = {
+  first: { alt: "First community announcement" },
+  second: { alt: "Second community announcement" },
+  third: { alt: "Third community announcement" },
 }
 
-export default function AutomaticPopup({ images = {} }: AutomaticPopupProps) {
-  const activePopup = usePopupStore((state) => state.activePopup)
+export default function AutomaticPopup({
+  images = {},
+}: AutomaticPopupProps) {
   const router = useRouter()
 
+  const activePopup = usePopupStore((state) => state.activePopup)
   const showPopup = usePopupStore((state) => state.showPopup)
-
   const closePopup = usePopupStore((state) => state.closePopup)
 
-  // Schedule all three popups from initial mount.
+  // Schedule popups from initial mount.
   useEffect(() => {
     const timers: ReturnType<typeof setTimeout>[] = []
 
@@ -79,7 +55,6 @@ export default function AutomaticPopup({ images = {} }: AutomaticPopupProps) {
       const showTimer = setTimeout(() => {
         showPopup(id)
 
-        // First popup automatically closes after 3 seconds.
         if (autoClose) {
           const closeTimer = setTimeout(() => {
             closePopup(id, false)
@@ -97,28 +72,28 @@ export default function AutomaticPopup({ images = {} }: AutomaticPopupProps) {
     }
   }, [showPopup, closePopup])
 
-  // Handle Escape and background scroll.
+  // Lock background scrolling only while the modal is visible.
   useEffect(() => {
     if (!activePopup) return
 
     const previousOverflow = document.body.style.overflow
+    const previousPaddingRight = document.body.style.paddingRight
+
+    // Prevent layout shifting when the scrollbar disappears.
+    const scrollbarWidth =
+      window.innerWidth - document.documentElement.clientWidth
 
     document.body.style.overflow = "hidden"
 
-    const handleKeyDown = (event: KeyboardEvent) => {
-      if (event.key === "Escape") {
-        // First popup can be manually dismissed too.
-        closePopup(activePopup, true)
-      }
+    if (scrollbarWidth > 0) {
+      document.body.style.paddingRight = `${scrollbarWidth}px`
     }
-
-    window.addEventListener("keydown", handleKeyDown)
 
     return () => {
       document.body.style.overflow = previousOverflow
-      window.removeEventListener("keydown", handleKeyDown)
+      document.body.style.paddingRight = previousPaddingRight
     }
-  }, [activePopup, closePopup])
+  }, [activePopup])
 
   if (!activePopup) return null
 
@@ -128,17 +103,17 @@ export default function AutomaticPopup({ images = {} }: AutomaticPopupProps) {
   return (
     <div
       key={activePopup}
-      className="fixed inset-0 z-[9999] flex animate-[popupFadeIn_0.35s_ease-out_both] flex-col items-center justify-start overflow-y-auto bg-[#15231d]/45 px-4 pt-[8vh] pb-8 backdrop-blur-md"
-      onClick={() => closePopup(activePopup, true)}
+      className="fixed inset-0 z-[9999] flex flex-col items-center justify-start overflow-y-auto bg-black/35 px-4 pt-[8vh] pb-8 animate-[popupFadeIn_0.35s_ease-out_both]"
     >
       {/* Image Container */}
       <div
-        className="relative my-auto w-[80%] max-w-[720px] animate-[popupScaleIn_0.45s_ease-out_both] overflow-hidden bg-transparent"
-        onClick={(event) => event.stopPropagation()}
+        className="relative my-auto w-[80%] max-w-[720px] overflow-hidden bg-transparent animate-[popupScaleIn_0.45s_ease-out_both]"
       >
         <div
           className="relative w-full"
-          style={{ aspectRatio: POPUP_IMAGES[activePopup].aspectRatio }}
+          style={{
+            aspectRatio: POPUP_IMAGES[activePopup].aspectRatio,
+          }}
         >
           {imageSrc ? (
             <Image
@@ -157,7 +132,7 @@ export default function AutomaticPopup({ images = {} }: AutomaticPopupProps) {
       <button
         type="button"
         onClick={() => router.push("/christmas-campaign")}
-        className="mt-5 rounded-full bg-gradient-to-r from-[#29483c] via-[#3d6854] to-[#b49555] px-10 py-3 text-sm font-semibold tracking-wider text-white shadow-lg transition-all duration-300 hover:scale-105 hover:shadow-xl active:scale-95"
+        className="mt-5 rounded-full bg-gradient-to-br from-[#172B45] via-[#203E5D] to-[#315675] px-10 py-3 text-sm font-semibold tracking-wider text-white shadow-lg transition-all duration-300 hover:scale-105 hover:shadow-xl active:scale-95"
       >
         Join Now
       </button>

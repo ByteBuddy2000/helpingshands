@@ -7,6 +7,7 @@ import BrowserProtection from "@/components/Security/BrowserProtection"
 import { TooltipProvider } from "@/components/ui/tooltip"
 import ScrollToTop from "@/components/ScrollToTop"
 import AutomaticPopup from "@/components/AutomaticPopup"
+import PromoBanner from "@/components/PromoBanner"
 
 const fontSans = Geist({
   subsets: ["latin"],
@@ -45,7 +46,12 @@ export default function RootLayout({
           <TooltipProvider>
             <SessionWrapper>
               <BrowserProtection />
-
+              {/* <PromoBanner
+                message="Winter Sale"
+                discount="40% off"
+                code="JOY40"
+                destination="/campaign"
+              /> */}
               {children}
 
               <AutomaticPopup
