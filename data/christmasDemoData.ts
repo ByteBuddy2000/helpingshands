@@ -65,49 +65,7 @@ export const DEMO_NAV_LINKS = [
   { label: "Contact", href: "#contact" },
 ]
 
-export const DEMO_PRIZES: DemoPrize[] = [
-  {
-    rank: "01",
-    tier: "First Prize",
-    amount: "£30,000",
-    numericValue: 30000,
-    description:
-      "The grand prize, awarded to the first-place winner in recognition of their successful selection.",
-    featured: true,
-  },
-  {
-    rank: "02",
-    tier: "Second Prize",
-    amount: "£20,000",
-    numericValue: 20000,
-    description:
-      "The second-place award, recognising another outstanding winner in the seasonal prize selection.",
-  },
-  {
-    rank: "03",
-    tier: "Third Prize",
-    amount: "£10,000",
-    numericValue: 10000,
-    description:
-      "A substantial third-place award presented to the selected recipient.",
-  },
-  {
-    rank: "04",
-    tier: "Additional Prize",
-    amount: "£3,000",
-    numericValue: 3000,
-    description:
-      "An additional community award providing further opportunities for selected participants to receive recognition.",
-  },
-  {
-    rank: "05",
-    tier: "Additional Prize",
-    amount: "£2,000",
-    numericValue: 2000,
-    description:
-      "An additional award completing the prize allocation and extending the opportunity to more selected recipients.",
-  },
-]
+
 
 
 export const PRIZES: DemoPrize[] = [

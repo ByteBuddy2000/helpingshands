@@ -1,7 +1,7 @@
 import { Award, Gift, Info, ShieldCheck } from "lucide-react"
 import { motion } from "framer-motion"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
-import { DEMO_ORG, DEMO_PRIZES } from "../../data/christmasDemoData"
+import { DEMO_ORG, PRIZES } from "../../data/christmasDemoData"
 import { RevealFromBottom, StaggerGroup, StaggerItem } from "../ScrollReveal"
 
 export function CampaignIntroAndPrizes() {
@@ -84,7 +84,7 @@ export function CampaignIntroAndPrizes() {
           </RevealFromBottom>
 
           <StaggerGroup className="mt-10 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
-            {DEMO_PRIZES.map((prize) => (
+            {PRIZES.map((prize) => (
               <StaggerItem
                 key={prize.rank}
                 className={

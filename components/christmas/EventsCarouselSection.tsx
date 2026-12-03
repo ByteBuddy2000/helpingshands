@@ -18,7 +18,7 @@ import {
   DialogHeader,
   DialogTitle,
 } from "@/components/ui/dialog"
-import { CommunityEvent, DEMO_EVENTS } from "../../data/christmasDemoData"
+import { CommunityEvent, COMMUNITY_EVENTS } from "../../data/christmasDemoData"
 import { ResilientImage } from "../ResilientImage"
 import { RevealFromBottom } from "../ScrollReveal"
 
@@ -29,10 +29,10 @@ export function EventsCarouselSection() {
     null
   )
 
-  const activeEvent = DEMO_EVENTS[currentIndex]
+  const activeEvent = COMMUNITY_EVENTS[currentIndex]
 
   const goToIndex = (nextIndex: number) => {
-    const normalized = (nextIndex + DEMO_EVENTS.length) % DEMO_EVENTS.length
+    const normalized = (nextIndex + COMMUNITY_EVENTS.length) % COMMUNITY_EVENTS.length
     setDirection(nextIndex >= currentIndex ? 1 : -1)
     setCurrentIndex(normalized)
   }
@@ -40,13 +40,13 @@ export function EventsCarouselSection() {
   const handlePrev = () => {
     setDirection(-1)
     setCurrentIndex(
-      (prev) => (prev - 1 + DEMO_EVENTS.length) % DEMO_EVENTS.length
+      (prev) => (prev - 1 + COMMUNITY_EVENTS.length) % COMMUNITY_EVENTS.length
     )
   }
 
   const handleNext = () => {
     setDirection(1)
-    setCurrentIndex((prev) => (prev + 1) % DEMO_EVENTS.length)
+    setCurrentIndex((prev) => (prev + 1) % COMMUNITY_EVENTS.length)
   }
 
   const handleKeyDown = (e: React.KeyboardEvent<HTMLElement>) => {
@@ -94,7 +94,7 @@ export function EventsCarouselSection() {
                 <ChevronLeft className="h-5 w-5" aria-hidden="true" />
               </Button>
               <span className="font-display min-w-[60px] text-center text-xs font-bold text-[#4a5a6f] tabular-nums">
-                0{currentIndex + 1} / 0{DEMO_EVENTS.length}
+                0{currentIndex + 1} / 0{COMMUNITY_EVENTS.length}
               </span>
               <Button
                 type="button"
@@ -202,7 +202,7 @@ export function EventsCarouselSection() {
 
           {/* Interactive Slide Selector Strip */}
           <div className="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-5">
-            {DEMO_EVENTS.map((event, idx) => {
+            {COMMUNITY_EVENTS.map((event, idx) => {
               const isActive = idx === currentIndex
               return (
                 <button
