@@ -42,7 +42,7 @@ const ChristmasSection = () => {
 
                 <Button
                   onClick={() => showPopup("second")}
-                  className="mt-8 inline-flex min-h-[48px] items-center gap-3 rounded-sm bg-[#142943] px-7 py-3.5 text-sm font-bold text-white transition-all duration-300 hover:bg-[#A95F48]"
+                  className="cursor-pointer mt-8 inline-flex min-h-[48px] items-center gap-3 rounded-sm bg-[#142943] px-7 py-3.5 text-sm font-bold text-white transition-all duration-300 hover:bg-[#A95F48]"
                 >
                   Ask about the campaign
                   <ArrowRight size={16} className="text-[#D8C18B]" />

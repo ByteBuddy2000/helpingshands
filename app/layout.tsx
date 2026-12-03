@@ -26,7 +26,8 @@ export const metadata = {
   keywords: ["helpingshands", "community support", "assistance platform"],
 
   icons: {
-    icon: "/logo.png",
+    icon: "/helping-hand-logo.png",
+    // icon: "/logo.png",
   },
 }
 
