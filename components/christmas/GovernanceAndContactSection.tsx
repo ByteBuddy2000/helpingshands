@@ -16,7 +16,7 @@ import Link from "next/link"
 const CAMPAIGN_ORG = {
   name: "Helping Hands Company",
   branch: "UK Branch",
-  email: "helpinghands.uk.org@gmail.com",
+  email: "info@helpinghand.site",
   theme: "Sharing Love, Hope and Happiness This Christmas",
   campaign: "Christmas Giveaway Campaign 2026",
 }

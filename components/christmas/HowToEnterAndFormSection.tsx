@@ -127,7 +127,7 @@ export function HowToEnterAndFormSection() {
           <div className="lg:col-span-5">
             <RevealFromBottom distance={32}>
               <p className="text-[11px] font-bold tracking-[0.2em] text-[#B66D50] uppercase">
-                How to Participate · Educational Demo
+                How to Participate
               </p>
               <h2
                 id="how-to-enter-heading"
@@ -139,9 +139,7 @@ export function HowToEnterAndFormSection() {
                 </span>
               </h2>
               <p className="mt-4 text-[15px] leading-[1.8] text-[#4a5a6f]">
-                This demonstration models a clear, honest entry experience.
-                Participation requires no purchase, donation, or fee of any
-                kind.
+               Take your chance to participate in the Christmas Giveaway 2026 for an opportunity to win exciting prizes. Complete your entry, confirm your eligibility, and join the campaign before the closing date.
               </p>
             </RevealFromBottom>
 
