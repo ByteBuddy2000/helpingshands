@@ -15,7 +15,7 @@ const ChristmasSection = () => {
       >
         <div className="mx-auto max-w-[1200px] px-4 sm:px-6 lg:px-8">
           {/* Christmas Banner */}
-          <div className="relative overflow-hidden rounded-lg border border-[#315675] bg-gradient-to-br from-[#172B45] via-[#203E5D] to-[#315675] p-8 sm:p-12 lg:p-16">
+          <div className="relative overflow-hidden rounded-lg border border-[#315675] bg-linear-to-br from-[#172B45] via-[#203E5D] to-[#315675] p-8 sm:p-12 lg:p-16">
             <div className="grid items-center gap-12 lg:grid-cols-2">
               {/* Christmas Copy */}
               <div className="relative z-10">

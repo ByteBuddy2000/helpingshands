@@ -24,7 +24,7 @@ export function HeroSection({
   return (
     <section
       aria-labelledby="about-hero-heading"
-      className="relative overflow-hidden bg-gradient-to-br from-[#162842] via-[#1A3150] to-[#213C5C] text-[#FFFEFA]"
+      className="relative overflow-hidden bg-linear-to-br from-[#162842] via-[#1A3150] to-[#213C5C] text-[#FFFEFA]"
     >
       {/* Subtle architectural dot texture and warm orbital rings */}
       <div
@@ -178,7 +178,7 @@ export function HeroSection({
                   delay: 0.32,
                   ease: [0.16, 1, 0.3, 1],
                 }}
-                className="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#162842]/90 via-[#162842]/45 to-transparent p-6"
+                className="pointer-events-none absolute inset-x-0 bottom-0 bg-linear-to-t from-[#162842]/90 via-[#162842]/45 to-transparent p-6"
                 aria-hidden="true"
               >
                 <p className="text-[11px] font-bold tracking-[0.18em] text-[#C6B993] uppercase">
@@ -201,7 +201,7 @@ export function HeroSection({
               className="relative hidden min-h-[390px] items-center justify-center sm:min-h-[460px]"
             >
               {/* Main Illustration Card */}
-              <div className="relative flex h-[320px] w-[280px] items-center justify-center overflow-hidden rounded-lg border border-white/20 bg-gradient-to-br from-[#E5D5AA] via-[#D8C18B] to-[#C6B993] shadow-2xl shadow-black/20 sm:h-[360px] sm:w-[320px]">
+              <div className="relative flex h-[320px] w-[280px] items-center justify-center overflow-hidden rounded-lg border border-white/20 bg-linear-to-br from-[#E5D5AA] via-[#D8C18B] to-[#C6B993] shadow-2xl shadow-black/20 sm:h-[360px] sm:w-[320px]">
                 {/* Decorative Sun */}
                 <div className="absolute -top-12 -right-12 h-48 w-48 rounded-full border border-[#172B45]/10 bg-[#F5E8C8]/40" />
 

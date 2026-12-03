@@ -7,7 +7,7 @@ export function HeroArt() {
       aria-label="Illustration of people supporting one another"
     >
       {/* Main Art Card */}
-      <div className="relative mx-auto h-[370px] w-[min(350px,85%)] overflow-hidden rounded-t-[180px] rounded-b-[15px] bg-gradient-to-br from-[#d9c99e] to-[#c6b58b] text-[#29483c] shadow-[0_25px_70px_#0000002e]">
+      <div className="relative mx-auto h-[370px] w-[min(350px,85%)] overflow-hidden rounded-t-[180px] rounded-b-[15px] bg-linear-to-br from-[#d9c99e] to-[#c6b58b] text-[#29483c] shadow-[0_25px_70px_#0000002e]">
         {/* Sun */}
         <div className="absolute top-[44px] right-[35px] h-[130px] w-[130px] rounded-full bg-white/25" />
 

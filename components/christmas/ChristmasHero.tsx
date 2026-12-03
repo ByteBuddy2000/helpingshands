@@ -17,7 +17,7 @@ export function ChristmasHero({
   return (
     <section
       aria-labelledby="christmas-hero-heading"
-      className="relative overflow-hidden bg-gradient-to-br from-[#162842] via-[#1A3150] to-[#213C5C] text-[#FFFEFA]"
+      className="relative overflow-hidden bg-linear-to-br from-[#162842] via-[#1A3150] to-[#213C5C] text-[#FFFEFA]"
     >
       <div
         className="hero-dot-pattern pointer-events-none absolute inset-0 opacity-55"
@@ -135,7 +135,7 @@ export function ChristmasHero({
                 className="h-full w-full object-cover object-center lg:min-h-[440px]"
               />
               <div
-                className="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#162842]/92 via-[#162842]/50 to-transparent p-6"
+                className="pointer-events-none absolute inset-x-0 bottom-0 bg-linear-to-t from-[#162842]/92 via-[#162842]/50 to-transparent p-6"
                 aria-hidden="true"
               >
                 <p className="text-[11px] font-bold tracking-[0.18em] text-[#C6B993] uppercase">

@@ -131,7 +131,7 @@ export function ConversionCTASection({
     <section
       id="contact-cta"
       aria-labelledby="conversion-cta-heading"
-      className="bg-gradient-to-br from-[#1A3150] via-[#213C5C] to-[#162842] py-16 text-[#FFFEFA] sm:py-22 lg:py-26"
+      className="bg-linear-to-br from-[#1A3150] via-[#213C5C] to-[#162842] py-16 text-[#FFFEFA] sm:py-22 lg:py-26"
     >
       <div className="mx-auto max-w-[1200px] px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 items-start gap-12 lg:grid-cols-12 lg:gap-14">

@@ -66,7 +66,7 @@ function PopupDialog({
       {/* Image */}
       <div className="relative my-auto w-[80%] max-w-[720px] overflow-hidden animate-[popupScaleIn_0.45s_ease-out_both]">
         <div
-          className="relative w-full"
+          className="relative w-full rounded-xl bg-[#172B45] p-4 shadow-lg"
           style={{
             aspectRatio: POPUP_IMAGES[id].aspectRatio,
           }}
@@ -86,7 +86,7 @@ function PopupDialog({
       <button
         type="button"
         onClick={() => router.push(buttonDestination)}
-        className="mt-5 rounded-full bg-gradient-to-r from-[#29483c] via-[#3d6854] to-[#b49555] px-10 py-3 text-sm font-semibold tracking-wider text-white shadow-lg transition-all duration-300 hover:scale-105 hover:shadow-xl active:scale-95"
+        className="mt-5 rounded-full bg-linear-to-br from-[#172B45] via-[#203E5D] to-[#315675] px-10 py-3 text-sm font-semibold tracking-wider text-white shadow-lg transition-all duration-300 hover:scale-105 hover:shadow-xl active:scale-95"
       >
         {buttonLabel}
       </button>
@@ -96,7 +96,7 @@ function PopupDialog({
         type="button"
         onClick={onClose}
         aria-label="Close popup"
-        className="mt-4 flex h-9 w-9 items-center justify-center rounded-full border border-[#b49555]/70 text-[#b49555] transition-all duration-300 hover:bg-[#b49555] hover:text-white"
+        className="mt-4 flex h-9 w-9 items-center justify-center rounded-full border border-white text-white transition-all duration-300 hover:bg-[#b49555] hover:text-white"
       >
         <X size={18} strokeWidth={1.5} />
       </button>

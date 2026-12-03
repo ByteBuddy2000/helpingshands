@@ -17,7 +17,7 @@ export function CampaignIntroAndPrizes() {
           <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-14">
             <RevealFromBottom distance={32} className="lg:col-span-5">
               <p className="text-[11px] font-bold tracking-[0.2em] text-[#B66D50] uppercase">
-                Campaign Overview · Educational Demo
+                Campaign Overview
               </p>
               <h2
                 id="campaign-intro-heading"
@@ -40,7 +40,7 @@ export function CampaignIntroAndPrizes() {
                   <strong className="font-semibold text-[#1A3150]">
                     {DEMO_ORG.name}
                   </strong>{" "}
-                  presents this Christmas Giveaway 2026 educational demo under
+                  presents this Christmas Giveaway 2026 under
                   the theme <em>&ldquo;{DEMO_ORG.theme}&rdquo;</em>. It
                   illustrates how a community seasonal initiative communicates
                   clear eligibility, transparent prize schedules, and accessible
@@ -74,7 +74,7 @@ export function CampaignIntroAndPrizes() {
                 >
                   Five award tiers{" "}
                   <span className="text-[#8a7040]">
-                    totalling £65,000 (demo).
+                    totalling £65,000.
                   </span>
                 </h2>
               </div>
@@ -110,7 +110,7 @@ export function CampaignIntroAndPrizes() {
                             prize.featured ? "text-[#C6B993]" : "text-[#B66D50]"
                           }`}
                         >
-                          {prize.tier} · Illustrative
+                          {prize.tier}
                         </span>
                         <div
                           className={`flex h-10 w-10 items-center justify-center rounded-md ${
@@ -148,7 +148,7 @@ export function CampaignIntroAndPrizes() {
                       </p>
 
                       <div
-                        className={`mt-6 border-t pt-4 text-xs font-semibold ${
+                        className={`hidden mt-6 border-t pt-4 text-xs font-semibold ${
                           prize.featured
                             ? "border-[#FFFEFA]/15 text-[#DBCEAC]"
                             : "border-[#e5dfd2] text-[#627285]"
@@ -184,9 +184,7 @@ export function CampaignIntroAndPrizes() {
                       + £20k + £10k + £3k + £2k). All awards are strictly
                       simulated for educational demonstration.
                     </p>
-                    <div className="mt-6 border-t border-[#1A3150]/15 pt-4 text-xs font-bold text-[#1A3150]">
-                      100% Free Demo · No Fees Required
-                    </div>
+                    
                   </CardContent>
                 </Card>
               </motion.div>

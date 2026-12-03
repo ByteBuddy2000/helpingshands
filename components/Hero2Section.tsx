@@ -15,7 +15,7 @@ const Hero2Section = () => {
     <section
       id="home"
       aria-labelledby="hero-heading"
-      className="relative isolate overflow-hidden bg-gradient-to-br from-[#172B45] via-[#203E5D] to-[#315675] text-white"
+      className="relative isolate overflow-hidden bg-linear-to-br from-[#172B45] via-[#203E5D] to-[#315675] text-white"
     >
       {/* Background Orbs */}
       <div className="pointer-events-none absolute -top-40 -left-40 -z-10 h-[450px] w-[450px] rounded-full bg-[#C6B993]/10 blur-[100px]" />
@@ -97,7 +97,7 @@ const Hero2Section = () => {
           className="relative flex min-h-[390px] items-center justify-center sm:min-h-[460px]"
         >
           {/* Main Illustration Card */}
-          <div className="relative flex h-[320px] w-[280px] items-center justify-center overflow-hidden rounded-lg border border-white/20 bg-gradient-to-br from-[#E5D5AA] via-[#D8C18B] to-[#C6B993] shadow-2xl shadow-black/20 sm:h-[360px] sm:w-[320px]">
+          <div className="relative flex h-[320px] w-[280px] items-center justify-center overflow-hidden rounded-lg border border-white/20 bg-linear-to-br from-[#E5D5AA] via-[#D8C18B] to-[#C6B993] shadow-2xl shadow-black/20 sm:h-[360px] sm:w-[320px]">
             {/* Decorative Sun */}
             <div className="absolute -top-12 -right-12 h-48 w-48 rounded-full border border-[#172B45]/10 bg-[#F5E8C8]/40" />
 

@@ -43,15 +43,15 @@ export interface PolicyItem {
 }
 
 export const DEMO_ORG = {
-  name: "Community Giving Foundation — UK",
+  name: "Helping Hands Community — UK",
   demoBanner:
     "🎄✨🎁 The season of gifts, glamour & exciting surprises is here! Entries open 1st December, close 23rd December, with the grand draw on 24th December. Let the magic begin! ❤️🥂",
   theme: "Sharing Love, Hope and Happiness This Christmas",
   campaignTitle: "Christmas Giveaway 2026",
   year: "2026",
-  email: "hello@communitygiving.example",
+  email: "info@helpinghand.site",
   location: "United Kingdom",
-  heroImage: "/src/assets/images/christmas_hero_banner_1795684559790.jpg",
+  heroImage: "/assets/images/christmas_hero_banner_1795684559790.jpg",
   heroImageAlt:
     "Community members gathered inside a sunlit British town hall decorated with evergreen garlands, golden lights, and seasonal hampers",
 }
@@ -72,7 +72,7 @@ export const DEMO_PRIZES: DemoPrize[] = [
     amount: "£30,000",
     numericValue: 30000,
     description:
-      "Illustrative top seasonal award in this educational demo. Demonstrates clear prize-tier hierarchy with zero entry or claim fees.",
+      "The grand prize, awarded to the first-place winner in recognition of their successful selection.",
     featured: true,
   },
   {
@@ -81,7 +81,7 @@ export const DEMO_PRIZES: DemoPrize[] = [
     amount: "£20,000",
     numericValue: 20000,
     description:
-      "Illustrative secondary award tier showing how transparent total prize pool figures are presented before entries open.",
+      "The second-place award, recognising another outstanding winner in the seasonal prize selection.",
   },
   {
     rank: "03",
@@ -89,7 +89,7 @@ export const DEMO_PRIZES: DemoPrize[] = [
     amount: "£10,000",
     numericValue: 10000,
     description:
-      "Illustrative third-place award designed to model clear disclosure and independent draw selection.",
+      "A substantial third-place award presented to the selected recipient.",
   },
   {
     rank: "04",
@@ -97,7 +97,7 @@ export const DEMO_PRIZES: DemoPrize[] = [
     amount: "£3,000",
     numericValue: 3000,
     description:
-      "Illustrative additional community award tier. All demo figures are fictional examples for UI demonstration only.",
+      "An additional community award providing further opportunities for selected participants to receive recognition.",
   },
   {
     rank: "05",
@@ -105,149 +105,199 @@ export const DEMO_PRIZES: DemoPrize[] = [
     amount: "£2,000",
     numericValue: 2000,
     description:
-      "Illustrative community award tier completing the £65,000 demonstration prize schedule. Strictly fee-free.",
+      "An additional award completing the prize allocation and extending the opportunity to more selected recipients.",
   },
 ]
 
-export const DEMO_EVENTS: CommunityEvent[] = [
+
+export const PRIZES: DemoPrize[] = [
+  {
+    rank: "01",
+    tier: "First Prize",
+    amount: "£30,000",
+    numericValue: 30000,
+    description:
+      "The grand award of £30,000, recognising the first-place recipient selected through the campaign's prize selection process.",
+    featured: true,
+  },
+  {
+    rank: "02",
+    tier: "Second Prize",
+    amount: "£20,000",
+    numericValue: 20000,
+    description:
+      "A £20,000 award presented to the second-place recipient in recognition of their successful selection.",
+  },
+  {
+    rank: "03",
+    tier: "Third Prize",
+    amount: "£10,000",
+    numericValue: 10000,
+    description:
+      "A £10,000 award recognising the third-place recipient in the campaign.",
+  },
+  {
+    rank: "04",
+    tier: "Additional Prize",
+    amount: "£3,000",
+    numericValue: 3000,
+    description:
+      "An additional £3,000 award extending the campaign's recognition to another eligible recipient.",
+  },
+  {
+    rank: "05",
+    tier: "Additional Prize",
+    amount: "£2,000",
+    numericValue: 2000,
+    description:
+      "A further £2,000 award providing another eligible recipient with an opportunity to benefit from the campaign.",
+  },
+];
+
+export const COMMUNITY_EVENTS: CommunityEvent[] = [
   {
     id: "winter-hamper-drive",
     title: "Winter Community Hamper Packing Day",
     date: "28 November 2026",
     time: "10:00 – 15:30 GMT",
-    location: "St. Jude Civic Hall, Manchester (Demo Venue)",
+    location: "St. Jude Civic Hall, Manchester",
     category: "Community Support",
     summary:
-      "Local volunteers come together to assemble seasonal pantry boxes, warm woollen accessories, and handwritten greeting cards.",
+      "Bringing volunteers and community members together to prepare seasonal food hampers, winter essentials and thoughtful gifts for households in need.",
     fullDescription:
-      "In this illustrative community event, neighbours and volunteers gather at a local civic hall to pack seasonal food hampers and winter essentials for households across Greater Manchester. Stations are organised for non-perishable sorting, ribbon wrapping, and accessibility-friendly packing.",
+      "A community support initiative bringing together volunteers to organise and prepare seasonal food hampers and essential winter supplies. Activities include sorting non-perishable food items, preparing household packages and coordinating the distribution of donated essentials to beneficiaries.",
     accessibilityNote:
-      "Step-free hall entrance, seated packing tables, and accessible washrooms.",
-    capacityNote: "Illustrative demo event · Open community showcase",
-    imageSrc: "/src/assets/images/event_winter_hamper_drive_1795684559784.jpg",
+      "Step-free hall entrance, seated packing tables and accessible washrooms.",
+    capacityNote: "Community volunteering initiative",
+    imageSrc:
+      "/src/assets/images/event_winter_hamper_drive_1795684559784.jpg",
     imageAlt:
-      "Community volunteers smiling while tying cream and gold ribbons around wicker Christmas gift hampers in a sunlit British hall",
+      "Community volunteers preparing Christmas food hampers and winter essentials in a community hall",
   },
   {
     id: "candlelight-carols",
     title: "Lantern & Carols Courtyard Evening",
     date: "5 December 2026",
     time: "17:30 – 19:30 GMT",
-    location: "Abbey Green Courtyard, Bath (Demo Venue)",
+    location: "Abbey Green Courtyard, Bath",
     category: "Seasonal Gathering",
     summary:
-      "An outdoor lantern-lit evening of traditional acoustic carols, spiced apple juice, and neighbourly connection.",
+      "An evening of traditional Christmas carols, warm refreshments and meaningful connections among families and neighbours.",
     fullDescription:
-      "An illustrative open-air evening bringing residents of all ages together beneath warm courtyard lanterns. Local choirs lead classic winter carols while volunteers serve complimentary hot spiced apple juice and mince pies.",
+      "A seasonal community gathering celebrating togetherness through traditional Christmas carols and shared experiences. Residents, families and community members are invited to enjoy an evening of acoustic performances, festive refreshments and opportunities to connect with neighbours.",
     accessibilityNote:
-      "Paved level courtyard access, large-print lyric sheets, and priority seating.",
-    capacityNote: "Illustrative demo event · Family-friendly",
-    imageSrc: "/src/assets/images/event_candlelight_carols_1795684560510.jpg",
+      "Paved level courtyard access, large-print lyric sheets and priority seating.",
+    capacityNote: "Family-friendly community gathering",
+    imageSrc:
+      "/src/assets/images/event_candlelight_carols_1795684560510.jpg",
     imageAlt:
-      "Neighbours holding warm candles in a historic British stone courtyard adorned with evergreen wreaths at dusk",
+      "Community members enjoying a candlelit Christmas carol gathering in a historic courtyard",
   },
   {
     id: "senior-festive-tea",
     title: "Silver Years Festive Afternoon Tea",
     date: "12 December 2026",
     time: "14:00 – 16:30 GMT",
-    location: "Meadowside Conservatory, Edinburgh (Demo Venue)",
+    location: "Meadowside Conservatory, Edinburgh",
     category: "Companionship",
     summary:
-      "A calm afternoon tea with freshly baked scones, festive table games, and unhurried conversation for older residents.",
+      "Creating meaningful moments for older residents through afternoon tea, festive activities, music and friendly conversation.",
     fullDescription:
-      "Designed around warm companionship during the winter months, this illustrative afternoon tea welcomes older community members for china-pot tea, seasonal pastries, gentle acoustic music, and friendly conversation in a quiet, sunlit room.",
+      "A dedicated community companionship gathering designed to celebrate and appreciate older members of the community. Guests can enjoy afternoon tea, seasonal refreshments, gentle music and relaxed conversation in a welcoming environment.",
     accessibilityNote:
-      "Hearing loop available, dietary options prepared, ground-floor conservatory.",
-    capacityNote: "Illustrative demo event · Quiet sensory-aware space",
-    imageSrc: "/src/assets/images/event_senior_festive_tea_1795684561404.jpg",
+      "Hearing loop available, dietary options prepared and ground-floor conservatory.",
+    capacityNote: "Community companionship gathering",
+    imageSrc:
+      "/src/assets/images/event_senior_festive_tea_1795684561404.jpg",
     imageAlt:
-      "Older residents laughing and enjoying afternoon tea, mince pies, and festive table settings in a bright British room",
+      "Older community members sharing afternoon tea and festive refreshments in a welcoming room",
   },
   {
     id: "family-toy-workshop",
     title: "Neighbourhood Gift-Wrapping Workshop",
     date: "16 December 2026",
     time: "16:00 – 19:30 GMT",
-    location: "Oakwood Barn Community Centre, Birmingham (Demo Venue)",
+    location: "Oakwood Barn Community Centre, Birmingham",
     category: "Family Initiative",
     summary:
-      "Kraft paper, pine sprigs, and ribbons ready for families and volunteers to wrap children’s books and winter gifts.",
+      "Bringing families and volunteers together to prepare beautifully wrapped children's books, games and seasonal gifts.",
     fullDescription:
-      "An illustrative hands-on workshop where community members help wrap donated children’s storybooks, board games, and warm winter coats using recyclable kraft paper and twine ready for local distribution.",
+      "A family-focused community initiative where volunteers and residents come together to prepare donated children's storybooks, board games and winter gifts. The activity promotes generosity, participation and shared responsibility in supporting families during the festive season.",
     accessibilityNote:
-      "Wide table aisles, adjustable chairs, and warm non-alcoholic refreshments.",
-    capacityNote: "Illustrative demo event · Materials provided",
-    imageSrc: "/src/assets/images/event_family_toy_workshop_1795684562014.jpg",
+      "Wide table aisles, adjustable chairs and warm non-alcoholic refreshments.",
+    capacityNote: "Family and volunteer activity",
+    imageSrc:
+      "/src/assets/images/event_family_toy_workshop_1795684562014.jpg",
     imageAlt:
-      "Volunteers wrapping gift boxes with brown kraft paper, pine sprigs, and gold ribbon on long oak tables",
+      "Volunteers preparing children's gifts using kraft paper, decorative sprigs and gold ribbons",
   },
   {
     id: "new-year-hope-supper",
     title: "Community Table: Warm Winter Supper",
     date: "20 December 2026",
     time: "18:00 – 21:00 GMT",
-    location: "Foundry Hall, Southwark, London (Demo Venue)",
+    location: "Foundry Hall, Southwark, London",
     category: "Shared Meal",
     summary:
-      "A candlelit communal two-course winter supper bringing together neighbours, volunteers, and local community partners.",
+      "An evening of shared food, meaningful conversations and community appreciation, bringing neighbours and volunteers together.",
     fullDescription:
-      "Rounding out the seasonal calendar, this illustrative supper brings people around shared oak tables for warm seasonal food, conversation, and appreciation for local volunteers before the festive break.",
+      "A seasonal community supper celebrating generosity, friendship and the spirit of togetherness. Community members, volunteers and local partners are invited to share a meal, exchange experiences and recognise the contributions of those working to strengthen their neighbourhoods.",
     accessibilityNote:
-      "Vegetarian, vegan, and allergen-labelled menu; step-free main hall.",
-    capacityNote: "Illustrative demo event · Free community seating",
-    imageSrc: "/src/assets/images/event_new_year_hope_supper_1795684561681.jpg",
+      "Vegetarian, vegan and allergen-labelled menu; step-free main hall.",
+    capacityNote: "Community dining gathering",
+    imageSrc:
+      "/src/assets/images/event_new_year_hope_supper_1795684561681.jpg",
     imageAlt:
-      "Neighbours sharing a candlelit winter dinner around a long wooden table decorated with linen and pine branches",
+      "Neighbours sharing a festive winter supper around a beautifully decorated communal table",
   },
-]
+];
 
 export const HOW_TO_ENTER_STEPS: HowToEnterStep[] = [
   {
     step: "01",
-    title: "Review the Demo Rules",
+    title: "Review the Campaign Guidelines",
     description:
-      "Read the educational campaign announcement, eligibility checklist, and fee-free terms before testing the form.",
+      "Read the official campaign announcement, eligibility requirements, prize information and Terms & Conditions before submitting your entry.",
   },
   {
     step: "02",
-    title: "Confirm Eligibility",
+    title: "Check Your Eligibility",
     description:
-      "Verify that the simulated entrant meets the 18+ age requirement and UK / eligible region residency criteria.",
+      "Ensure that you meet the minimum age, residency and participation requirements outlined in the official campaign rules.",
   },
   {
     step: "03",
-    title: "Complete Simulated Entry",
+    title: "Complete Your Entry",
     description:
-      "Try the client-side entry form below using sample or fictional details. No real data is transmitted or stored.",
+      "Provide the required information through the official campaign entry form. Ensure that all submitted details are accurate and complete.",
   },
   {
     step: "04",
-    title: "Receive Demo Reference",
+    title: "Receive Your Confirmation",
     description:
-      "Observe how a confirmation receipt is displayed immediately on submission without payment or release charges.",
+      "After successfully submitting your entry, retain your confirmation reference for future correspondence and entry verification.",
   },
   {
     step: "05",
-    title: "Follow Schedule Milestones",
+    title: "Follow Campaign Announcements",
     description:
-      "Track the documented draw on 24 December, private notification on 25 December, and public announcement on 26 December.",
+      "Follow the published campaign schedule for entry closure, recipient selection, notifications and official winner announcements.",
   },
-]
+];
 
 export const ELIGIBILITY_RULES = [
-  "Minimum age of 18 years at the time of entry (illustrative standard UK requirement).",
-  "Legal resident within the United Kingdom or explicitly listed eligible regions.",
-  "One entry per person during the entry window (1 December – 23 December 2026).",
-  "Accurate contact details and agreement to the published Terms & Privacy Notice.",
-]
+  "Participants must be at least 18 years old at the time of entry.",
+  "Participants must be legal residents of the United Kingdom or another region expressly identified as eligible in the official campaign terms.",
+  "Only one valid entry is permitted per person during the campaign period of 1 December – 23 December 2026.",
+  "Participants must provide accurate contact information and agree to the published Terms & Conditions and Privacy Notice.",
+];
 
 export const INELIGIBLE_PARTICIPANTS = [
-  "Organisers, staff, or volunteers directly administering the campaign or draw.",
-  "Individuals involved in winner selection, verification, or prize distribution.",
-  "Immediate household members of campaign administrators where conflicts of interest apply.",
-  "Duplicate, automated, or manipulated entries attempting to bypass single-entry limits.",
-]
+  "Organisers, employees and volunteers directly responsible for administering the campaign or its prize selection process.",
+  "Individuals directly involved in winner selection, verification or prize distribution.",
+  "Immediate household members of campaign administrators where a conflict of interest exists.",
+  "Duplicate, fraudulent, automated or manipulated entries intended to bypass the campaign participation requirements.",
+];
 
 export const CAMPAIGN_TIMELINE: TimelineMilestone[] = [
   {
@@ -255,80 +305,88 @@ export const CAMPAIGN_TIMELINE: TimelineMilestone[] = [
     title: "Campaign Announcement",
     phase: "Stage 01",
     description:
-      "Official educational demo announcement published alongside complete terms, privacy notice, and prize schedule.",
+      "The official campaign announcement is published, providing participants with access to the campaign guidelines, eligibility requirements, prize information and participation terms.",
   },
   {
     date: "1 December 2026",
     title: "Entries Open",
     phase: "Stage 02",
     description:
-      "Simulated entry window opens at 00:00 GMT. Participation is completely free with no purchase required.",
+      "The official participation period opens at 00:00 GMT. Eligible participants can submit their entries through the campaign website.",
   },
   {
     date: "23 December 2026",
     title: "Entries Close",
     phase: "Stage 03",
     description:
-      "Entry window closes at 23:59 GMT. Duplicate or invalid submissions are removed prior to selection.",
+      "The participation period closes at 23:59 GMT. Submitted entries are reviewed against the published eligibility and participation requirements.",
   },
   {
     date: "24 December 2026",
     title: "Winner Selection",
     phase: "Stage 04",
     description:
-      "Documented, independent random draw conducted across all eligible entries with date and method recorded.",
+      "The scheduled prize selection takes place in accordance with the published campaign rules and documented selection procedure.",
   },
   {
     date: "25 December 2026",
     title: "Winner Notification",
     phase: "Stage 05",
     description:
-      "Selected recipients notified privately via verified contact details with a clear, fee-free verification process.",
+      "Selected recipients are contacted privately using their submitted contact information and guided through the official verification process.",
   },
   {
     date: "26 December 2026",
-    title: "Public Announcement",
+    title: "Official Winner Announcement",
     phase: "Stage 06",
     description:
-      "Public announcement of confirmed winners published only after obtaining express consent.",
+      "Confirmed campaign winners are announced through the official communication channels, subject to verification and applicable privacy requirements.",
   },
-]
+];
 
 export const GOVERNANCE_POLICIES: PolicyItem[] = [
   {
     id: "terms",
-    title: "Official Terms & Conditions (Educational Demo)",
+    title: "Official Terms & Conditions",
     summary:
-      "Clear rules demonstrating transparent, fee-free giveaway governance for Community Giving Foundation — UK.",
+      "The rules, participation requirements and responsibilities governing the Helping Hands Company community campaign.",
     points: [
-      "Educational Purpose Only: This entire website is a non-commercial UI/UX demonstration using mock data. No real prizes, funds, or contracts exist.",
-      "Zero Fees Policy: Legitimate giveaways charge no entry fee, claim fee, delivery fee, tax payment, or processing fee at any stage.",
-      "Entry Period: Illustrative opening on 1 December 2026 and closing on 23 December 2026 (following the 27 November 2026 announcement).",
-      "Fair Draw & Substitution: Selection is conducted via a documented random draw. Any real-world substitution would only occur for equal or greater value where lawful.",
-      "Independent Governance: Operated solely as an illustrative Community Giving Foundation — UK demo with no endorsement from external agencies.",
+      "Campaign Administration: The campaign is organised by Helping Hands Company — UK Branch and administered in accordance with its published campaign rules.",
+      "Participation: All participants must satisfy the stated eligibility requirements and submit accurate information through the official entry process.",
+      "Entry Period: The campaign opens on 1 December 2026 and closes on 23 December 2026, following its announcement on 27 November 2026.",
+      "Prize Allocation: The campaign features five prize categories with a combined stated value of £65,000. Prize allocation and recipient verification are subject to the published campaign terms.",
+      "Winner Selection: Recipient selection must follow the documented selection procedure and eligibility requirements published by the campaign organiser.",
+      "Winner Verification: Selected recipients must complete the official verification process before any award is confirmed or distributed.",
+      "Changes and Updates: Any material changes to the campaign arrangements must be communicated through the official campaign channels, subject to applicable law.",
     ],
   },
   {
     id: "privacy",
-    title: "Privacy Notice & Data Minimisation",
+    title: "Privacy Notice & Data Protection",
     summary:
-      "Explains how the simulated form behaves and how real UK campaigns protect entrant privacy.",
+      "Information about how participant details are collected, used, protected and retained throughout the campaign.",
     points: [
-      "No Real Data Collected: This demo application processes simulated entries strictly in local browser memory and discards them on refresh or reset.",
-      "Do Not Enter Sensitive Details: Never submit real banking credentials, passwords, identity documents, or private personal data into this demonstration.",
-      "Minimum Necessary Verification: In a real UK campaign, verification would never request bank passwords, one-time security codes, or cryptocurrency.",
-      "Contact for Demo Questions: Reach the fictional demonstration contact at hello@communitygiving.example.",
+      "Information Collection: Personal information is collected only where necessary to administer participation, verify eligibility and communicate with participants.",
+      "Purpose of Processing: Submitted information is used for campaign administration, entry management, recipient verification and relevant campaign communications.",
+      "Data Protection: Personal information must be handled securely and in accordance with applicable UK data protection legislation.",
+      "Data Minimisation: Participants should only be asked to provide information reasonably necessary for campaign administration and verification.",
+      "Information Security: Banking passwords, one-time security codes and cryptocurrency wallet credentials must never be requested as part of campaign verification.",
+      "Data Retention: Personal information is retained only for the period necessary to fulfil legitimate campaign administration and legal obligations.",
+      "Privacy Enquiries: Participants may contact the campaign team through the official contact details published on this website for privacy-related enquiries.",
     ],
   },
   {
     id: "social",
-    title: "Social Media & Anti-Fraud Disclaimer",
+    title: "Social Media & Anti-Fraud Policy",
     summary:
-      "Standard transparency statement for promotional social posts and participant protection.",
+      "Guidance for identifying official campaign communications and protecting participants against impersonation and fraudulent activity.",
     points: [
-      "Platform Independence: This educational demo is not sponsored, endorsed, administered by, or associated with Meta, Facebook, Instagram, or X.",
-      "No Direct-Message Payment Requests: Community Giving Foundation — UK will never request fees, security codes, or payment details over social media.",
-      "Official Domain Verification: Always verify announcements on the official campaign domain rather than forwarded messages.",
+      "Official Communications: Campaign announcements and updates should be verified through the official campaign website and authorised communication channels.",
+      "Platform Independence: Social media platforms are communication channels and do not administer or guarantee the campaign or its prizes.",
+      "No Impersonation: Participants should disregard messages from unauthorised accounts claiming to represent the campaign organiser.",
+      "Payment Security: Participants must never disclose banking passwords, one-time security codes or sensitive financial credentials to anyone claiming to represent the campaign.",
+      "Official Verification: Winner notifications and verification instructions must be confirmed through the organiser's authorised communication channels.",
+      "Fraud Reporting: Suspicious messages, impersonation attempts and requests for unauthorised payments should be reported to the campaign organiser.",
     ],
   },
-]
+];
