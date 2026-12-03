@@ -65,7 +65,49 @@ export const DEMO_NAV_LINKS = [
   { label: "Contact", href: "#contact" },
 ]
 
-
+export const DEMO_PRIZES: DemoPrize[] = [
+  {
+    rank: "01",
+    tier: "First Prize",
+    amount: "£30,000",
+    numericValue: 30000,
+    description:
+      "The grand prize, awarded to the first-place winner in recognition of their successful selection.",
+    featured: true,
+  },
+  {
+    rank: "02",
+    tier: "Second Prize",
+    amount: "£20,000",
+    numericValue: 20000,
+    description:
+      "The second-place award, recognising another outstanding winner in the seasonal prize selection.",
+  },
+  {
+    rank: "03",
+    tier: "Third Prize",
+    amount: "£10,000",
+    numericValue: 10000,
+    description:
+      "A substantial third-place award presented to the selected recipient.",
+  },
+  {
+    rank: "04",
+    tier: "Additional Prize",
+    amount: "£3,000",
+    numericValue: 3000,
+    description:
+      "An additional community award providing further opportunities for selected participants to receive recognition.",
+  },
+  {
+    rank: "05",
+    tier: "Additional Prize",
+    amount: "£2,000",
+    numericValue: 2000,
+    description:
+      "An additional award completing the prize allocation and extending the opportunity to more selected recipients.",
+  },
+]
 
 
 export const PRIZES: DemoPrize[] = [
@@ -128,7 +170,7 @@ export const COMMUNITY_EVENTS: CommunityEvent[] = [
       "Step-free hall entrance, seated packing tables and accessible washrooms.",
     capacityNote: "Community volunteering initiative",
     imageSrc:
-      "/assets/images/event_winter_hamper_drive_1795684559784.jpg",
+      "/src/assets/images/event_winter_hamper_drive_1795684559784.jpg",
     imageAlt:
       "Community volunteers preparing Christmas food hampers and winter essentials in a community hall",
   },
@@ -147,7 +189,7 @@ export const COMMUNITY_EVENTS: CommunityEvent[] = [
       "Paved level courtyard access, large-print lyric sheets and priority seating.",
     capacityNote: "Family-friendly community gathering",
     imageSrc:
-      "/assets/images/event_candlelight_carols_1795684560510.jpg",
+      "/src/assets/images/event_candlelight_carols_1795684560510.jpg",
     imageAlt:
       "Community members enjoying a candlelit Christmas carol gathering in a historic courtyard",
   },
@@ -166,7 +208,7 @@ export const COMMUNITY_EVENTS: CommunityEvent[] = [
       "Hearing loop available, dietary options prepared and ground-floor conservatory.",
     capacityNote: "Community companionship gathering",
     imageSrc:
-      "/assets/images/event_senior_festive_tea_1795684561404.jpg",
+      "/src/assets/images/event_senior_festive_tea_1795684561404.jpg",
     imageAlt:
       "Older community members sharing afternoon tea and festive refreshments in a welcoming room",
   },
@@ -185,7 +227,7 @@ export const COMMUNITY_EVENTS: CommunityEvent[] = [
       "Wide table aisles, adjustable chairs and warm non-alcoholic refreshments.",
     capacityNote: "Family and volunteer activity",
     imageSrc:
-      "/assets/images/event_family_toy_workshop_1795684562014.jpg",
+      "/src/assets/images/event_family_toy_workshop_1795684562014.jpg",
     imageAlt:
       "Volunteers preparing children's gifts using kraft paper, decorative sprigs and gold ribbons",
   },
@@ -204,7 +246,7 @@ export const COMMUNITY_EVENTS: CommunityEvent[] = [
       "Vegetarian, vegan and allergen-labelled menu; step-free main hall.",
     capacityNote: "Community dining gathering",
     imageSrc:
-      "/assets/images/event_new_year_hope_supper_1795684561681.jpg",
+      "/src/assets/images/event_new_year_hope_supper_1795684561681.jpg",
     imageAlt:
       "Neighbours sharing a festive winter supper around a beautifully decorated communal table",
   },

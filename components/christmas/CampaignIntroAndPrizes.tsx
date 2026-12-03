@@ -180,9 +180,7 @@ export function CampaignIntroAndPrizes() {
                   </CardHeader>
                   <CardContent className="mt-4 flex flex-1 flex-col justify-between p-0">
                     <p className="text-sm leading-[1.7] text-[#1A3150]/85">
-                      Combined illustrative prize total across five tiers (£30k
-                      + £20k + £10k + £3k + £2k). All awards are strictly
-                      simulated for educational demonstration.
+                     A combined prize pool of £65,000 across five award categories. Enter for an opportunity to win, subject to eligibility requirements and the official campaign Terms & Conditions. No purchase necessary.
                     </p>
                     
                   </CardContent>
