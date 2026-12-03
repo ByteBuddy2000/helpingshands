@@ -2,6 +2,7 @@
 
 "use client"
 
+import { useState } from "react"
 import { Mail, MapPin, ShieldCheck, ArrowUpRight } from "lucide-react"
 import {
   Accordion,
@@ -81,9 +82,62 @@ const GOVERNANCE_POLICIES = [
 ]
 
 export function GovernanceAndContactSection() {
+  const [form, setForm] = useState({ name: "", email: "", message: "" })
+  const [status, setStatus] = useState<
+    "idle" | "submitting" | "success" | "error"
+  >("idle")
+  const [errorMessage, setErrorMessage] = useState("")
+
   const scrollToTop = (e: React.MouseEvent<HTMLAnchorElement>) => {
     e.preventDefault()
     window.scrollTo({ top: 0, behavior: "smooth" })
+  }
+
+  const handleSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
+    event.preventDefault()
+    setStatus("submitting")
+    setErrorMessage("")
+
+    try {
+      const response = await fetch("/api/sendMail", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          ...form,
+          topic: "Christmas giveaway information",
+        }),
+      })
+      const result: unknown = await response.json()
+
+      if (!response.ok) {
+        const message =
+          typeof result === "object" &&
+          result !== null &&
+          "message" in result &&
+          typeof result.message === "string"
+            ? result.message
+            : "Unable to send your enquiry. Please try again."
+        throw new Error(message)
+      }
+
+      setForm({ name: "", email: "", message: "" })
+      setStatus("success")
+    } catch (error) {
+      setErrorMessage(
+        error instanceof Error
+          ? error.message
+          : "Unable to send your enquiry. Please try again."
+      )
+      setStatus("error")
+    }
+  }
+
+  const handleField = (field: keyof typeof form, value: string) => {
+    setForm((current) => ({ ...current, [field]: value }))
+    if (status === "error" || status === "success") {
+      setStatus("idle")
+      setErrorMessage("")
+    }
   }
 
   return (
@@ -337,6 +391,104 @@ export function GovernanceAndContactSection() {
                     Contact Campaign Support
                     <ArrowUpRight className="h-4 w-4" />
                   </Link>
+
+                  <form
+                    onSubmit={handleSubmit}
+                    className="space-y-4 border-t border-[#FFFEFA]/15 pt-5"
+                  >
+                    <p className="text-xs leading-relaxed text-[#FFFEFA]/75">
+                      Or send us a campaign enquiry. Please do not include
+                      passwords, bank details or other sensitive information.
+                    </p>
+
+                    <div>
+                      <label
+                        htmlFor="campaign-contact-name"
+                        className="block text-xs font-semibold text-[#DBCEAC]"
+                      >
+                        Your name
+                      </label>
+                      <input
+                        id="campaign-contact-name"
+                        name="name"
+                        type="text"
+                        required
+                        minLength={2}
+                        maxLength={100}
+                        autoComplete="name"
+                        value={form.name}
+                        onChange={(event) =>
+                          handleField("name", event.target.value)
+                        }
+                        className="mt-1 block w-full rounded border border-[#FFFEFA]/25 bg-[#1A3150] px-3 py-2.5 text-sm text-[#FFFEFA] outline-none focus:border-[#C6B993]"
+                      />
+                    </div>
+
+                    <div>
+                      <label
+                        htmlFor="campaign-contact-email"
+                        className="block text-xs font-semibold text-[#DBCEAC]"
+                      >
+                        Email address
+                      </label>
+                      <input
+                        id="campaign-contact-email"
+                        name="email"
+                        type="email"
+                        required
+                        maxLength={254}
+                        autoComplete="email"
+                        value={form.email}
+                        onChange={(event) =>
+                          handleField("email", event.target.value)
+                        }
+                        className="mt-1 block w-full rounded border border-[#FFFEFA]/25 bg-[#1A3150] px-3 py-2.5 text-sm text-[#FFFEFA] outline-none focus:border-[#C6B993]"
+                      />
+                    </div>
+
+                    <div>
+                      <label
+                        htmlFor="campaign-contact-message"
+                        className="block text-xs font-semibold text-[#DBCEAC]"
+                      >
+                        Your message
+                      </label>
+                      <textarea
+                        id="campaign-contact-message"
+                        name="message"
+                        required
+                        minLength={10}
+                        maxLength={3000}
+                        rows={4}
+                        value={form.message}
+                        onChange={(event) =>
+                          handleField("message", event.target.value)
+                        }
+                        className="mt-1 block w-full resize-y rounded border border-[#FFFEFA]/25 bg-[#1A3150] px-3 py-2.5 text-sm text-[#FFFEFA] outline-none focus:border-[#C6B993]"
+                      />
+                    </div>
+
+                    <button
+                      type="submit"
+                      disabled={status === "submitting"}
+                      className="inline-flex h-11 w-full items-center justify-center rounded border border-[#C6B993] px-5 text-xs font-bold text-[#FFFEFA] transition-colors hover:bg-[#C6B993]/15 disabled:cursor-not-allowed disabled:opacity-60"
+                    >
+                      {status === "submitting"
+                        ? "Sending enquiry…"
+                        : "Send campaign enquiry"}
+                    </button>
+
+                    {status === "success" && (
+                      <p role="status" className="text-sm text-[#DBCEAC]">
+                        Thank you. Your enquiry has been sent to our team.
+                      </p>
+                    )}
+                    {status === "error" && (
+                      <p role="alert" className="text-sm text-[#FFB4A3]">
+                        {errorMessage}
+                      </p>
+                    )}
+                  </form>
                 </div>
               </div>
             </div>
