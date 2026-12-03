@@ -40,10 +40,10 @@ export default function ChristmasCampaign() {
         onContactClick={() => scrollToSection("#contact")}
       />
       <main id="main-content">
-        <ChristmasHero
+        {/* <ChristmasHero
           onTryForm={() => scrollToSection("#enter")}
           onExploreEvents={() => scrollToSection("#events")}
-        />
+        /> */}
 
         <CampaignIntroAndPrizes />
 

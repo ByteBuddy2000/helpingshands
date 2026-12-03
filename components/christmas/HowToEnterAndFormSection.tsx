@@ -139,7 +139,7 @@ export function HowToEnterAndFormSection() {
                 </span>
               </h2>
               <p className="mt-4 text-[15px] leading-[1.8] text-[#4a5a6f]">
-               Take your chance to participate in the Christmas Giveaway 2026 for an opportunity to win exciting prizes. Complete your entry, confirm your eligibility, and join the campaign before the closing date.
+                Take your chance to participate in the Christmas Giveaway 2026 for an opportunity to win exciting prizes. Complete your entry, confirm your eligibility, and join the campaign before the closing date.
               </p>
             </RevealFromBottom>
 
@@ -165,382 +165,379 @@ export function HowToEnterAndFormSection() {
 
           </div>
 
-        
-{/* Right: Official Campaign Entry Form */}
-<RevealFromBottom
-  distance={40}
-  delay={0.08}
-  className="lg:col-span-7"
->
-  <Card className="rounded-xl border border-[#DBCEAC] bg-[#FEFDFA] p-6 text-[#17263d] shadow-md ring-0 sm:p-8">
-    <CardHeader className="border-b border-[#e5dfd2] p-0 pb-5">
-      <div className="flex flex-wrap items-center justify-between gap-3">
-        <div>
-          <p className="text-[11px] font-bold tracking-[0.18em] text-[#B66D50] uppercase">
-            Christmas Giveaway 2026 · Official Entry
-          </p>
 
-          <CardTitle className="font-display mt-1 text-2xl font-extrabold tracking-[-0.025em] text-[#1A3150]">
-            Enter the Community Giveaway
-          </CardTitle>
-
-          <p className="mt-2 text-sm leading-relaxed text-[#627285]">
-            Complete the form below to register your participation
-            in the Helping Hands Christmas Community Giveaway.
-          </p>
-        </div>
-      </div>
-
-      <div className="mt-4 flex items-start gap-2.5 rounded-md border border-[#e5dfd2] bg-[#f5f2eb] p-3 text-xs leading-relaxed text-[#4a5a6f]">
-        <AlertCircle
-          className="mt-0.5 h-4 w-4 shrink-0 text-[#B66D50]"
-          aria-hidden="true"
-        />
-
-        <span>
-          <strong className="text-[#1A3150]">
-            Important participation information.
-          </strong>{" "}
-          Please provide accurate information and review the
-          eligibility requirements before submitting your entry.
-          Participation is subject to the official campaign
-          Terms & Conditions. No purchase or entry fee is required.
-        </span>
-      </div>
-    </CardHeader>
-
-    <CardContent className="mt-6 p-0">
-      <AnimatePresence mode="wait">
-        {receiptCode ? (
-          <motion.div
-            key="entry-receipt"
-            initial={{ opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -12 }}
-            transition={{
-              duration: 0.25,
-              ease: [0.16, 1, 0.3, 1],
-            }}
-            className="rounded-lg border border-[#C6B993] bg-[#f5f2eb] p-6"
+          {/* Right: Official Campaign Entry Form */}
+          <RevealFromBottom
+            distance={40}
+            delay={0.08}
+            className="lg:col-span-7"
           >
-            <div className="flex items-start gap-3">
-              <CheckCircle2
-                className="mt-0.5 h-6 w-6 shrink-0 text-[#B66D50]"
-                aria-hidden="true"
-              />
+            <Card className="rounded-xl border border-[#DBCEAC] bg-[#FEFDFA] p-6 text-[#17263d] shadow-md ring-0 sm:p-8">
+              <CardHeader className="border-b border-[#e5dfd2] p-0 pb-5">
+                <div className="flex flex-wrap items-center justify-between gap-3">
+                  <div>
+                    <p className="text-[11px] font-bold tracking-[0.18em] text-[#B66D50] uppercase">
+                      Christmas Giveaway 2026 · Official Entry
+                    </p>
 
-              <div>
-                <p className="text-xs font-bold tracking-[0.16em] text-[#8a7040] uppercase">
-                  Entry Confirmation
-                </p>
+                    <CardTitle className="font-display mt-1 text-2xl font-extrabold tracking-[-0.025em] text-[#1A3150]">
+                      Enter the Community Giveaway
+                    </CardTitle>
 
-                <h3 className="font-display mt-1 text-xl font-extrabold text-[#1A3150]">
-                  Your Entry Has Been Received
-                </h3>
-
-                <p className="mt-2 text-sm leading-relaxed text-[#4a5a6f]">
-                  Thank you,{" "}
-                  <strong className="text-[#1A3150]">
-                    {form.fullName}
-                  </strong>
-                  . Your campaign entry has been successfully
-                  submitted.
-                </p>
-
-                <div className="mt-4 rounded-md border border-[#DBCEAC] bg-[#FFFEFA] p-4">
-                  <p className="text-[10px] font-bold tracking-[0.15em] text-[#8a7040] uppercase">
-                    Your Entry Reference
-                  </p>
-
-                  <p className="mt-1 text-lg font-extrabold tracking-wide text-[#1A3150]">
-                    {receiptCode}
-                  </p>
-
-                  <p className="mt-2 text-xs leading-relaxed text-[#627285]">
-                    Please retain this reference for future
-                    correspondence and entry verification.
-                  </p>
+                    <p className="mt-2 text-sm leading-relaxed text-[#627285]">
+                      Complete the form below to register your participation
+                      in the Helping Hands Christmas Community Giveaway.
+                    </p>
+                  </div>
                 </div>
 
-                <p className="mt-4 text-xs leading-relaxed text-[#627285]">
-                  Entry confirmation does not constitute a
-                  guarantee of selection. All entries remain
-                  subject to the published eligibility
-                  requirements and campaign rules.
-                </p>
-
-                <Button
-                  type="button"
-                  onClick={resetForm}
-                  className="mt-5 h-10 cursor-pointer gap-2 rounded bg-[#162842] px-5 text-xs font-bold text-[#FFFEFA] hover:bg-[#213C5C]"
-                >
-                  <RotateCcw
-                    className="h-3.5 w-3.5 text-[#C6B993]"
+                <div className="mt-4 flex items-start gap-2.5 rounded-md border border-[#e5dfd2] bg-[#f5f2eb] p-3 text-xs leading-relaxed text-[#4a5a6f]">
+                  <AlertCircle
+                    className="mt-0.5 h-4 w-4 shrink-0 text-[#B66D50]"
                     aria-hidden="true"
                   />
-                  <span>Return to Campaign</span>
-                </Button>
-              </div>
-            </div>
-          </motion.div>
-        ) : (
-          <motion.form
-            key="campaign-entry-form"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            onSubmit={handleSubmit}
-            noValidate
-            className="space-y-5"
-          >
-            {/* Personal Information */}
-            <div>
-              <h3 className="text-sm font-extrabold text-[#1A3150]">
-                Personal Information
-              </h3>
 
-              <p className="mt-1 text-xs text-[#627285]">
-                Enter your details as they appear on your
-                official identification.
-              </p>
-            </div>
+                  <span>
+                    <strong className="text-[#1A3150]">
+                      Important participation information.
+                    </strong>{" "}
+                    Please provide accurate information and review the
+                    eligibility requirements before submitting your entry.
+                    Participation is subject to the official campaign
+                    Terms & Conditions. No purchase or entry fee is required.
+                  </span>
+                </div>
+              </CardHeader>
 
-            <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
-              <div>
-                <Label
-                  htmlFor="fullName"
-                  className="text-xs font-bold tracking-[0.08em] text-[#1A3150] uppercase"
-                >
-                  Full Legal Name{" "}
-                  <span className="text-[#B66D50]">*</span>
-                </Label>
+              <CardContent className="mt-6 p-0">
+                <AnimatePresence mode="wait">
+                  {receiptCode ? (
+                    <motion.div
+                      key="entry-receipt"
+                      initial={{ opacity: 0, y: 16 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      exit={{ opacity: 0, y: -12 }}
+                      transition={{
+                        duration: 0.25,
+                        ease: [0.16, 1, 0.3, 1],
+                      }}
+                      className="rounded-lg border border-[#C6B993] bg-[#f5f2eb] p-6"
+                    >
+                      <div className="flex items-start gap-3">
+                        <CheckCircle2
+                          className="mt-0.5 h-6 w-6 shrink-0 text-[#B66D50]"
+                          aria-hidden="true"
+                        />
 
-                <Input
-                  id="fullName"
-                  type="text"
-                  autoComplete="name"
-                  value={form.fullName}
-                  onChange={(e) =>
-                    setForm((p) => ({
-                      ...p,
-                      fullName: e.target.value,
-                    }))
-                  }
-                  placeholder="Enter your full name"
-                  required
-                  className="mt-2 h-11 rounded border-[#d6cfc0] bg-[#FFFEFA] px-3.5 text-sm text-[#17263d]"
-                />
-              </div>
+                        <div>
+                          <p className="text-xs font-bold tracking-[0.16em] text-[#8a7040] uppercase">
+                            Entry Confirmation
+                          </p>
 
-              <div>
-                <Label
-                  htmlFor="email"
-                  className="text-xs font-bold tracking-[0.08em] text-[#1A3150] uppercase"
-                >
-                  Email Address{" "}
-                  <span className="text-[#B66D50]">*</span>
-                </Label>
+                          <h3 className="font-display mt-1 text-xl font-extrabold text-[#1A3150]">
+                            Your Entry Has Been Received
+                          </h3>
 
-                <Input
-                  id="email"
-                  type="email"
-                  autoComplete="email"
-                  value={form.email}
-                  onChange={(e) =>
-                    setForm((p) => ({
-                      ...p,
-                      email: e.target.value,
-                    }))
-                  }
-                  placeholder="Enter your email address"
-                  required
-                  className="mt-2 h-11 rounded border-[#d6cfc0] bg-[#FFFEFA] px-3.5 text-sm text-[#17263d]"
-                />
-              </div>
-            </div>
+                          <p className="mt-2 text-sm leading-relaxed text-[#4a5a6f]">
+                            Thank you,{" "}
+                            <strong className="text-[#1A3150]">
+                              {form.fullName}
+                            </strong>
+                            . Your campaign entry has been successfully
+                            submitted.
+                          </p>
 
-            {/* Contact Information */}
-            <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
-              <div>
-                <Label
-                  htmlFor="country"
-                  className="text-xs font-bold tracking-[0.08em] text-[#1A3150] uppercase"
-                >
-                  Country / Region{" "}
-                  <span className="text-[#B66D50]">*</span>
-                </Label>
+                          <div className="mt-4 rounded-md border border-[#DBCEAC] bg-[#FFFEFA] p-4">
+                            <p className="text-[10px] font-bold tracking-[0.15em] text-[#8a7040] uppercase">
+                              Your Entry Reference
+                            </p>
 
-                <Select
-                  value={form.country}
-                  onValueChange={(val) =>
-                    setForm((p) => ({
-                      ...p,
-                      country: val ?? "",
-                    }))
-                  }
-                >
-                  <SelectTrigger
-                    id="country"
-                    className="mt-2 h-11 w-full rounded border-[#d6cfc0] bg-[#FFFEFA] px-3.5 text-sm text-[#17263d]"
-                  >
-                    <SelectValue placeholder="Select your country" />
-                  </SelectTrigger>
+                            <p className="mt-1 text-lg font-extrabold tracking-wide text-[#1A3150]">
+                              {receiptCode}
+                            </p>
 
-                  <SelectContent className="rounded-lg border-[#e5dfd2] bg-[#FFFEFA] text-[#17263d]">
-                    {ELIGIBLE_REGIONS.map((region) => (
-                      <SelectItem key={region} value={region}>
-                        {region}
-                      </SelectItem>
-                    ))}
-                  </SelectContent>
-                </Select>
-              </div>
+                            <p className="mt-2 text-xs leading-relaxed text-[#627285]">
+                              Please retain this reference for future
+                              correspondence and entry verification.
+                            </p>
+                          </div>
 
-              <div>
-                <Label
-                  htmlFor="phone"
-                  className="text-xs font-bold tracking-[0.08em] text-[#1A3150] uppercase"
-                >
-                  Contact Number{" "}
-                  <span className="text-[#B66D50]">*</span>
-                </Label>
+                          <p className="mt-4 text-xs leading-relaxed text-[#627285]">
+                            Entry confirmation does not constitute a
+                            guarantee of selection. All entries remain
+                            subject to the published eligibility
+                            requirements and campaign rules.
+                          </p>
 
-                <Input
-                  id="phone"
-                  type="tel"
-                  autoComplete="tel"
-                  value={form.phone}
-                  onChange={(e) =>
-                    setForm((p) => ({
-                      ...p,
-                      phone: e.target.value,
-                    }))
-                  }
-                  placeholder="Enter your phone number"
-                  required
-                  className="mt-2 h-11 rounded border-[#d6cfc0] bg-[#FFFEFA] px-3.5 text-sm text-[#17263d]"
-                />
-              </div>
-            </div>
+                          <Button
+                            type="button"
+                            onClick={resetForm}
+                            className="mt-5 h-10 cursor-pointer gap-2 rounded bg-[#162842] px-5 text-xs font-bold text-[#FFFEFA] hover:bg-[#213C5C]"
+                          >
+                            <RotateCcw
+                              className="h-3.5 w-3.5 text-[#C6B993]"
+                              aria-hidden="true"
+                            />
+                            <span>Return to Campaign</span>
+                          </Button>
+                        </div>
+                      </div>
+                    </motion.div>
+                  ) : (
+                    <motion.form
+                      key="campaign-entry-form"
+                      initial={{ opacity: 0 }}
+                      animate={{ opacity: 1 }}
+                      exit={{ opacity: 0 }}
+                      onSubmit={handleSubmit}
+                      noValidate
+                      className="space-y-5"
+                    >
+                      {/* Personal Information */}
+                      <div>
+                        <h3 className="text-sm font-extrabold text-[#1A3150]">
+                          Personal Information
+                        </h3>
 
-            {/* Eligibility & Declaration */}
-            <div className="space-y-3 rounded-lg border border-[#e5dfd2] bg-[#f5f2eb]/70 p-4">
-              <h3 className="text-sm font-extrabold text-[#1A3150]">
-                Eligibility & Declaration
-              </h3>
+                        <p className="mt-1 text-xs text-[#627285]">
+                          Enter your details as they appear on your
+                          official identification.
+                        </p>
+                      </div>
 
-              <div className="flex items-start gap-3">
-                <Checkbox
-                  id="age"
-                  checked={form.isAdult}
-                  onCheckedChange={(checked) =>
-                    setForm((p) => ({
-                      ...p,
-                      isAdult: checked === true,
-                    }))
-                  }
-                  className="mt-0.5 border-[#1A3150]"
-                />
+                      <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
+                        <div>
+                          <Label
+                            htmlFor="fullName"
+                            className="text-xs font-bold tracking-[0.08em] text-[#1A3150] uppercase"
+                          >
+                            Full Legal Name{" "}
+                            <span className="text-[#B66D50]">*</span>
+                          </Label>
 
-                <Label
-                  htmlFor="age"
-                  className="cursor-pointer text-xs leading-relaxed font-medium text-[#17263d]"
-                >
-                  I confirm that I am at least 18 years of age
-                  and meet the minimum age requirement.
-                </Label>
-              </div>
+                          <Input
+                            id="fullName"
+                            type="text"
+                            autoComplete="name"
+                            value={form.fullName}
+                            onChange={(e) =>
+                              setForm((p) => ({
+                                ...p,
+                                fullName: e.target.value,
+                              }))
+                            }
+                            placeholder="Enter your full name"
+                            required
+                            className="mt-2 h-11 rounded border-[#d6cfc0] bg-[#FFFEFA] px-3.5 text-sm text-[#17263d]"
+                          />
+                        </div>
 
-              <div className="flex items-start gap-3">
-                <Checkbox
-                  id="one-entry"
-                  checked={form.oneEntryConfirmed}
-                  onCheckedChange={(checked) =>
-                    setForm((p) => ({
-                      ...p,
-                      oneEntryConfirmed: checked === true,
-                    }))
-                  }
-                  className="mt-0.5 border-[#1A3150]"
-                />
+                        <div>
+                          <Label
+                            htmlFor="email"
+                            className="text-xs font-bold tracking-[0.08em] text-[#1A3150] uppercase"
+                          >
+                            Email Address{" "}
+                            <span className="text-[#B66D50]">*</span>
+                          </Label>
 
-                <Label
-                  htmlFor="one-entry"
-                  className="cursor-pointer text-xs leading-relaxed font-medium text-[#17263d]"
-                >
-                  I confirm that I am submitting one entry
-                  only and have provided accurate information.
-                </Label>
-              </div>
+                          <Input
+                            id="email"
+                            type="email"
+                            autoComplete="email"
+                            value={form.email}
+                            onChange={(e) =>
+                              setForm((p) => ({
+                                ...p,
+                                email: e.target.value,
+                              }))
+                            }
+                            placeholder="Enter your email address"
+                            required
+                            className="mt-2 h-11 rounded border-[#d6cfc0] bg-[#FFFEFA] px-3.5 text-sm text-[#17263d]"
+                          />
+                        </div>
+                      </div>
 
-              <div className="flex items-start gap-3">
-                <Checkbox
-                  id="terms"
-                  checked={form.termsAccepted}
-                  onCheckedChange={(checked) =>
-                    setForm((p) => ({
-                      ...p,
-                      termsAccepted: checked === true,
-                    }))
-                  }
-                  className="mt-0.5 border-[#1A3150]"
-                />
+                      {/* Contact Information */}
+                      <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
+                        <div>
+                          <Label
+                            htmlFor="country"
+                            className="text-xs font-bold tracking-[0.08em] text-[#1A3150] uppercase"
+                          >
+                            Country / Region{" "}
+                            <span className="text-[#B66D50]">*</span>
+                          </Label>
 
-                <Label
-                  htmlFor="terms"
-                  className="cursor-pointer text-xs leading-relaxed font-medium text-[#17263d]"
-                >
-                  I have read and agree to the official{" "}
-                  <a
-                    href="/terms"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="font-bold text-[#B66D50] underline underline-offset-2"
-                  >
-                    Terms & Conditions
-                  </a>{" "}
-                  and{" "}
-                  <a
-                    href="/privacy"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="font-bold text-[#B66D50] underline underline-offset-2"
-                  >
-                    Privacy Notice
-                  </a>
-                  .
-                </Label>
-              </div>
-            </div>
+                          <Select
+                            value={form.country}
+                            onValueChange={(val) =>
+                              setForm((p) => ({
+                                ...p,
+                                country: val ?? "",
+                              }))
+                            }
+                          >
+                            <SelectTrigger
+                              id="country"
+                              className="mt-2 h-11 w-full rounded border-[#d6cfc0] bg-[#FFFEFA] px-3.5 text-sm text-[#17263d]"
+                            >
+                              <SelectValue placeholder="Select your country" />
+                            </SelectTrigger>
 
-            {errorMsg && (
-              <div
-                role="alert"
-                className="rounded border border-[#B66D50] bg-[#B66D50]/10 p-3.5 text-xs font-semibold text-[#7c3f28]"
-              >
-                {errorMsg}
-              </div>
-            )}
+                            <SelectContent className="rounded-lg border-[#e5dfd2] bg-[#FFFEFA] text-[#17263d]">
+                              {ELIGIBLE_REGIONS.map((region) => (
+                                <SelectItem key={region} value={region}>
+                                  {region}
+                                </SelectItem>
+                              ))}
+                            </SelectContent>
+                          </Select>
+                        </div>
 
-            <div className="space-y-3 pt-1">
-              <Button
-                type="submit"
-                className="h-12 w-full cursor-pointer rounded bg-[#162842] px-7 text-sm font-bold text-[#FFFEFA] hover:bg-[#213C5C]"
-              >
-                Submit Campaign Entry
-              </Button>
+                        <div>
+                          <Label
+                            htmlFor="phone"
+                            className="text-xs font-bold tracking-[0.08em] text-[#1A3150] uppercase"
+                          >
+                            Contact Number{" "}
+                            <span className="text-[#B66D50]">*</span>
+                          </Label>
 
-              <p className="text-center text-xs leading-relaxed text-[#627285]">
-                Free participation · No purchase necessary ·
-                Subject to eligibility and official campaign rules.
-              </p>
-            </div>
-          </motion.form>
-        )}
-      </AnimatePresence>
-    </CardContent>
-  </Card>
-</RevealFromBottom>
+                          <Input
+                            id="phone"
+                            type="tel"
+                            autoComplete="tel"
+                            value={form.phone}
+                            onChange={(e) =>
+                              setForm((p) => ({
+                                ...p,
+                                phone: e.target.value,
+                              }))
+                            }
+                            placeholder="Enter your phone number"
+                            required
+                            className="mt-2 h-11 rounded border-[#d6cfc0] bg-[#FFFEFA] px-3.5 text-sm text-[#17263d]"
+                          />
+                        </div>
+                      </div>
+
+                      {/* Eligibility & Declaration */}
+                      <div className="space-y-3 rounded-lg border border-[#e5dfd2] bg-[#f5f2eb]/70 p-4">
+                        <h3 className="text-sm font-extrabold text-[#1A3150]">
+                          Eligibility & Declaration
+                        </h3>
+
+                        <div className="flex items-start gap-3">
+                          <Checkbox
+                            id="age"
+                            checked={form.isAdult}
+                            onCheckedChange={(checked) =>
+                              setForm((p) => ({
+                                ...p,
+                                isAdult: checked === true,
+                              }))
+                            }
+                            className="mt-0.5 border-[#1A3150]"
+                          />
+
+                          <Label
+                            htmlFor="age"
+                            className="cursor-pointer text-xs leading-relaxed font-medium text-[#17263d]"
+                          >
+                            I confirm that I am at least 18 years of age
+                            and meet the minimum age requirement.
+                          </Label>
+                        </div>
+
+                        <div className="flex items-start gap-3">
+                          <Checkbox
+                            id="one-entry"
+                            checked={form.oneEntryConfirmed}
+                            onCheckedChange={(checked) =>
+                              setForm((p) => ({
+                                ...p,
+                                oneEntryConfirmed: checked === true,
+                              }))
+                            }
+                            className="mt-0.5 border-[#1A3150]"
+                          />
+
+                          <Label
+                            htmlFor="one-entry"
+                            className="cursor-pointer text-xs leading-relaxed font-medium text-[#17263d]"
+                          >
+                            I confirm that I am submitting one entry
+                            only and have provided accurate information.
+                          </Label>
+                        </div>
+
+                        <div className="flex items-start gap-3">
+                          <Checkbox
+                            id="terms"
+                            checked={form.termsAccepted}
+                            onCheckedChange={(checked) =>
+                              setForm((p) => ({
+                                ...p,
+                                termsAccepted: checked === true,
+                              }))
+                            }
+                            className="mt-0.5 border-[#1A3150]"
+                          />
+
+                          <Label
+                            htmlFor="terms"
+                            className="cursor-pointer text-xs leading-relaxed font-medium text-[#17263d]"
+                          >
+                            I have read and agree to the official{" "}
+                            <a
+                              href="/terms"
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="font-bold text-[#B66D50] underline underline-offset-2"
+                            >
+                              Terms & Conditions
+                            </a>{" "}
+                            and{" "}
+                            <a
+                              href="/privacy"
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="font-bold text-[#B66D50] underline underline-offset-2"
+                            >
+                              Privacy Notice
+                            </a>
+                            .
+                          </Label>
+                        </div>
+                      </div>
+
+                      {errorMsg && (
+                        <div
+                          role="alert"
+                          className="rounded border border-[#B66D50] bg-[#B66D50]/10 p-3.5 text-xs font-semibold text-[#7c3f28]"
+                        >
+                          {errorMsg}
+                        </div>
+                      )}
+
+                      <div className="space-y-3 pt-1">
+                        <Button
+                          type="submit"
+                          className="h-12 w-full cursor-pointer rounded bg-[#162842] px-7 text-sm font-bold text-[#FFFEFA] hover:bg-[#213C5C]"
+                        >
+                          Submit Entry
+                        </Button>
+
+                        
+                      </div>
+                    </motion.form>
+                  )}
+                </AnimatePresence>
+              </CardContent>
+            </Card>
+          </RevealFromBottom>
 
         </div>
       </div>

@@ -69,7 +69,7 @@ export function EventsCarouselSection() {
           <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
             <div className="max-w-2xl">
               <p className="text-[11px] font-bold tracking-[0.2em] text-[#B66D50] uppercase">
-                Community Events Showcase · Mock Schedule
+                Community Events
               </p>
               <h2
                 id="events-carousel-heading"
@@ -142,10 +142,6 @@ export function EventsCarouselSection() {
                   <div>
                     <div className="flex flex-wrap items-center gap-2 text-xs font-bold tracking-[0.16em] text-[#B66D50] uppercase">
                       <span>{activeEvent.category}</span>
-                      <span aria-hidden="true" className="text-[#C6B993]">
-                        ·
-                      </span>
-                      <span className="text-[#8a7040]">Demo Event</span>
                     </div>
 
                     <h3 className="font-display mt-3 text-2xl font-extrabold tracking-[-0.025em] text-[#1A3150]">
@@ -255,7 +251,7 @@ export function EventsCarouselSection() {
               <div className="p-6">
                 <DialogHeader>
                   <p className="text-[11px] font-bold tracking-[0.18em] text-[#B66D50] uppercase">
-                    {selectedEvent.category} · Educational Demo Event
+                    {selectedEvent.category}
                   </p>
                   <DialogTitle className="font-display mt-1 text-2xl font-extrabold tracking-[-0.025em] text-[#1A3150]">
                     {selectedEvent.title}
@@ -298,8 +294,7 @@ export function EventsCarouselSection() {
 
                 <DialogFooter className="-mx-6 mt-6 -mb-6 rounded-b-xl border-t border-[#e5dfd2] bg-[#f5f2eb] px-6 py-4">
                   <p className="mr-auto self-center text-xs text-[#627285]">
-                    Illustrative event listing for educational demo purposes
-                    only.
+                   Explore our upcoming community events, connect with others, and take part in meaningful activities designed to bring people together and make a positive difference.
                   </p>
                   <Button
                     type="button"
