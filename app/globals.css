@@ -2,7 +2,7 @@
 
 /* Blur protected content when the browser loses focus */
 
-* {
+/* * {
     user-select: none
 }
 
@@ -11,7 +11,7 @@
   transition: filter 0.15s ease;
   pointer-events: none !important;
   user-select: none !important;
-}
+} */
 
 @keyframes marquee {
   from {

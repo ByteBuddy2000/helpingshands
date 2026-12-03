@@ -201,7 +201,7 @@ export function EventsCarouselSection() {
           </div>
 
           {/* Interactive Slide Selector Strip */}
-          <div className="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-5">
+          <div className="mt-5 hidden grid-cols-2 gap-3 xl:grid-cols-5">
             {COMMUNITY_EVENTS.map((event, idx) => {
               const isActive = idx === currentIndex
               return (
@@ -240,7 +240,7 @@ export function EventsCarouselSection() {
           if (!open) setSelectedEvent(null)
         }}
       >
-        <DialogContent className="max-w-xl rounded-xl border border-[#DBCEAC] bg-[#FFFEFA] p-0 text-[#17263d] sm:max-w-xl">
+        <DialogContent className="max-w-xl rounded-xl bg-[#FFFEFA] p-0 text-[#17263d] sm:max-w-xl">
           {selectedEvent && (
             <>
               <div className="overflow-hidden rounded-t-xl bg-[#162842]">
