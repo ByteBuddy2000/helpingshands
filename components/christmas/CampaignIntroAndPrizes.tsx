@@ -46,25 +46,10 @@ export function CampaignIntroAndPrizes() {
                   clear eligibility, transparent prize schedules, and accessible
                   local events.
                 </p>
-                <p>
-                  Every figure, venue, and submission workflow on this site uses
-                  mock data for educational and UI/UX demonstration purposes
-                  only. No real personal information is stored, and no entry,
-                  claim, delivery, or processing fees are ever charged.
-                </p>
+              
               </div>
 
-              <div className="mt-7 flex items-start gap-3 rounded-lg border border-[#DBCEAC] bg-[#f5f2eb] p-4 text-sm text-[#1A3150]">
-                <Info
-                  className="mt-0.5 h-5 w-5 shrink-0 text-[#B66D50]"
-                  aria-hidden="true"
-                />
-                <p className="leading-relaxed">
-                  <strong>Educational Demo Notice:</strong> All monetary figures
-                  (£65,000 combined illustrative pool), event listings, and
-                  confirmation numbers are simulated examples.
-                </p>
-              </div>
+             
             </RevealFromBottom>
           </div>
         </div>
@@ -81,28 +66,20 @@ export function CampaignIntroAndPrizes() {
             <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
               <div className="max-w-2xl">
                 <p className="text-[11px] font-bold tracking-[0.2em] text-[#B66D50] uppercase">
-                  Illustrative Prize Schedule · Demo Only
+                  Prize Schedule
                 </p>
                 <h2
                   id="prizes-heading"
                   className="font-display mt-3 text-[clamp(1.85rem,3vw,2.65rem)] leading-[1.12] font-extrabold tracking-[-0.035em] text-balance text-[#1A3150]"
                 >
-                  Five illustrative award tiers{" "}
+                  Five award tiers{" "}
                   <span className="text-[#8a7040]">
                     totalling £65,000 (demo).
                   </span>
                 </h2>
               </div>
 
-              <div className="flex items-center gap-2 text-xs font-semibold text-[#4a5a6f]">
-                <ShieldCheck
-                  className="h-4 w-4 text-[#B66D50]"
-                  aria-hidden="true"
-                />
-                <span>
-                  Illustrative only · Zero entry, claim, or delivery fees
-                </span>
-              </div>
+              
             </div>
           </RevealFromBottom>
 
@@ -177,7 +154,7 @@ export function CampaignIntroAndPrizes() {
                             : "border-[#e5dfd2] text-[#627285]"
                         }`}
                       >
-                        Tier {prize.rank} · Educational Demo Figure
+                        Tier {prize.rank}
                       </div>
                     </CardContent>
                   </Card>

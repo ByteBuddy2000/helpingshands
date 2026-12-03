@@ -50,22 +50,22 @@ export function Footer({ onOpenInfo }: FooterProps) {
               <span className="mx-2 text-[#C6B993]" aria-hidden="true">
                 ·
               </span>
-              <Link
+              {/* <Link
                 href={`tel:${BRAND_CONTACT.phone.replace(/\s+/g, "")}`}
                 className="text-[#DBCEAC] transition-colors hover:text-[#FFFEFA]"
               >
                 {BRAND_CONTACT.phone}
-              </Link>
+              </Link> */}
             </p>
           </div>
-
+{/* 
           <Link
             href="#top"
             onClick={scrollToTop}
             className="inline-flex min-h-[40px] items-center text-xs font-bold tracking-[0.16em] text-[#C6B993] uppercase transition-colors hover:text-[#FFFEFA]"
           >
             BACK TO TOP ↑
-          </Link>
+          </Link> */}
         </div>
 
         {/* Bottom Legal & Disclaimer Bar matching existing site */}

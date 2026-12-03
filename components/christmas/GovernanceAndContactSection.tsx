@@ -51,7 +51,7 @@ export function GovernanceAndContactSection() {
               className="lg:col-span-7"
             >
               <div className="rounded-xl border border-[#e5dfd2] bg-[#FEFDFA] p-6 sm:p-8">
-                <Accordion defaultValue={["terms"]}>
+                <Accordion type="multiple" defaultValue={["terms"]}>
                   {GOVERNANCE_POLICIES.map((policy) => (
                     <AccordionItem
                       key={policy.id}

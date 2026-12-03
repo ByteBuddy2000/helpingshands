@@ -56,9 +56,9 @@ export default function RootLayout({
 
               <AutomaticPopup
                 images={{
-                  first: "/resources/1000429147.jpg",
-                  second: "/resources/1000429149.jpg",
-                  third: "/resources/1000429147.jpg",
+                  first: "/resources/1000429149.jpg",
+                  second: "/resources/1000429147.jpg",
+                  third: "/resources/1000429149.jpg",
                 }}
               />
               <ScrollToTop />

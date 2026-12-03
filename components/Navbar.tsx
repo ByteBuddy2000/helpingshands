@@ -37,8 +37,7 @@ export function Navbar({ onOpenInfo, onContactClick }: NavbarProps) {
   return (
     <div id="top">
       {/* Preserved Top Strip */}
-      {/* Educational Demo Marquee Banner */}
-      <div className="overflow-hidden bg-[#162842] text-[#DBCEAC]">
+      <div className="hidden overflow-hidden bg-[#162842] text-[#DBCEAC]">
         <div className="flex min-h-[34px] items-center">
           <div className="animate-marquee flex w-max shrink-0 items-center gap-12 px-4 text-[10px] font-bold tracking-[0.15em] whitespace-nowrap">
             {[1, 2, 3, 4].map((item) => (

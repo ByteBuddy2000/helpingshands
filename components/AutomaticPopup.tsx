@@ -1,4 +1,3 @@
-
 "use client"
 
 import { useEffect } from "react"
@@ -14,6 +13,10 @@ interface AutomaticPopupProps {
     second?: string
     third?: string
   }
+  openPopup?: boolean
+  onPopupClose?: () => void
+  buttonLabel?: string
+  buttonDestination?: string
 }
 
 const POPUP_IMAGES = {
@@ -40,6 +43,10 @@ const POPUP_CONTENT: Record<PopupId, { alt: string }> = {
 
 export default function AutomaticPopup({
   images = {},
+  openPopup = false,
+  onPopupClose,
+  buttonLabel = "Join Now",
+  buttonDestination = "/christmas-campaign",
 }: AutomaticPopupProps) {
   const router = useRouter()
 
@@ -47,7 +54,7 @@ export default function AutomaticPopup({
   const showPopup = usePopupStore((state) => state.showPopup)
   const closePopup = usePopupStore((state) => state.closePopup)
 
-  // Schedule popups from initial mount.
+  // Existing automatic popup schedule.
   useEffect(() => {
     const timers: ReturnType<typeof setTimeout>[] = []
 
@@ -67,19 +74,23 @@ export default function AutomaticPopup({
       timers.push(showTimer)
     })
 
-    return () => {
-      timers.forEach(clearTimeout)
-    }
+    return () => timers.forEach(clearTimeout)
   }, [showPopup, closePopup])
 
-  // Lock background scrolling only while the modal is visible.
+  // Open the existing first popup when requested externally.
+  useEffect(() => {
+    if (openPopup) {
+      showPopup("first")
+    }
+  }, [openPopup, showPopup])
+
+  // Lock background scrolling while modal is visible.
   useEffect(() => {
     if (!activePopup) return
 
     const previousOverflow = document.body.style.overflow
     const previousPaddingRight = document.body.style.paddingRight
 
-    // Prevent layout shifting when the scrollbar disappears.
     const scrollbarWidth =
       window.innerWidth - document.documentElement.clientWidth
 
@@ -100,22 +111,25 @@ export default function AutomaticPopup({
   const imageSrc = images[activePopup]
   const content = POPUP_CONTENT[activePopup]
 
+  const handleClose = () => {
+    closePopup(activePopup, true)
+    onPopupClose?.()
+  }
+
   return (
     <div
       key={activePopup}
       className="fixed inset-0 z-[9999] flex flex-col items-center justify-start overflow-y-auto bg-black/35 px-4 pt-[8vh] pb-8 animate-[popupFadeIn_0.35s_ease-out_both]"
     >
-      {/* Image Container */}
-      <div
-        className="relative my-auto w-[80%] max-w-[720px] overflow-hidden bg-transparent animate-[popupScaleIn_0.45s_ease-out_both]"
-      >
+      {/* Image */}
+      <div className="relative my-auto w-[80%] max-w-[720px] overflow-hidden animate-[popupScaleIn_0.45s_ease-out_both]">
         <div
           className="relative w-full"
           style={{
             aspectRatio: POPUP_IMAGES[activePopup].aspectRatio,
           }}
         >
-          {imageSrc ? (
+          {imageSrc && (
             <Image
               src={imageSrc}
               alt={content.alt}
@@ -124,23 +138,23 @@ export default function AutomaticPopup({
               sizes="80vw"
               className="object-contain"
             />
-          ) : null}
+          )}
         </div>
       </div>
 
-      {/* Join Now Button */}
+      {/* Action Button */}
       <button
         type="button"
-        onClick={() => router.push("/christmas-campaign")}
-        className="mt-5 rounded-full bg-gradient-to-br from-[#172B45] via-[#203E5D] to-[#315675] px-10 py-3 text-sm font-semibold tracking-wider text-white shadow-lg transition-all duration-300 hover:scale-105 hover:shadow-xl active:scale-95"
+        onClick={() => router.push(buttonDestination)}
+        className="mt-5 rounded-full bg-gradient-to-r from-[#29483c] via-[#3d6854] to-[#b49555] px-10 py-3 text-sm font-semibold tracking-wider text-white shadow-lg transition-all duration-300 hover:scale-105 hover:shadow-xl active:scale-95"
       >
-        Join Now
+        {buttonLabel}
       </button>
 
       {/* Close Button */}
       <button
         type="button"
-        onClick={() => closePopup(activePopup, true)}
+        onClick={handleClose}
         aria-label="Close popup"
         className="mt-4 flex h-9 w-9 items-center justify-center rounded-full border border-[#b49555]/70 text-[#b49555] transition-all duration-300 hover:bg-[#b49555] hover:text-white"
       >
