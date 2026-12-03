@@ -2,12 +2,9 @@
 "use client"
 import { ArrowRight, ShieldCheck } from "lucide-react"
 import { Button } from "./ui/button"
-import { useRouter } from "next/navigation"
-import { useState } from "react"
-import AutomaticPopup from "./AutomaticPopup"
+import { usePopupStore } from "@/store/usePopupStore"
 const ChristmasSection = () => {
-  const router = useRouter()
-  const [showCampaignPopup, setShowCampaignPopup] = useState(false)
+  const showPopup = usePopupStore((state) => state.showPopup)
 
   return (
     <>
@@ -44,7 +41,7 @@ const ChristmasSection = () => {
                 </p>
 
                 <Button
-                  onClick={() => setShowCampaignPopup(true)}
+                  onClick={() => showPopup("second")}
                   className="mt-8 inline-flex min-h-[48px] items-center gap-3 rounded-sm bg-[#142943] px-7 py-3.5 text-sm font-bold text-white transition-all duration-300 hover:bg-[#A95F48]"
                 >
                   Ask about the campaign
@@ -179,16 +176,6 @@ const ChristmasSection = () => {
           </div>
         </div>
       </section>
-      <AutomaticPopup
-        openPopup={showCampaignPopup}
-        onPopupClose={() => setShowCampaignPopup(false)}
-        images={{
-          first: "/resources/1000429147.jpg",
-        }}
-        buttonLabel="Enter Now"
-        buttonDestination="/christmas-campaign"
-      />
-
     </>
   )
 }

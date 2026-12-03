@@ -45,7 +45,7 @@ export default function RootLayout({
         <ThemeProvider>
           <TooltipProvider>
             <SessionWrapper>
-              <BrowserProtection />
+              {/* <BrowserProtection /> */}
               {/* <PromoBanner
                 message="Winter Sale"
                 discount="40% off"
@@ -55,11 +55,15 @@ export default function RootLayout({
               {children}
 
               <AutomaticPopup
-                images={{
-                  first: "/resources/1000429149.jpg",
-                  second: "/resources/1000429147.jpg",
-                  third: "/resources/1000429149.jpg",
-                }}
+                id="first"
+                delay={3000}
+                autoClose={3000}
+                image="/resources/1000429149.jpg"
+              />
+              <AutomaticPopup
+                id="second"
+                delay={7000}
+                image="/resources/1000429147.jpg"
               />
               <ScrollToTop />
             </SessionWrapper>

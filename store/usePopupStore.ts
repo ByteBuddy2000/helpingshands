@@ -1,7 +1,7 @@
 import { create } from "zustand"
 import { persist, createJSONStorage } from "zustand/middleware"
 
-export type PopupId = "first" | "second" | "third"
+export type PopupId = "first" | "second"
 
 interface PopupStore {
   activePopup: PopupId | null
