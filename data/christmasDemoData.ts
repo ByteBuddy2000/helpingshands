@@ -170,7 +170,7 @@ export const COMMUNITY_EVENTS: CommunityEvent[] = [
       "Step-free hall entrance, seated packing tables and accessible washrooms.",
     capacityNote: "Community volunteering initiative",
     imageSrc:
-      "/src/assets/images/event_winter_hamper_drive_1795684559784.jpg",
+      "/assets/images/event_winter_hamper_drive_1795684559784.jpg",
     imageAlt:
       "Community volunteers preparing Christmas food hampers and winter essentials in a community hall",
   },
@@ -189,7 +189,7 @@ export const COMMUNITY_EVENTS: CommunityEvent[] = [
       "Paved level courtyard access, large-print lyric sheets and priority seating.",
     capacityNote: "Family-friendly community gathering",
     imageSrc:
-      "/src/assets/images/event_candlelight_carols_1795684560510.jpg",
+      "/assets/images/event_candlelight_carols_1795684560510.jpg",
     imageAlt:
       "Community members enjoying a candlelit Christmas carol gathering in a historic courtyard",
   },
@@ -208,7 +208,7 @@ export const COMMUNITY_EVENTS: CommunityEvent[] = [
       "Hearing loop available, dietary options prepared and ground-floor conservatory.",
     capacityNote: "Community companionship gathering",
     imageSrc:
-      "/src/assets/images/event_senior_festive_tea_1795684561404.jpg",
+      "/assets/images/event_senior_festive_tea_1795684561404.jpg",
     imageAlt:
       "Older community members sharing afternoon tea and festive refreshments in a welcoming room",
   },
@@ -227,7 +227,7 @@ export const COMMUNITY_EVENTS: CommunityEvent[] = [
       "Wide table aisles, adjustable chairs and warm non-alcoholic refreshments.",
     capacityNote: "Family and volunteer activity",
     imageSrc:
-      "/src/assets/images/event_family_toy_workshop_1795684562014.jpg",
+      "/assets/images/event_family_toy_workshop_1795684562014.jpg",
     imageAlt:
       "Volunteers preparing children's gifts using kraft paper, decorative sprigs and gold ribbons",
   },
@@ -246,7 +246,7 @@ export const COMMUNITY_EVENTS: CommunityEvent[] = [
       "Vegetarian, vegan and allergen-labelled menu; step-free main hall.",
     capacityNote: "Community dining gathering",
     imageSrc:
-      "/src/assets/images/event_new_year_hope_supper_1795684561681.jpg",
+      "/assets/images/event_new_year_hope_supper_1795684561681.jpg",
     imageAlt:
       "Neighbours sharing a festive winter supper around a beautifully decorated communal table",
   },
