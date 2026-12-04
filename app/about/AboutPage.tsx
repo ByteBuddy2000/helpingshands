@@ -1,3 +1,5 @@
+"use client"
+import { useState } from "react"
 import {
   Accessibility,
   ArrowRight,
@@ -22,10 +24,16 @@ import {
 import { ResilientImage } from '@/components/ResilientImage';
 import { RevealFromBottom, StaggerGroup, StaggerItem } from '@/components/ScrollReveal';
 import { useRouter } from 'next/navigation';
+import Link from 'next/link';
+import { Footer } from '@/components/Footer';
+import { BranchInfoModal } from '@/components/BranchInfoModal';
+import type { InfoModalKey } from '@/data/aboutData';
 
 
 
 export default function AboutPage() {
+  const [activeInfoKey, setActiveInfoKey] = useState<InfoModalKey | null>(null)
+
   const scrollToOffices = () => {
     const el = document.querySelector('#prize-offices');
     if (el) {
@@ -63,7 +71,7 @@ export default function AboutPage() {
             <RevealFromBottom immediate distance={24} delay={0.02}>
               <div className="flex items-center gap-3 text-[11px] font-bold uppercase tracking-[0.2em] text-[#C6B993]">
                 <span className="h-px w-7 bg-[#C6B993]" aria-hidden="true" />
-                <span>About {DEMO_ORG.name} · Educational Demo</span>
+                <span>About {DEMO_ORG.name} </span>
               </div>
             </RevealFromBottom>
 
@@ -198,21 +206,27 @@ export default function AboutPage() {
             <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
               <div className="max-w-2xl">
                 <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-[#B66D50]">
-                  In-Person Prize Collection · Educational Demo Offices
+                  Prize Collection · Personal Assistance
                 </p>
+
                 <h2
                   id="prize-offices-heading"
                   className="text-balance mt-3 font-display text-[clamp(1.85rem,3vw,2.65rem)] font-extrabold leading-[1.12] tracking-[-0.035em] text-[#1A3150]"
                 >
-                  Two UK reception offices{' '}
-                  <span className="text-[#8a7040]">to receive your prize.</span>
+                  Convenient prize collection{' '}
+                  <span className="text-[#8a7040]">
+                    with a personal touch.
+                  </span>
                 </h2>
               </div>
 
-              <p className="max-w-md text-sm leading-[1.75] text-[#4a5a6f]">
-                In this educational demo, confirmed recipients may visit either regional UK office
-                by appointment—or choose fee-free direct bank transfer without travelling.
-              </p>
+              {/* <p className="max-w-md text-sm leading-[1.75] text-[#4a5a6f]">
+                Selected recipients can arrange an appointment for in-person
+                prize collection at an available UK reception office. Alternative
+                collection arrangements may also be available, subject to
+                verification and the terms of the giveaway. No prize-claiming
+                fees are required.
+              </p> */}
             </div>
           </RevealFromBottom>
 
@@ -226,9 +240,8 @@ export default function AboutPage() {
                     <div className="grid grid-cols-1 items-stretch lg:grid-cols-12">
                       {/* Office Image */}
                       <div
-                        className={`relative bg-[#162842] lg:col-span-6 ${
-                          isReversed ? 'lg:order-2' : 'lg:order-1'
-                        }`}
+                        className={`relative bg-[#162842] lg:col-span-6 ${isReversed ? 'lg:order-2' : 'lg:order-1'
+                          }`}
                       >
                         <ResilientImage
                           src={office.imageSrc}
@@ -240,9 +253,8 @@ export default function AboutPage() {
 
                       {/* Office Text Content */}
                       <div
-                        className={`flex flex-col justify-between p-6 sm:p-8 lg:col-span-6 lg:p-10 ${
-                          isReversed ? 'lg:order-1' : 'lg:order-2'
-                        }`}
+                        className={`flex flex-col justify-between p-6 sm:p-8 lg:col-span-6 lg:p-10 ${isReversed ? 'lg:order-1' : 'lg:order-2'
+                          }`}
                       >
                         <div>
                           <CardHeader className="p-0">
@@ -286,14 +298,14 @@ export default function AboutPage() {
                                   className="mt-0.5 h-4 w-4 shrink-0 text-[#B66D50]"
                                   aria-hidden="true"
                                 />
-                                <a
+                                <Link
                                   href={`mailto:${office.email}`}
                                   className="underline decoration-[#C6B993] underline-offset-4 hover:text-[#213C5C]"
                                 >
                                   {office.email}
-                                </a>
+                                </Link>
                               </div>
-                              <div className="flex items-start gap-2.5">
+                              <div className="hidden items-start gap-2.5">
                                 <Accessibility
                                   className="mt-0.5 h-4 w-4 shrink-0 text-[#B66D50]"
                                   aria-hidden="true"
@@ -364,7 +376,7 @@ export default function AboutPage() {
                 <Button
                   type="button"
                   variant="outline"
-                  onClick={() => router.push('/')}
+                  onClick={() => router.push('/christmas-campaign')}
                   className="h-12 cursor-pointer rounded border-[#C6B993]/50 bg-transparent px-6 text-sm font-semibold text-[#FFFEFA] hover:border-[#C6B993] hover:bg-[#213C5C] hover:text-[#FFFEFA]"
                 >
                   View Full Giveaway
@@ -374,6 +386,15 @@ export default function AboutPage() {
           </RevealFromBottom>
         </div>
       </section>
+      <Footer onOpenInfo={(key) => setActiveInfoKey(key)} />
+
+      <BranchInfoModal
+        activeKey={activeInfoKey}
+        onClose={() => setActiveInfoKey(null)}
+        onProceedToEnquiry={() =>
+          router.push("/christmas-campaign#contact-cta")
+        }
+      />
     </>
   );
 }

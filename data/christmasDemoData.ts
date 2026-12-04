@@ -75,7 +75,7 @@ export const DEMO_ORG = {
   heroImage: "/assets/images/christmas_hero_banner_1795684559790.jpg",
   heroImageAlt:
     "Community members gathered inside a sunlit British town hall decorated with evergreen garlands, golden lights, and seasonal hampers",
-    aboutStoryImage: '/src/assets/images/about_foundation_story_1796376896252.jpg',
+    aboutStoryImage: '/assets/images/about_foundation_story_1796376896252.jpg',
   aboutStoryImageAlt:
     'Diverse UK foundation coordinators seated around an oak table in a bright Georgian civic hall reviewing seasonal community plans',
 }
@@ -436,15 +436,16 @@ export const GOVERNANCE_POLICIES: PolicyItem[] = [
 ];
 
 export const ABOUT_DEMO_STORY = {
-  kicker: 'About Us · Educational Demo',
+  kicker: 'About Us — Helping Hands Community',
   headline: 'Rooted in neighbourly kindness,',
   headlineAccent: 'guided by transparent stewardship.',
   paragraphs: [
-    'Community Giving Foundation — UK is an illustrative charitable-style demonstration brand created to showcase clear, human-centred digital design for seasonal community initiatives. Guided by our 2026 theme — "Sharing Love, Hope and Happiness This Christmas" — our work models how community organisations can present programmes with warmth, clarity, and accountability.',
+    'Helping Hands Community — UK is an illustrative charitable-style demonstration brand created to showcase clear, human-centred digital design for seasonal community initiatives. Guided by our 2026 theme — "Sharing Love, Hope and Happiness This Christmas" — our work models how community organisations can present programmes with warmth, clarity, and accountability.',
     'From winter food hamper drives and afternoon teas for older residents to family gift-wrapping workshops, our illustrative calendar focuses on bringing neighbours together across British towns and cities. Every interaction is designed to be welcoming, accessible, and free from confusing jargon.',
     'Equally important is participant trust. Throughout this educational demonstration, we highlight best-practice safeguards: transparent prize schedules, clear eligibility rules, zero entry or prize-claiming fees, and two dedicated regional UK demonstration offices where verified recipients can receive awards in person without hassle.',
   ],
-  directorNote: 'Fictional Educational Demo · Mock Data Only · Zero Fees Required',
+directorNote:
+  'A Message of Purpose · Built on Kindness, Transparency & Community Spirit',
 };
 
 export const ABOUT_PRINCIPLES: AboutPrinciple[] = [
@@ -482,7 +483,7 @@ export const PRIZE_COLLECTION_OFFICES: PrizeOffice[] = [
     name: 'London Central Reception Office',
     address: '24 Bloomsbury Civic Row (Demo Address), London, WC1A 2RL',
     hours: 'Monday – Friday, 09:30 – 16:30 GMT (By Appointment)',
-    email: 'london.office@communitygiving.example',
+    email: 'support@helpinghand.site',
     accessibility: 'Step-free ground-floor entrance, quiet private verification room, and nearby Underground access.',
     summary:
       'Our illustrative London reception office serves confirmed recipients across London, the South East, and the Midlands who prefer in-person prize confirmation and handover.',
@@ -491,7 +492,7 @@ export const PRIZE_COLLECTION_OFFICES: PrizeOffice[] = [
       'Meet with a reception coordinator in a calm, private ground-floor room to confirm your preferred fee-free payout method or ceremonial award presentation.',
       'Zero collection, handling, or administrative fees are charged; banking passwords and security codes are never requested.',
     ],
-    imageSrc: '/src/assets/images/office_london_lobby_1796376914529.jpg',
+    imageSrc: '/assets/images/1000435941.jpg',
     imageAlt:
       'Warm London Georgian townhouse reception lobby with oak desk, evergreen garland above the doorway, and staff welcoming a visitor',
   },
@@ -502,7 +503,7 @@ export const PRIZE_COLLECTION_OFFICES: PrizeOffice[] = [
     name: 'Manchester Northern Regional Office',
     address: '14 St. Peter’s Heritage Walk (Demo Address), Manchester, M2 3AB',
     hours: 'Monday – Friday, 09:30 – 16:30 GMT (By Appointment)',
-    email: 'manchester.office@communitygiving.example',
+    email: 'support@helpinghand.site',
     accessibility: 'Level civic courtyard entry, lift access, hearing loop at reception, and accessible parking bay.',
     summary:
       'Our illustrative Manchester regional office supports confirmed recipients across Northern England, Wales, and Scotland with convenient local prize reception.',
@@ -511,7 +512,7 @@ export const PRIZE_COLLECTION_OFFICES: PrizeOffice[] = [
       'Receive formal prize documentation and fee-free disbursement confirmation from our regional coordination team.',
       'All attendance appointments are optional—confirmed winners may alternatively choose fee-free direct transfer without travelling.',
     ],
-    imageSrc: '/src/assets/images/office_manchester_collection_1796376897429.jpg',
+    imageSrc: '/assets/images/1000435942.jpg',
     imageAlt:
       'Bright Manchester red-brick heritage reception hall with sunlit arched windows, oak-and-brass desk, and friendly staff greeting visitors',
   },

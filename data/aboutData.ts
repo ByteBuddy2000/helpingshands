@@ -61,7 +61,7 @@ export const BRAND_CONTACT = {
   tagline: "CARE • CONNECTION • COMMUNITY",
   footerTagline: "Kindness begins with a helping hand.",
   location: "United Kingdom",
-  email: "info@helpinghands.com",
+  email: "info@helpinghand.site",
   phone: "+44 7721791363",
   director: "Karyn MacKenzie",
   disclaimer:
@@ -69,9 +69,10 @@ export const BRAND_CONTACT = {
 }
 
 export const NAV_ITEMS: NavItem[] = [
-  { label: "About us", href: "#who-we-are" },
+  { label: "About us", href: "/about" },
   { label: "Programmes", href: "#programmes", sectionKey: "programmes" },
   { label: "Apply for assistance", href: "#apply", sectionKey: "apply" },
+  { label: "Giveaway 2026", href: "/christmas-campaign" },
   { label: "Volunteer", href: "#volunteer", sectionKey: "volunteer" },
   { label: "Donations", href: "#donations", sectionKey: "donations" },
   { label: "FAQs", href: "#faq", sectionKey: "faq" },
