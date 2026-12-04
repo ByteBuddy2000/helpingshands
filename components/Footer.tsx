@@ -56,10 +56,10 @@ export function Footer({ onOpenInfo }: FooterProps) {
             >
               {[
                 { label: "About Us", href: "/about" },
-                { label: "Programme", href: "/programme" },
+                { label: "Programme", href: "/#programmes" },
                 { label: "Christmas Campaign", href: "/christmas-campaign" },
-                { label: "Get Involved", href: "/get-involved" },
-                { label: "Contact Us", href: "/contact" },
+                { label: "Get Involved", href: "/#contact-cta" },
+                { label: "Contact Us", href: "/#contact-cta" },
               ].map((item) => (
                 <Link
                   key={item.label}

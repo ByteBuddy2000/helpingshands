@@ -175,12 +175,12 @@ export function ConversionCTASection({
                     <p className="text-xs font-bold tracking-[0.14em] text-[#DBCEAC] uppercase">
                       Email Us
                     </p>
-                    <a
-                      href={`mailto:${BRAND_CONTACT.email}`}
+                    <Link
+                      href={`mailto:${BRAND_CONTACT.email[1]}`}
                       className="mt-0.5 block text-sm font-semibold text-[#FFFEFA] underline decoration-[#C6B993]/50 underline-offset-4 transition-colors hover:text-[#C6B993]"
                     >
-                      {BRAND_CONTACT.email[0]}
-                    </a>
+                      {BRAND_CONTACT.email[1]}
+                    </Link>
                   </div>
                 </div>
               </StaggerItem>

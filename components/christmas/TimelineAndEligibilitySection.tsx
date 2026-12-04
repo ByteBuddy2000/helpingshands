@@ -20,7 +20,7 @@ export function TimelineAndEligibilitySection() {
       <section
         id="timeline"
         aria-labelledby="timeline-heading"
-        className="bg-[#1A3150] py-16 text-[#FFFEFA] sm:py-22 lg:py-26"
+        className="hidden bg-[#1A3150] py-16 text-[#FFFEFA] sm:py-22 lg:py-26"
       >
         <div className="mx-auto max-w-[1200px] px-4 sm:px-6 lg:px-8">
           <RevealFromBottom distance={32}>
@@ -46,7 +46,7 @@ export function TimelineAndEligibilitySection() {
             </div>
           </RevealFromBottom>
 
-          <StaggerGroup className="mt-12 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          {/* <StaggerGroup className="mt-12 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {CAMPAIGN_TIMELINE.map((milestone) => (
               <StaggerItem key={milestone.title} className="flex">
                 <article className="flex w-full flex-col justify-between rounded-lg border border-[#FFFEFA]/15 bg-[#162842]/80 p-6">
@@ -73,7 +73,7 @@ export function TimelineAndEligibilitySection() {
                 </article>
               </StaggerItem>
             ))}
-          </StaggerGroup>
+          </StaggerGroup> */}
         </div>
       </section>
 
