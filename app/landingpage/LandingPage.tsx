@@ -56,7 +56,7 @@ export default function LandingPage() {
         <main id="main-content">
           <HeroSection
             onPrimaryCta={() => scrollToSection("#contact-cta")}
-            onSecondaryCta={() => scrollToSection("#approach")}
+            onSecondaryCta={() => scrollToSection("#who-we-are")}
           />
 
           {/* <Hero2Section /> */}

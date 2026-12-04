@@ -226,13 +226,13 @@ export function HowToEnterAndFormSection({
 
     if (!form.isAdult || !form.oneEntryConfirmed || !form.termsAccepted) {
       setErrorMsg(
-        "Please tick all three simulated confirmation checkboxes before submitting."
+        "Please tick all three confirmation checkboxes before submitting."
       )
       return
     }
 
     const randomDigits = Math.floor(1000 + Math.random() * 9000)
-    setReceiptCode(`DEMO-2026-${randomDigits}`)
+    setReceiptCode(`HHC-2026-${randomDigits}`)
   }
 
   return (

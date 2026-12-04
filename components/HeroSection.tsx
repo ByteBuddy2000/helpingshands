@@ -120,7 +120,7 @@ export function HeroSection({
                   transition={{ duration: 0.16, ease: [0.16, 1, 0.3, 1] }}
                   className="inline-flex min-h-[48px] cursor-pointer items-center gap-3 rounded bg-[#C6B993] px-6 py-3 text-sm font-bold whitespace-nowrap text-[#162842] transition-colors duration-150 hover:bg-[#DBCEAC]"
                 >
-                  <span>Speak With Our Team</span>
+                  <span>Learn More</span>
                   <ArrowRight className="h-4 w-4" aria-hidden="true" />
                 </motion.button>
 

@@ -55,17 +55,7 @@ export default function RootLayout({
               /> */}
               {children}
 
-              <AutomaticPopup
-                id="first"
-                delay={3000}
-                autoClose={5000}
-                image="/resources/1000429149.jpg"
-              />
-              <AutomaticPopup
-                id="second"
-                delay={9000}
-                image="/resources/1000429147.jpg"
-              />
+              
               <ScrollToTop />
             </SessionWrapper>
           </TooltipProvider>
