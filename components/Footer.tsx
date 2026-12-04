@@ -44,44 +44,34 @@ export function Footer({ onOpenInfo }: FooterProps) {
             </p>
           </div>
 
-          {/* Column 2: Direct Correspondence */}
+          {/* Column 2: Useful Links */}
           <div className="md:col-span-6 lg:col-span-4">
             <h2 className="text-xs font-semibold tracking-[0.06em] text-[#C6B993]">
-              Get in touch
+              Useful Links
             </h2>
 
-            <div className="mt-3 flex flex-col items-start gap-1">
-              <Link
-                href={`mailto:${BRAND_CONTACT.email}`}
-                className="group inline-flex min-h-[44px] items-center gap-2.5 rounded-md py-1.5 text-[15px] font-medium text-[#FFFEFA] transition-colors duration-150 hover:text-[#DBCEAC] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#DBCEAC] focus-visible:ring-offset-2 focus-visible:ring-offset-[#162842]"
-              >
-                <svg
-                  className="h-4 w-4 shrink-0 text-[#C6B993] transition-colors group-hover:text-[#DBCEAC]"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="1.75"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  aria-hidden="true"
+            <nav
+              aria-label="Useful links"
+              className="mt-3 flex flex-col items-start gap-0.5"
+            >
+              {[
+                { label: "About Us", href: "/about" },
+                { label: "Programme", href: "/programme" },
+                { label: "Christmas Campaign", href: "/christmas-campaign" },
+                { label: "Get Involved", href: "/get-involved" },
+                { label: "Contact Us", href: "/contact" },
+              ].map((item) => (
+                <Link
+                  key={item.label}
+                  href={item.href}
+                  className="group inline-flex min-h-[44px] items-center rounded-md py-1.5 text-[15px] text-[#dce3eb] transition-colors duration-150 hover:text-[#FFFEFA] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#DBCEAC] focus-visible:ring-offset-2 focus-visible:ring-offset-[#162842]"
                 >
-                  <rect width="20" height="16" x="2" y="4" rx="2" />
-                  <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
-                </svg>
-                <span className="break-all underline decoration-[#C6B993]/40 underline-offset-4 transition-colors group-hover:decoration-[#DBCEAC]">
-                  {BRAND_CONTACT.email[1]}
-                </span>
-              </Link>
-
-              {/* Optional phone contact — uncomment when active */}
-              <Link
-                href={`tel:${BRAND_CONTACT.phone.replace(/\s+/g, "")}`}
-                className="inline-flex min-h-[44px] items-center gap-2.5 rounded-md py-1.5 text-[15px] text-[#dce3eb] tabular-nums transition-colors duration-150 hover:text-[#FFFEFA] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#DBCEAC] focus-visible:ring-offset-2 focus-visible:ring-offset-[#162842]"
-              >
-                <span>{BRAND_CONTACT.donation}</span>
-              </Link>
-             
-            </div>
+                  <span className="underline decoration-transparent underline-offset-4 transition-colors group-hover:decoration-[#C6B993]">
+                    {item.label}
+                  </span>
+                </Link>
+              ))}
+            </nav>
           </div>
 
           {/* Column 3: Resources, Legal & Return to Top */}

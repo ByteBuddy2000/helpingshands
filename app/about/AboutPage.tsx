@@ -22,12 +22,14 @@ import {
 // import { ResilientImage } from '';
 // import { RevealFromBottom, StaggerGroup, StaggerItem } from '../ScrollReveal';
 import { ResilientImage } from '@/components/ResilientImage';
-import { RevealFromBottom, StaggerGroup, StaggerItem } from '@/components/ScrollReveal';
+import { RevealFromBottom, ScrollProgressBar, StaggerGroup, StaggerItem } from '@/components/ScrollReveal';
 import { useRouter } from 'next/navigation';
 import Link from 'next/link';
 import { Footer } from '@/components/Footer';
 import { BranchInfoModal } from '@/components/BranchInfoModal';
 import type { InfoModalKey } from '@/data/aboutData';
+import FAQ from "@/components/Faq";
+import { Navbar } from "@/components/Navbar";
 
 
 
@@ -45,6 +47,19 @@ export default function AboutPage() {
 
   return (
     <>
+    <ScrollProgressBar />
+    
+            <a
+              href="#main-content"
+              className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:rounded focus:bg-[#162842] focus:px-4 focus:py-2 focus:text-sm focus:font-bold focus:text-[#FFFEFA]"
+            >
+              Skip to main content
+            </a>
+    
+            <Navbar
+              onOpenInfo={(key) => setActiveInfoKey(key)}
+              onContactClick={() => router.push("/#contact-cta")}
+            />
       {/* About Us Hero */}
       <section
         aria-labelledby="about-page-hero-heading"
@@ -319,7 +334,7 @@ export default function AboutPage() {
                             {/* How Prize Collection Works at This Office */}
                             <div className="mt-5">
                               <p className="text-xs font-bold uppercase tracking-[0.14em] text-[#1A3150]">
-                                How to Receive Your Prize Here (Demo Process)
+                                How to Receive Your Prize Here
                               </p>
                               <ul className="mt-3 space-y-2 text-sm leading-[1.65] text-[#4a5a6f]">
                                 {office.handoverDetails.map((detail) => (
@@ -346,7 +361,7 @@ export default function AboutPage() {
       </section>
 
       {/* Bottom Conversion Callout back to Giveaway 2026 */}
-      <section className="bg-[#1A3150] py-16 text-[#FFFEFA] sm:py-20">
+      {/* <section className="bg-[#1A3150] py-16 text-[#FFFEFA] sm:py-20">
         <div className="mx-auto max-w-[1200px] px-4 sm:px-6 lg:px-8">
           <RevealFromBottom distance={30}>
             <div className="flex flex-col items-start justify-between gap-8 rounded-xl border border-[#C6B993]/30 bg-[#162842] p-8 sm:p-10 lg:flex-row lg:items-center">
@@ -385,7 +400,9 @@ export default function AboutPage() {
             </div>
           </RevealFromBottom>
         </div>
-      </section>
+      </section> */}
+      <FAQ />
+
       <Footer onOpenInfo={(key) => setActiveInfoKey(key)} />
 
       <BranchInfoModal

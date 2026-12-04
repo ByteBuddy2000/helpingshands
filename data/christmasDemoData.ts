@@ -75,7 +75,7 @@ export const DEMO_ORG = {
   heroImage: "/assets/images/christmas_hero_banner_1795684559790.jpg",
   heroImageAlt:
     "Community members gathered inside a sunlit British town hall decorated with evergreen garlands, golden lights, and seasonal hampers",
-    aboutStoryImage: '/assets/images/about_foundation_story_1796376896252.jpg',
+    aboutStoryImage: '/assets/images/hero_uk_caregiver_1794961489470.jpg',
   aboutStoryImageAlt:
     'Diverse UK foundation coordinators seated around an oak table in a bright Georgian civic hall reviewing seasonal community plans',
 }
@@ -486,7 +486,7 @@ export const PRIZE_COLLECTION_OFFICES: PrizeOffice[] = [
     email: 'support@helpinghand.site',
     accessibility: 'Step-free ground-floor entrance, quiet private verification room, and nearby Underground access.',
     summary:
-      'Our illustrative London reception office serves confirmed recipients across London, the South East, and the Midlands who prefer in-person prize confirmation and handover.',
+      'Our London reception office serves confirmed recipients across London, the South East, and the Midlands who prefer in-person prize confirmation and handover.',
     handoverDetails: [
       'Present your written confirmation reference issued after the 24 December 2026 draw alongside standard photo ID.',
       'Meet with a reception coordinator in a calm, private ground-floor room to confirm your preferred fee-free payout method or ceremonial award presentation.',
@@ -506,7 +506,7 @@ export const PRIZE_COLLECTION_OFFICES: PrizeOffice[] = [
     email: 'support@helpinghand.site',
     accessibility: 'Level civic courtyard entry, lift access, hearing loop at reception, and accessible parking bay.',
     summary:
-      'Our illustrative Manchester regional office supports confirmed recipients across Northern England, Wales, and Scotland with convenient local prize reception.',
+      'Our Manchester regional office supports confirmed recipients across Northern England, Wales, and Scotland with convenient local prize reception.',
     handoverDetails: [
       'Bring your official written winner confirmation and standard photo identification for straightforward identity matching.',
       'Receive formal prize documentation and fee-free disbursement confirmation from our regional coordination team.',
