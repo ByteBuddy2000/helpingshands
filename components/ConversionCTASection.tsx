@@ -177,7 +177,7 @@ export function ConversionCTASection({
                 </div>
               </StaggerItem>
 
-              <StaggerItem>
+              {/* <StaggerItem>
                 <div className="flex items-start gap-4">
                   <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-md bg-[#162842] text-[#C6B993]">
                     <Phone className="h-5 w-5" aria-hidden="true" />
@@ -194,7 +194,7 @@ export function ConversionCTASection({
                     </a>
                   </div>
                 </div>
-              </StaggerItem>
+              </StaggerItem> */}
 
               {/* <StaggerItem>
                 <div className="flex items-start gap-4">
