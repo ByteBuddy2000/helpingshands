@@ -27,7 +27,7 @@ const FAQ_ITEMS = [
   {
     question: "How do I contact the organisation?",
     answer:
-      "Use the enquiry form or email info@helpinghand.site. You can also call +44 7721791363.",
+      "Use the enquiry form or email info@helpinghand.site. ",
   },
 ]
 

@@ -287,7 +287,7 @@ export const INFO_MODAL_MAP: Record<InfoModalKey, InfoModalContent> = {
     paragraphs: [
       "Does submitting an enquiry guarantee assistance? No—an enquiry helps our team understand what information you need. Any support depends on programme availability, eligibility, and confirmed resources.",
       "Do I have to pay an application or release fee? Never. No fee is charged to submit an enquiry, and you should never pay anyone claiming a fee is required to release support.",
-      "How can I contact the UK Branch? Use our enquiry form, email helpinghands.uk.org@gmail.com, or call +44 7721791363.",
+      "How can I contact the UK Branch? Use our enquiry form, email info@helpinghand.site",
     ],
     ctaLabel: "Send an enquiry",
     defaultTopic: "General enquiry",

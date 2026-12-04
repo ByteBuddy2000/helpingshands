@@ -183,7 +183,7 @@ export function TimelineAndEligibilitySection() {
                   award and fee-free delivery options. No entry, claim,
                   delivery, or processing fees are ever charged.
                 </p>
-                <div className="mt-4 flex items-start gap-2.5 border-t border-[#FFFEFA]/15 pt-4 text-xs text-[#DBCEAC]">
+                <div className="mt-4 hidden items-start gap-2.5 border-t border-[#FFFEFA]/15 pt-4 text-xs text-[#DBCEAC]">
                   <ShieldAlert
                     className="mt-0.5 h-4 w-4 shrink-0 text-[#C6B993]"
                     aria-hidden="true"
