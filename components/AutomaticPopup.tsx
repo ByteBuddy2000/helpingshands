@@ -96,7 +96,7 @@ function PopupDialog({
         type="button"
         onClick={onClose}
         aria-label="Close popup"
-        className="mt-4 flex h-9 w-9 items-center justify-center rounded-full border border-white text-white transition-all duration-300 hover:bg-[#b49555] hover:text-white"
+        className="mt-4 flex h-9 w-9 items-center justify-center rounded-full border border-white text-white transition-all duration-300 hover:bg-transparent hover:text-white hover:border-2"
       >
         <X size={18} strokeWidth={1.5} />
       </button>

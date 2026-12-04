@@ -58,7 +58,7 @@ export default function RootLayout({
               <AutomaticPopup
                 id="first"
                 delay={3000}
-                // autoClose={5000}
+                autoClose={5000}
                 image="/resources/1000429149.jpg"
               />
               <AutomaticPopup

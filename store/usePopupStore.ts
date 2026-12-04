@@ -8,7 +8,7 @@ interface PopupStore {
   queuedPopups: PopupId[]
   dismissedPopups: PopupId[]
 
-  showPopup: (id: PopupId) => void
+  showPopup: (id: PopupId, options?: { reopen?: boolean }) => void
   closePopup: (id: PopupId, remember?: boolean) => void
 }
 
@@ -19,10 +19,29 @@ export const usePopupStore = create<PopupStore>()(
       queuedPopups: [],
       dismissedPopups: [],
 
-      showPopup: (id) => {
+      showPopup: (id, { reopen = false } = {}) => {
         const { activePopup, queuedPopups, dismissedPopups } = get()
 
-        // Do not show previously dismissed popups.
+        if (reopen) {
+          const updatedDismissals = dismissedPopups.filter(
+            (popup) => popup !== id
+          )
+
+          if (
+            activePopup === id &&
+            updatedDismissals.length === dismissedPopups.length
+          ) {
+            return
+          }
+
+          set({
+            activePopup: id,
+            queuedPopups: queuedPopups.filter((popup) => popup !== id),
+            dismissedPopups: updatedDismissals,
+          })
+          return
+        }
+
         if (dismissedPopups.includes(id)) return
 
         // Avoid duplicate popups.

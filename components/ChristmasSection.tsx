@@ -41,7 +41,7 @@ const ChristmasSection = () => {
                 </p>
 
                 <Button
-                  onClick={() => showPopup("second")}
+                  onClick={() => showPopup("second", { reopen: true })}
                   className="cursor-pointer mt-8 inline-flex min-h-[48px] items-center gap-3 rounded-sm bg-[#142943] px-7 py-3.5 text-sm font-bold text-white transition-all duration-300 hover:bg-[#A95F48]"
                 >
                   Ask about the campaign

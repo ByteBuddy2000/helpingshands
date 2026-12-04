@@ -305,7 +305,7 @@ export const INFO_MODAL_MAP: Record<InfoModalKey, InfoModalContent> = {
     accentWord: "deserves care.",
     paragraphs: [
       "The enquiry form collects your name, email address, optional telephone number, enquiry topic, and message solely to respond to your enquiry and maintain a record of contact.",
-      "Please do not include passwords, bank credentials, payment-card details, identity documents, or sensitive health information. Contact helpinghands.uk.org@gmail.com to ask about access or correction of your submitted details.",
+      "Please do not include passwords, bank credentials, payment-card details, identity documents, or sensitive health information. Contact info@helpinghand.com to ask about access or correction of your submitted details.",
     ],
     ctaLabel: "Contact us about privacy",
     defaultTopic: "General enquiry",
