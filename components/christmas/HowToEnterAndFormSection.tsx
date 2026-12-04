@@ -26,6 +26,7 @@ import {
   StaggerItem,
 } from "@/components/ScrollReveal"
 import { Input } from "../ui/input"
+import type { InfoModalKey } from "@/data/aboutData"
 
 interface SimulatedFormState {
   fullName: string
@@ -55,7 +56,13 @@ const ELIGIBLE_REGIONS = [
   "Northern Ireland (Demo)",
 ]
 
-export function HowToEnterAndFormSection() {
+interface HowToEnterAndFormSectionProps {
+  onOpenInfo: (key: InfoModalKey) => void
+}
+
+export function HowToEnterAndFormSection({
+  onOpenInfo,
+}: HowToEnterAndFormSectionProps) {
   const [form, setForm] = useState<SimulatedFormState>(INITIAL_FORM)
   const [errorMsg, setErrorMsg] = useState<string>("")
   const [receiptCode, setReceiptCode] = useState<string | null>(null)
@@ -493,8 +500,11 @@ export function HowToEnterAndFormSection() {
                             I have read and agree to the official{" "}
                             <a
                               href="/terms"
-                              target="_blank"
-                              rel="noopener noreferrer"
+                              onClick={(event) => {
+                                event.preventDefault()
+                                event.stopPropagation()
+                                onOpenInfo("terms")
+                              }}
                               className="font-bold text-[#B66D50] underline underline-offset-2"
                             >
                               Terms & Conditions
@@ -502,8 +512,11 @@ export function HowToEnterAndFormSection() {
                             and{" "}
                             <a
                               href="/privacy"
-                              target="_blank"
-                              rel="noopener noreferrer"
+                              onClick={(event) => {
+                                event.preventDefault()
+                                event.stopPropagation()
+                                onOpenInfo("privacy")
+                              }}
                               className="font-bold text-[#B66D50] underline underline-offset-2"
                             >
                               Privacy Notice

@@ -7,6 +7,27 @@ export interface DemoPrize {
   featured?: boolean
 }
 
+export interface AboutPrinciple {
+  number: string;
+  title: string;
+  description: string;
+}
+
+export interface PrizeOffice {
+  id: string;
+  officeLabel: string;
+  city: string;
+  name: string;
+  address: string;
+  hours: string;
+  email: string;
+  accessibility: string;
+  summary: string;
+  handoverDetails: string[];
+  imageSrc: string;
+  imageAlt: string;
+}
+
 export interface CommunityEvent {
   id: string
   title: string
@@ -54,6 +75,9 @@ export const DEMO_ORG = {
   heroImage: "/assets/images/christmas_hero_banner_1795684559790.jpg",
   heroImageAlt:
     "Community members gathered inside a sunlit British town hall decorated with evergreen garlands, golden lights, and seasonal hampers",
+    aboutStoryImage: '/src/assets/images/about_foundation_story_1796376896252.jpg',
+  aboutStoryImageAlt:
+    'Diverse UK foundation coordinators seated around an oak table in a bright Georgian civic hall reviewing seasonal community plans',
 }
 
 export const DEMO_NAV_LINKS = [
@@ -155,25 +179,26 @@ export const PRIZES: DemoPrize[] = [
 ];
 
 export const COMMUNITY_EVENTS: CommunityEvent[] = [
-  {
-    id: "winter-hamper-drive",
-    title: "Winter Community Hamper Packing Day",
-    date: "28 November 2026",
-    time: "10:00 – 15:30 GMT",
-    location: "St. Jude Civic Hall, Manchester",
-    category: "Community Support",
-    summary:
-      "Bringing volunteers and community members together to prepare seasonal food hampers, winter essentials and thoughtful gifts for households in need.",
-    fullDescription:
-      "A community support initiative bringing together volunteers to organise and prepare seasonal food hampers and essential winter supplies. Activities include sorting non-perishable food items, preparing household packages and coordinating the distribution of donated essentials to beneficiaries.",
-    accessibilityNote:
-      "Step-free hall entrance, seated packing tables and accessible washrooms.",
-    capacityNote: "Community volunteering initiative",
-    imageSrc:
-      "/assets/images/event_winter_hamper_drive_1795684559784.jpg",
-    imageAlt:
-      "Community volunteers preparing Christmas food hampers and winter essentials in a community hall",
-  },
+  // {
+  //   id: "winter-hamper-drive",
+  //   title: "Winter Community Hamper Packing Day",
+  //   date: "28 November 2026",
+  //   time: "10:00 – 15:30 GMT",
+  //   location: "St. Jude Civic Hall, Manchester",
+  //   category: "Community Support",
+  //   summary:
+  //     "Bringing volunteers and community members together to prepare seasonal food hampers, winter essentials and thoughtful gifts for households in need.",
+  //   fullDescription:
+  //     "A community support initiative bringing together volunteers to organise and prepare seasonal food hampers and essential winter supplies. Activities include sorting non-perishable food items, preparing household packages and coordinating the distribution of donated essentials to beneficiaries.",
+  //   accessibilityNote:
+  //     "Step-free hall entrance, seated packing tables and accessible washrooms.",
+  //   capacityNote: "Community volunteering initiative",
+  //   imageSrc:
+  //     "/assets/images/event_winter_hamper_drive_1795684559784.jpg",
+  //   imageAlt:
+  //     "Community volunteers preparing Christmas food hampers and winter essentials in a community hall",
+  // },
+  
   {
     id: "candlelight-carols",
     title: "Lantern & Carols Courtyard Evening",
@@ -250,6 +275,25 @@ export const COMMUNITY_EVENTS: CommunityEvent[] = [
     imageAlt:
       "Neighbours sharing a festive winter supper around a beautifully decorated communal table",
   },
+  {
+  id: "christmas-giveaway",
+  title: "Helping Hands Christmas Giveaway",
+  date: "24 December 2026",
+  time: "12:00 – 15:00 GMT",
+  location: "Helping Hands Community Centre, UK",
+  category: "Christmas Giveaway",
+  summary:
+    "Celebrating the season of giving with a special Christmas Giveaway, bringing joy, appreciation and festive surprises to members of our community.",
+  fullDescription:
+    "The Helping Hands Christmas Giveaway is a special seasonal initiative created to spread kindness, generosity and festive cheer. Following the entry period, selected participants will be announced during our Christmas Giveaway celebration on Christmas Eve. Join us as we celebrate community spirit and make the festive season a little brighter.",
+  accessibilityNote:
+    "Further accessibility and participation information will be provided to selected participants.",
+  capacityNote: "Christmas Giveaway celebration",
+  imageSrc:
+    "/assets/images/event_christmas_giveaway.jpg",
+  imageAlt:
+    "Festive Christmas giveaway presentation featuring beautifully wrapped gifts, gold ribbons and seasonal decorations",
+},
 ];
 
 export const HOW_TO_ENTER_STEPS: HowToEnterStep[] = [
@@ -388,5 +432,87 @@ export const GOVERNANCE_POLICIES: PolicyItem[] = [
       "Official Verification: Winner notifications and verification instructions must be confirmed through the organiser's authorised communication channels.",
       "Fraud Reporting: Suspicious messages, impersonation attempts and requests for unauthorised payments should be reported to the campaign organiser.",
     ],
+  },
+];
+
+export const ABOUT_DEMO_STORY = {
+  kicker: 'About Us · Educational Demo',
+  headline: 'Rooted in neighbourly kindness,',
+  headlineAccent: 'guided by transparent stewardship.',
+  paragraphs: [
+    'Community Giving Foundation — UK is an illustrative charitable-style demonstration brand created to showcase clear, human-centred digital design for seasonal community initiatives. Guided by our 2026 theme — "Sharing Love, Hope and Happiness This Christmas" — our work models how community organisations can present programmes with warmth, clarity, and accountability.',
+    'From winter food hamper drives and afternoon teas for older residents to family gift-wrapping workshops, our illustrative calendar focuses on bringing neighbours together across British towns and cities. Every interaction is designed to be welcoming, accessible, and free from confusing jargon.',
+    'Equally important is participant trust. Throughout this educational demonstration, we highlight best-practice safeguards: transparent prize schedules, clear eligibility rules, zero entry or prize-claiming fees, and two dedicated regional UK demonstration offices where verified recipients can receive awards in person without hassle.',
+  ],
+  directorNote: 'Fictional Educational Demo · Mock Data Only · Zero Fees Required',
+};
+
+export const ABOUT_PRINCIPLES: AboutPrinciple[] = [
+  {
+    number: '01',
+    title: 'People-First Hospitality',
+    description:
+      'Every community gathering, online form, and reception desk experience is structured around warmth, patience, and dignity.',
+  },
+  {
+    number: '02',
+    title: 'Open & Honest Governance',
+    description:
+      'All prize tiers, entry dates, selection methods, and collection steps are stated upfront in plain English before entries open.',
+  },
+  {
+    number: '03',
+    title: 'Zero-Fee Protection',
+    description:
+      'Participants are never charged entry, claim, verification, delivery, or administrative release fees at any point.',
+  },
+  {
+    number: '04',
+    title: 'Accessible Regional Presence',
+    description:
+      'Confirmed recipients can choose between secure fee-free bank transfer or attended in-person reception at two UK demo offices.',
+  },
+];
+
+export const PRIZE_COLLECTION_OFFICES: PrizeOffice[] = [
+  {
+    id: 'london-office',
+    officeLabel: 'Office 01 · Southern & Midlands Hub',
+    city: 'London',
+    name: 'London Central Reception Office',
+    address: '24 Bloomsbury Civic Row (Demo Address), London, WC1A 2RL',
+    hours: 'Monday – Friday, 09:30 – 16:30 GMT (By Appointment)',
+    email: 'london.office@communitygiving.example',
+    accessibility: 'Step-free ground-floor entrance, quiet private verification room, and nearby Underground access.',
+    summary:
+      'Our illustrative London reception office serves confirmed recipients across London, the South East, and the Midlands who prefer in-person prize confirmation and handover.',
+    handoverDetails: [
+      'Present your written confirmation reference issued after the 24 December 2026 draw alongside standard photo ID.',
+      'Meet with a reception coordinator in a calm, private ground-floor room to confirm your preferred fee-free payout method or ceremonial award presentation.',
+      'Zero collection, handling, or administrative fees are charged; banking passwords and security codes are never requested.',
+    ],
+    imageSrc: '/src/assets/images/office_london_lobby_1796376914529.jpg',
+    imageAlt:
+      'Warm London Georgian townhouse reception lobby with oak desk, evergreen garland above the doorway, and staff welcoming a visitor',
+  },
+  {
+    id: 'manchester-office',
+    officeLabel: 'Office 02 · Northern & Scotland Hub',
+    city: 'Manchester',
+    name: 'Manchester Northern Regional Office',
+    address: '14 St. Peter’s Heritage Walk (Demo Address), Manchester, M2 3AB',
+    hours: 'Monday – Friday, 09:30 – 16:30 GMT (By Appointment)',
+    email: 'manchester.office@communitygiving.example',
+    accessibility: 'Level civic courtyard entry, lift access, hearing loop at reception, and accessible parking bay.',
+    summary:
+      'Our illustrative Manchester regional office supports confirmed recipients across Northern England, Wales, and Scotland with convenient local prize reception.',
+    handoverDetails: [
+      'Bring your official written winner confirmation and standard photo identification for straightforward identity matching.',
+      'Receive formal prize documentation and fee-free disbursement confirmation from our regional coordination team.',
+      'All attendance appointments are optional—confirmed winners may alternatively choose fee-free direct transfer without travelling.',
+    ],
+    imageSrc: '/src/assets/images/office_manchester_collection_1796376897429.jpg',
+    imageAlt:
+      'Bright Manchester red-brick heritage reception hall with sunlit arched windows, oak-and-brass desk, and friendly staff greeting visitors',
   },
 ];

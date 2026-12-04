@@ -13,6 +13,7 @@ import {
 import { Separator } from "@/components/ui/separator"
 import { RevealFromBottom } from "../ScrollReveal"
 import Link from "next/link"
+import type { InfoModalKey } from "@/data/aboutData"
 
 const CAMPAIGN_ORG = {
   name: "Helping Hands Company",
@@ -81,7 +82,13 @@ const GOVERNANCE_POLICIES = [
   },
 ]
 
-export function GovernanceAndContactSection() {
+interface GovernanceAndContactSectionProps {
+  onOpenInfo: (key: InfoModalKey) => void
+}
+
+export function GovernanceAndContactSection({
+  onOpenInfo,
+}: GovernanceAndContactSectionProps) {
   const [form, setForm] = useState({ name: "", email: "", message: "" })
   const [status, setStatus] = useState<
     "idle" | "submitting" | "success" | "error"
@@ -254,21 +261,23 @@ export function GovernanceAndContactSection() {
                   </p>
 
                   <div className="mt-4 flex flex-wrap gap-4">
-                    <a
-                      href="/terms"
-                      className="inline-flex items-center gap-1 text-xs font-bold text-[#B66D50] hover:text-[#8a7040]"
+                    <button
+                      type="button"
+                      onClick={() => onOpenInfo("terms")}
+                      className="inline-flex cursor-pointer items-center gap-1 text-xs font-bold text-[#B66D50] hover:text-[#8a7040]"
                     >
                       Terms & Conditions
                       <ArrowUpRight className="h-3.5 w-3.5" />
-                    </a>
+                    </button>
 
-                    <a
-                      href="/privacy"
-                      className="inline-flex items-center gap-1 text-xs font-bold text-[#B66D50] hover:text-[#8a7040]"
+                    <button
+                      type="button"
+                      onClick={() => onOpenInfo("privacy")}
+                      className="inline-flex cursor-pointer items-center gap-1 text-xs font-bold text-[#B66D50] hover:text-[#8a7040]"
                     >
                       Privacy Notice
                       <ArrowUpRight className="h-3.5 w-3.5" />
-                    </a>
+                    </button>
                   </div>
                 </div>
               </div>
@@ -359,8 +368,8 @@ export function GovernanceAndContactSection() {
                     </div>
                   </div>
 
-                  <Separator className="bg-[#FFFEFA]/15" />
-
+                  {/* <Separator className="bg-[#FFFEFA]/15" /> */}
+{/* 
                   <div className="flex items-start gap-3">
                     <ShieldCheck
                       className="mt-0.5 h-5 w-5 shrink-0 text-[#C6B993]"
@@ -380,7 +389,7 @@ export function GovernanceAndContactSection() {
                         contact email.
                       </p>
                     </div>
-                  </div>
+                  </div> */}
 
                   <Separator className="bg-[#FFFEFA]/15" />
 
@@ -525,19 +534,21 @@ export function GovernanceAndContactSection() {
             </span>
 
             <div className="flex flex-wrap gap-4">
-              <Link
-                href="/terms"
-                className="transition-colors hover:text-[#C6B993]"
+              <button
+                type="button"
+                onClick={() => onOpenInfo("terms")}
+                className="cursor-pointer transition-colors hover:text-[#C6B993]"
               >
                 Terms & Conditions
-              </Link>
+              </button>
 
-              <Link
-                href="/privacy"
-                className="transition-colors hover:text-[#C6B993]"
+              <button
+                type="button"
+                onClick={() => onOpenInfo("privacy")}
+                className="cursor-pointer transition-colors hover:text-[#C6B993]"
               >
                 Privacy Policy
-              </Link>
+              </button>
 
               <Link
                 href={`mailto:${CAMPAIGN_ORG.email}`}

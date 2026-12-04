@@ -174,7 +174,8 @@ export function EventsCarouselSection() {
                     </p>
                   </div>
 
-                  <div className="mt-7 flex flex-wrap items-center justify-between gap-4">
+                  <div className="mt-7 hidden flex-wrap items-center justify-between gap-4">
+                  {/* <div className="mt-7 flex flex-wrap items-center justify-between gap-4"> */}
                     <Button
                       type="button"
                       onClick={() => setSelectedEvent(activeEvent)}
