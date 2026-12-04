@@ -30,7 +30,7 @@ export function AdPopup({
   onDismiss,
   onCompleteAction,
   now,
-  modalRedirectHref = "/giveaway",
+  modalRedirectHref = campaign?.ctaLink ?? "/",
 }: AdPopupProps) {
   const prefersReducedMotion = useReducedMotion();
   const dialogRef = useRef<HTMLDivElement>(null);

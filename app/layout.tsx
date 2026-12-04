@@ -6,7 +6,7 @@ import SessionWrapper from "@/components/SessionWrapper/SessionWrapper"
 import BrowserProtection from "@/components/Security/BrowserProtection"
 import { TooltipProvider } from "@/components/ui/tooltip"
 import ScrollToTop from "@/components/ScrollToTop"
-import AutomaticPopup from "@/components/AutomaticPopup"
+import { AdPopupProvider } from "@/components/adPopup/AdPopupProvider"
 import PromoBanner from "@/components/PromoBanner"
 
 const fontSans = Geist({
@@ -53,10 +53,10 @@ export default function RootLayout({
                 code="JOY40"
                 destination="/campaign"
               /> */}
-              {children}
-
-              
-              <ScrollToTop />
+              <AdPopupProvider>
+                {children}
+                <ScrollToTop />
+              </AdPopupProvider>
             </SessionWrapper>
           </TooltipProvider>
         </ThemeProvider>

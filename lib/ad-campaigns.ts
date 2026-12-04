@@ -32,10 +32,10 @@ export const AD_CAMPAIGNS: AdvertisementCampaign[] = [
       closedCtaText: "View Draw Details",
     },
     ctaText: "Enter the Giveaway",
-    ctaLink: "/christmas-giveaway",
+    ctaLink: "/christmas-campaign#enter",
     secondaryText: "Learn More",
-    secondaryLink: "/christmas",
-    image: "/src/assets/images/christmas_giveaway_1796377935568.jpg",
+    secondaryLink: "/christmas-campaign#events",
+    image: "/assets/images/event_christmas_giveaway.jpg",
     imageAlt:
       "Festive Christmas gifts beautifully wrapped with elegant gold ribbons and seasonal decorations.",
     delayBeforeShow: 6000,
@@ -58,8 +58,8 @@ export const AD_CAMPAIGNS: AdvertisementCampaign[] = [
     ctaText: "Explore Our Initiatives",
     ctaLink: "/about",
     secondaryText: "Discover Our Events",
-    secondaryLink: "/events",
-    image: "/src/assets/images/community_support_1796377934775.jpg",
+    secondaryLink: "/christmas-campaign#events",
+    image: "/assets/images/event_winter_hamper_drive_1795684559784.jpg",
     imageAlt:
       "Community volunteers working together to prepare food hampers and essential supplies for local families.",
     delayBeforeShow: 20000,
@@ -78,10 +78,10 @@ export const AD_CAMPAIGNS: AdvertisementCampaign[] = [
     description:
       "Be part of something meaningful. Join a growing community of volunteers helping create positive experiences, strengthen neighbourhood connections and support people who need a helping hand.",
     ctaText: "Become a Volunteer",
-    ctaLink: "/volunteer",
+    ctaLink: "/#contact-cta",
     secondaryText: "Contact Our Team",
-    secondaryLink: "/contact",
-    image: "/src/assets/images/volunteer_recruitment_1796377934699.jpg",
+    secondaryLink: "/about",
+    image: "/assets/images/who_we_are_home_visit_1794961490057.jpg",
     imageAlt:
       "Friendly community volunteers collaborating on a local support initiative.",
     delayBeforeShow: 30000,
