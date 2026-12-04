@@ -61,8 +61,11 @@ export const BRAND_CONTACT = {
   tagline: "CARE • CONNECTION • COMMUNITY",
   footerTagline: "Kindness begins with a helping hand.",
   location: "United Kingdom",
-  email: "info@helpinghand.site",
-  phone: "+44 7721791363",
+  prizeOffice: "#donations",
+  donation: "#donations",
+  faq: "#faq",
+  email: ["info@helpinghand.site", "contact@helpinghand.site"],
+  phone: "",
   director: "Karyn MacKenzie",
   disclaimer:
     "Programme availability is subject to confirmation. No application or release fees are charged. This website does not imply registered charity status.",

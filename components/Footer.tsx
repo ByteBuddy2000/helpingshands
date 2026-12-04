@@ -69,18 +69,18 @@ export function Footer({ onOpenInfo }: FooterProps) {
                   <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
                 </svg>
                 <span className="break-all underline decoration-[#C6B993]/40 underline-offset-4 transition-colors group-hover:decoration-[#DBCEAC]">
-                  {BRAND_CONTACT.email}
+                  {BRAND_CONTACT.email[1]}
                 </span>
               </Link>
 
-              {/* Optional phone contact — uncomment when active
+              {/* Optional phone contact — uncomment when active */}
               <Link
                 href={`tel:${BRAND_CONTACT.phone.replace(/\s+/g, "")}`}
                 className="inline-flex min-h-[44px] items-center gap-2.5 rounded-md py-1.5 text-[15px] text-[#dce3eb] tabular-nums transition-colors duration-150 hover:text-[#FFFEFA] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#DBCEAC] focus-visible:ring-offset-2 focus-visible:ring-offset-[#162842]"
               >
-                <span>{BRAND_CONTACT.phone}</span>
+                <span>{BRAND_CONTACT.donation}</span>
               </Link>
-              */}
+             
             </div>
           </div>
 

@@ -1,4 +1,4 @@
-import { useState } from "react"
+import { useEffect, useState } from "react"
 import {
   AlertCircle,
   CheckCircle2,
@@ -38,6 +38,20 @@ interface SimulatedFormState {
   termsAccepted: boolean
 }
 
+interface Country {
+  name: string
+  iso2: string
+  iso3: string
+  flag: string
+}
+
+const COUNTRIES_API =
+  "https://countriesnow.space/api/v0.1/countries/flag/images"
+
+function isRecord(value: unknown): value is Record<string, unknown> {
+  return typeof value === "object" && value !== null
+}
+
 const INITIAL_FORM: SimulatedFormState = {
   fullName: "",
   email: "",
@@ -47,14 +61,6 @@ const INITIAL_FORM: SimulatedFormState = {
   oneEntryConfirmed: false,
   termsAccepted: false,
 }
-
-const ELIGIBLE_REGIONS = [
-  "United Kingdom (Demo)",
-  "England (Demo)",
-  "Scotland (Demo)",
-  "Wales (Demo)",
-  "Northern Ireland (Demo)",
-]
 
 interface HowToEnterAndFormSectionProps {
   onOpenInfo: (key: InfoModalKey) => void
@@ -66,6 +72,113 @@ export function HowToEnterAndFormSection({
   const [form, setForm] = useState<SimulatedFormState>(INITIAL_FORM)
   const [errorMsg, setErrorMsg] = useState<string>("")
   const [receiptCode, setReceiptCode] = useState<string | null>(null)
+  const [countries, setCountries] = useState<Country[]>([])
+  const [isLoadingCountries, setIsLoadingCountries] = useState(true)
+  const [countriesError, setCountriesError] = useState("")
+  const [countriesRetry, setCountriesRetry] = useState(0)
+
+  useEffect(() => {
+    let isMounted = true
+
+    const fetchCountries = async () => {
+      try {
+        const response = await fetch(COUNTRIES_API, {
+          method: "GET",
+          headers: { Accept: "application/json" },
+          cache: "no-store",
+        })
+
+        if (!response.ok) {
+          throw new Error(`Countries API returned HTTP ${response.status}`)
+        }
+
+        const contentType = response.headers.get("content-type") || ""
+        if (!contentType.includes("application/json")) {
+          throw new Error("Countries API returned a non-JSON response.")
+        }
+
+        const result: unknown = await response.json()
+        if (
+          !isRecord(result) ||
+          !("error" in result) ||
+          !("data" in result)
+        ) {
+          throw new Error("Invalid countries API response format.")
+        }
+
+        if (result.error === true) {
+          throw new Error(
+            typeof result.msg === "string"
+              ? result.msg
+              : "Countries API returned an error."
+          )
+        }
+
+        if (!Array.isArray(result.data)) {
+          throw new Error("Invalid countries API response format.")
+        }
+
+        const normalizedCountries = result.data
+          .map((country: unknown): Country | null => {
+            if (!isRecord(country)) {
+              return null
+            }
+
+            return {
+              name:
+                typeof country.name === "string" ? country.name.trim() : "",
+              iso2:
+                typeof country.iso2 === "string"
+                  ? country.iso2.trim().toUpperCase()
+                  : "",
+              iso3:
+                typeof country.iso3 === "string"
+                  ? country.iso3.trim().toUpperCase()
+                  : "",
+              flag: typeof country.flag === "string" ? country.flag : "",
+            }
+          })
+          .filter(
+            (country): country is Country =>
+              country !== null && country.name !== "" && country.iso2 !== ""
+          )
+          .filter(
+            (country, index, list) =>
+              list.findIndex((item) => item.iso2 === country.iso2) === index
+          )
+          .sort((a, b) =>
+            a.name.localeCompare(b.name, undefined, { sensitivity: "base" })
+          )
+
+        if (normalizedCountries.length === 0) {
+          throw new Error("The Countries API returned no valid countries.")
+        }
+
+        if (isMounted) {
+          setCountries(normalizedCountries)
+        }
+      } catch (error) {
+        console.error("Failed to load countries:", error)
+
+        if (isMounted) {
+          setCountries([])
+          setCountriesError(
+            "Unable to load the country list. Please try again."
+          )
+        }
+      } finally {
+        if (isMounted) {
+          setIsLoadingCountries(false)
+        }
+      }
+    }
+
+    void fetchCountries()
+
+    return () => {
+      isMounted = false
+    }
+  }, [countriesRetry])
 
   const fillSampleEntry = () => {
     setErrorMsg("")
@@ -73,7 +186,7 @@ export function HowToEnterAndFormSection({
     setForm({
       fullName: "Alex Taylor (Demo)",
       email: "alex.demo@example.com",
-      country: "United Kingdom (Demo)",
+      country: "GB",
       phone: "07700 900123 (Sample)",
       isAdult: true,
       oneEntryConfirmed: true,
@@ -107,7 +220,7 @@ export function HowToEnterAndFormSection({
     }
 
     if (!form.country) {
-      setErrorMsg("Please select an illustrative country or UK region.")
+      setErrorMsg("Please select your country or region.")
       return
     }
 
@@ -198,22 +311,7 @@ export function HowToEnterAndFormSection({
                   </div>
                 </div>
 
-                <div className="mt-4 flex items-start gap-2.5 rounded-md border border-[#e5dfd2] bg-[#f5f2eb] p-3 text-xs leading-relaxed text-[#4a5a6f]">
-                  <AlertCircle
-                    className="mt-0.5 h-4 w-4 shrink-0 text-[#B66D50]"
-                    aria-hidden="true"
-                  />
 
-                  <span>
-                    <strong className="text-[#1A3150]">
-                      Important participation information.
-                    </strong>{" "}
-                    Please provide accurate information and review the
-                    eligibility requirements before submitting your entry.
-                    Participation is subject to the official campaign
-                    Terms & Conditions. No purchase or entry fee is required.
-                  </span>
-                </div>
               </CardHeader>
 
               <CardContent className="mt-6 p-0">
@@ -388,19 +486,45 @@ export function HowToEnterAndFormSection({
                           >
                             <SelectTrigger
                               id="country"
+                              disabled={isLoadingCountries || !!countriesError}
                               className="mt-2 h-11 w-full rounded border-[#d6cfc0] bg-[#FFFEFA] px-3.5 text-sm text-[#17263d]"
                             >
-                              <SelectValue placeholder="Select your country" />
+                              <SelectValue
+                                placeholder={
+                                  isLoadingCountries
+                                    ? "Loading countries..."
+                                    : "Select your country"
+                                }
+                              />
                             </SelectTrigger>
 
                             <SelectContent className="rounded-lg border-[#e5dfd2] bg-[#FFFEFA] text-[#17263d]">
-                              {ELIGIBLE_REGIONS.map((region) => (
-                                <SelectItem key={region} value={region}>
-                                  {region}
+                              {countries.map((country) => (
+                                <SelectItem
+                                  key={country.iso2}
+                                  value={country.iso2}
+                                >
+                                  {country.name}
                                 </SelectItem>
                               ))}
                             </SelectContent>
                           </Select>
+                          {countriesError && (
+                            <div className="mt-2 flex items-center justify-between gap-3 text-xs text-[#7c3f28]">
+                              <p role="alert">{countriesError}</p>
+                              <button
+                                type="button"
+                                onClick={() => {
+                                  setIsLoadingCountries(true)
+                                  setCountriesError("")
+                                  setCountriesRetry((retry) => retry + 1)
+                                }}
+                                className="shrink-0 cursor-pointer font-bold underline underline-offset-2"
+                              >
+                                Try again
+                              </button>
+                            </div>
+                          )}
                         </div>
 
                         <div>
@@ -543,7 +667,7 @@ export function HowToEnterAndFormSection({
                           Submit Entry
                         </Button>
 
-                        
+
                       </div>
                     </motion.form>
                   )}

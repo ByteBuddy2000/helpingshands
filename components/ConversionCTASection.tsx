@@ -1,5 +1,5 @@
 "use client"
-import { useState } from "react"
+import { useEffect, useState } from "react"
 import {
   CheckCircle2,
   Clock3,
@@ -12,6 +12,7 @@ import {
 import { AnimatePresence, motion } from "framer-motion"
 import { BRAND_CONTACT, ENQUIRY_TOPICS } from "../data/aboutData"
 import { RevealFromBottom, StaggerGroup, StaggerItem } from "./ScrollReveal"
+import Link from "next/link"
 
 interface ConversionCTASectionProps {
   selectedTopic: string
@@ -39,6 +40,13 @@ export function ConversionCTASection({
     "idle" | "submitting" | "success" | "error"
   >("idle")
   const [errorMsg, setErrorMsg] = useState("")
+
+  useEffect(() => {
+    if (status !== "success") return
+
+    const timeoutId = window.setTimeout(() => setStatus("idle"), 6000)
+    return () => window.clearTimeout(timeoutId)
+  }, [status])
 
   const clearFeedback = () => {
     if (status === "error" || status === "success") {
@@ -171,7 +179,7 @@ export function ConversionCTASection({
                       href={`mailto:${BRAND_CONTACT.email}`}
                       className="mt-0.5 block text-sm font-semibold text-[#FFFEFA] underline decoration-[#C6B993]/50 underline-offset-4 transition-colors hover:text-[#C6B993]"
                     >
-                      {BRAND_CONTACT.email}
+                      {BRAND_CONTACT.email[0]}
                     </a>
                   </div>
                 </div>
@@ -361,11 +369,7 @@ export function ConversionCTASection({
                   />
                 </div>
 
-                <p className="text-xs leading-relaxed text-[#627285]">
-                  Please do not include bank details, passwords, or sensitive
-                  medical information in this form. No application or release
-                  fees are ever charged.
-                </p>
+              
 
                 <motion.button
                   type="submit"
@@ -403,20 +407,20 @@ export function ConversionCTASection({
                         <p className="mt-1 text-xs leading-relaxed text-[#4a5a6f]">
                           Your enquiry has been sent to our team. You may also
                           contact our UK Branch directly at{" "}
-                          <a
-                            href={`mailto:${BRAND_CONTACT.email}`}
+                          <Link
+                            href={`mailto:${BRAND_CONTACT.email[1]}`}
                             className="font-semibold text-[#1A3150] underline"
                           >
-                            {BRAND_CONTACT.email}
-                          </a>{" "}
-                          or{" "}
-                          <a
+                            {BRAND_CONTACT.email[1]}
+                          </Link>{" "}
+                          {/* or{" "} */}
+                          <Link
                             href={`tel:${BRAND_CONTACT.phone.replace(/\s+/g, "")}`}
-                            className="font-semibold text-[#1A3150] underline"
+                            className="hidden font-semibold text-[#1A3150] underline"
                           >
                             {BRAND_CONTACT.phone}
-                          </a>
-                          .
+                          </Link>
+                          
                         </p>
                       </div>
                     </motion.div>
