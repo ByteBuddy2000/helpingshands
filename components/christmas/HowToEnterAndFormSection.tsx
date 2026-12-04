@@ -1,3 +1,5 @@
+// .src/components/christmas/HowToEnterAndFormSection.tsx
+"use client"
 import { useEffect, useState } from "react"
 import {
   AlertCircle,
@@ -28,7 +30,7 @@ import {
 import { Input } from "../ui/input"
 import type { InfoModalKey } from "@/data/aboutData"
 
-interface SimulatedFormState {
+interface EntryFormState {
   fullName: string
   email: string
   country: string
@@ -52,7 +54,7 @@ function isRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === "object" && value !== null
 }
 
-const INITIAL_FORM: SimulatedFormState = {
+const INITIAL_FORM: EntryFormState = {
   fullName: "",
   email: "",
   country: "",
@@ -69,9 +71,10 @@ interface HowToEnterAndFormSectionProps {
 export function HowToEnterAndFormSection({
   onOpenInfo,
 }: HowToEnterAndFormSectionProps) {
-  const [form, setForm] = useState<SimulatedFormState>(INITIAL_FORM)
+  const [form, setForm] = useState<EntryFormState>(INITIAL_FORM)
   const [errorMsg, setErrorMsg] = useState<string>("")
   const [receiptCode, setReceiptCode] = useState<string | null>(null)
+  const [isSubmitting, setIsSubmitting] = useState(false)
   const [countries, setCountries] = useState<Country[]>([])
   const [isLoadingCountries, setIsLoadingCountries] = useState(true)
   const [countriesError, setCountriesError] = useState("")
@@ -200,22 +203,18 @@ export function HowToEnterAndFormSection({
     setReceiptCode(null)
   }
 
-  const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault()
     setErrorMsg("")
 
     if (form.fullName.trim().length < 2) {
-      setErrorMsg(
-        "Please enter a sample name (at least 2 characters) to test the demo form."
-      )
+      setErrorMsg("Please enter your full name (at least 2 characters).")
       return
     }
 
     const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
     if (!emailRegex.test(form.email.trim())) {
-      setErrorMsg(
-        "Please enter a valid sample email format (e.g., alex.demo@example.com)."
-      )
+      setErrorMsg("Please enter a valid email address.")
       return
     }
 
@@ -224,15 +223,74 @@ export function HowToEnterAndFormSection({
       return
     }
 
+    if (form.phone.trim().length < 5 || form.phone.trim().length > 30) {
+      setErrorMsg("Please enter a valid contact number.")
+      return
+    }
+
     if (!form.isAdult || !form.oneEntryConfirmed || !form.termsAccepted) {
       setErrorMsg(
-        "Please tick all three confirmation checkboxes before submitting."
+        "Please confirm your eligibility, one-entry declaration, and acceptance of the terms."
       )
       return
     }
 
-    const randomDigits = Math.floor(1000 + Math.random() * 9000)
-    setReceiptCode(`HHC-2026-${randomDigits}`)
+    const selectedCountry = countries.find(
+      (country) => country.iso2 === form.country
+    )
+    if (!selectedCountry) {
+      setErrorMsg("Please select a valid country or region.")
+      return
+    }
+
+    setIsSubmitting(true)
+    try {
+      const response = await fetch("/api/sendEntry", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          ...form,
+          fullName: form.fullName.trim(),
+          email: form.email.trim(),
+          country: selectedCountry.name,
+          countryCode: selectedCountry.iso2,
+          phone: form.phone.trim(),
+        }),
+      })
+
+      let result: unknown
+      try {
+        result = await response.json()
+      } catch {
+        throw new Error("The server returned an invalid response.")
+      }
+
+      if (!response.ok) {
+        const message =
+          isRecord(result) && typeof result.message === "string"
+            ? result.message
+            : "Unable to submit your entry. Please try again."
+        throw new Error(message)
+      }
+
+      if (
+        !isRecord(result) ||
+        result.success !== true ||
+        typeof result.receiptCode !== "string"
+      ) {
+        throw new Error("Unable to confirm your entry. Please try again.")
+      }
+
+      setReceiptCode(result.receiptCode)
+    } catch (error) {
+      setErrorMsg(
+        error instanceof Error
+          ? error.message
+          : "Unable to submit your entry. Please try again."
+      )
+    } finally {
+      setIsSubmitting(false)
+    }
   }
 
   return (
@@ -348,8 +406,7 @@ export function HowToEnterAndFormSection({
                             <strong className="text-[#1A3150]">
                               {form.fullName}
                             </strong>
-                            . Your campaign entry has been successfully
-                            submitted.
+                            . Your entry has been emailed to the campaign team.
                           </p>
 
                           <div className="mt-4 rounded-md border border-[#DBCEAC] bg-[#FFFEFA] p-4">
@@ -363,7 +420,7 @@ export function HowToEnterAndFormSection({
 
                             <p className="mt-2 text-xs leading-relaxed text-[#627285]">
                               Please retain this reference for future
-                              correspondence and entry verification.
+                              correspondence.
                             </p>
                           </div>
 
@@ -405,8 +462,7 @@ export function HowToEnterAndFormSection({
                         </h3>
 
                         <p className="mt-1 text-xs text-[#627285]">
-                          Enter your details as they appear on your
-                          official identification.
+                          Enter your contact details for the campaign team.
                         </p>
                       </div>
 
@@ -662,9 +718,10 @@ export function HowToEnterAndFormSection({
                       <div className="space-y-3 pt-1">
                         <Button
                           type="submit"
-                          className="h-12 w-full cursor-pointer rounded bg-[#162842] px-7 text-sm font-bold text-[#FFFEFA] hover:bg-[#213C5C]"
+                          disabled={isSubmitting}
+                          className="h-12 w-full cursor-pointer rounded bg-[#162842] px-7 text-sm font-bold text-[#FFFEFA] hover:bg-[#213C5C] disabled:cursor-not-allowed disabled:opacity-60"
                         >
-                          Submit Entry
+                          {isSubmitting ? "Submitting Entry..." : "Submit Entry"}
                         </Button>
 
 

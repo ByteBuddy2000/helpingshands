@@ -46,7 +46,7 @@ export default function RootLayout({
         <ThemeProvider>
           <TooltipProvider>
             <SessionWrapper>
-              {/* <BrowserProtection /> */}
+              <BrowserProtection />
               {/* <PromoBanner
                 message="Winter Sale"
                 discount="40% off"

@@ -23,6 +23,10 @@ export default function BrowserProtection() {
 
     // Block common inspection shortcuts.
     const handleKeyDown = (event: KeyboardEvent) => {
+      if (typeof event.key !== "string") {
+        return
+      }
+
       const key = event.key.toLowerCase()
 
       const blocked =
