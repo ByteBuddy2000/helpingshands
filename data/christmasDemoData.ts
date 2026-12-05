@@ -500,7 +500,7 @@ export const PRIZE_COLLECTION_OFFICES: PrizeOffice[] = [
     officeLabel: "Office 02 · Northern & Scotland Hub",
     city: "Manchester",
     name: "Manchester Northern Regional Office",
-    address: "14 St. Peter’s Heritage Walk (Demo Address), Manchester, M2 3AB",
+    address: "14 St. Peter’s Heritage Walk, Manchester, M2 3AB",
     hours: "Monday – Friday, 09:30 – 16:30 GMT (By Appointment)",
     email: "support@helpinghand.site",
     accessibility:

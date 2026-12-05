@@ -45,7 +45,7 @@ export function ChristmasHero({
             <RevealFromBottom immediate distance={24} delay={0.02}>
               <div className="flex items-center gap-3 text-[11px] font-bold tracking-[0.2em] text-[#C6B993] uppercase">
                 <span className="h-px w-7 bg-[#C6B993]" aria-hidden="true" />
-                <span>Christmas Giveaway 2026 · Educational Demo</span>
+                <span>Christmas Giveaway 2026 · Season of Giving</span>
               </div>
             </RevealFromBottom>
 
@@ -78,7 +78,7 @@ export function ChristmasHero({
                   onClick={onTryForm}
                   className="h-12 cursor-pointer gap-2.5 rounded bg-[#C6B993] px-6 text-sm font-bold text-[#162842] transition-transform duration-150 hover:-translate-y-0.5 hover:bg-[#DBCEAC]"
                 >
-                  <span>Try Simulated Entry Form</span>
+                  <span>Enter the Christmas Giveaway</span>
                   <ArrowRight className="h-4 w-4" aria-hidden="true" />
                 </Button>
 
@@ -139,10 +139,11 @@ export function ChristmasHero({
                 aria-hidden="true"
               >
                 <p className="text-[11px] font-bold tracking-[0.18em] text-[#C6B993] uppercase">
-                  Educational Demo Showcase
+                  Helping Hands · Season of Giving
                 </p>
+
                 <p className="font-display mt-1 text-lg font-bold tracking-tight text-[#FFFEFA]">
-                  Mock seasonal campaign · No real data or payments collected.
+                  Sharing love, hope and happiness this Christmas.
                 </p>
               </div>
             </div>
