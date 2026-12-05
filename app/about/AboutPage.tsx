@@ -312,7 +312,7 @@ export default function AboutPage() {
                               {office.summary}
                             </p>
 
-                            {/* Verified Demo Address, Hours & Accessibility */}
+                            {/* Verified Address, Hours & Accessibility */}
                             <div className="mt-5 space-y-2.5 rounded-lg border border-[#e5dfd2] bg-[#f5f2eb] p-4 text-sm text-[#1A3150]">
                               <div className="flex items-start gap-2.5">
                                 <MapPin

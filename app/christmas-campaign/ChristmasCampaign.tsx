@@ -6,6 +6,7 @@ import { Navbar } from "@/components/Navbar"
 // import { MotionConfig } from 'framer-motion';
 import { ScrollProgressBar } from "@/components/ScrollReveal"
 import { CampaignIntroAndPrizes } from "@/components/christmas/CampaignIntroAndPrizes"
+import { ChristmasHero } from "@/components/christmas/ChristmasHero"
 import { EventsCarouselSection } from "@/components/christmas/EventsCarouselSection"
 import { HowToEnterAndFormSection } from "@/components/christmas/HowToEnterAndFormSection"
 import { TimelineAndEligibilitySection } from "@/components/christmas/TimelineAndEligibilitySection"
@@ -46,10 +47,10 @@ export default function ChristmasCampaign() {
         onContactClick={() => scrollToSection("#contact-cta")}
       />
       <main id="main-content">
-        {/* <ChristmasHero
+        <ChristmasHero
           onTryForm={() => scrollToSection("#enter")}
           onExploreEvents={() => scrollToSection("#events")}
-        /> */}
+        />
 
         <CampaignIntroAndPrizes />
 

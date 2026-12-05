@@ -1,6 +1,6 @@
 // .src/components/christmas/HowToEnterAndFormSection.tsx
 "use client"
-import { useMemo, useState } from "react"
+import { useEffect, useState } from "react"
 import {
   AlertCircle,
   CheckCircle2,
@@ -45,35 +45,7 @@ interface Country {
   iso2: string
 }
 
-// ICU also recognizes obsolete aliases and non-country region identifiers.
-const NON_COUNTRY_REGION_CODES = new Set(
-  "AC AN BU CP CQ CS DD DG DY EA EU EZ FX HV IC NH QO RH SU TA TP UK UN XA XB XK YD YU ZR ZZ".split(
-    " "
-  )
-)
-
-function getCountries(): Country[] {
-  const displayNames = new Intl.DisplayNames(["en"], { type: "region" })
-  const countries: Country[] = []
-
-  for (let first = 65; first <= 90; first += 1) {
-    for (let second = 65; second <= 90; second += 1) {
-      const iso2 = String.fromCharCode(first, second)
-      if (NON_COUNTRY_REGION_CODES.has(iso2)) {
-        continue
-      }
-
-      const name = displayNames.of(iso2)
-      if (name && name !== iso2) {
-        countries.push({ name, iso2 })
-      }
-    }
-  }
-
-  return countries.sort((a, b) =>
-    a.name.localeCompare(b.name, "en", { sensitivity: "base" })
-  )
-}
+const COUNTRIES_API = "https://countriesnow.space/api/v0.1/countries/flag/images"
 
 function isRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === "object" && value !== null
@@ -100,7 +72,99 @@ export function HowToEnterAndFormSection({
   const [errorMsg, setErrorMsg] = useState<string>("")
   const [receiptCode, setReceiptCode] = useState<string | null>(null)
   const [isSubmitting, setIsSubmitting] = useState(false)
-  const countries = useMemo(getCountries, [])
+  const [countries, setCountries] = useState<Country[]>([])
+  const [isLoadingCountries, setIsLoadingCountries] = useState(true)
+  const [countriesError, setCountriesError] = useState("")
+  const [countriesRetry, setCountriesRetry] = useState(0)
+
+  useEffect(() => {
+    let isMounted = true
+
+    const fetchCountries = async () => {
+      try {
+        const response = await fetch(COUNTRIES_API, {
+          method: "GET",
+          headers: { Accept: "application/json" },
+          cache: "no-store",
+        })
+
+        if (!response.ok) {
+          throw new Error(`Countries API returned HTTP ${response.status}`)
+        }
+
+        const contentType = response.headers.get("content-type") || ""
+        if (!contentType.includes("application/json")) {
+          throw new Error("Countries API returned a non-JSON response.")
+        }
+
+        const result: unknown = await response.json()
+        if (!isRecord(result) || !Array.isArray(result.data)) {
+          throw new Error("Invalid countries API response format.")
+        }
+
+        if (result.error === true) {
+          throw new Error(
+            typeof result.msg === "string"
+              ? result.msg
+              : "Countries API returned an error."
+          )
+        }
+
+        const normalizedCountries = result.data
+          .map((country: unknown): Country | null => {
+            if (!isRecord(country)) {
+              return null
+            }
+
+            return {
+              name: typeof country.name === "string" ? country.name.trim() : "",
+              iso2:
+                typeof country.iso2 === "string"
+                  ? country.iso2.trim().toUpperCase()
+                  : "",
+            }
+          })
+          .filter(
+            (country): country is Country =>
+              country !== null && country.name !== "" && country.iso2 !== ""
+          )
+          .filter(
+            (country, index, list) =>
+              list.findIndex((item) => item.iso2 === country.iso2) === index
+          )
+          .sort((a, b) =>
+            a.name.localeCompare(b.name, "en", { sensitivity: "base" })
+          )
+
+        if (normalizedCountries.length === 0) {
+          throw new Error("The Countries API returned no valid countries.")
+        }
+
+        if (isMounted) {
+          setCountries(normalizedCountries)
+        }
+      } catch (error) {
+        console.error("Failed to load countries:", error)
+
+        if (isMounted) {
+          setCountries([])
+          setCountriesError(
+            "Unable to load the country list. Please try again."
+          )
+        }
+      } finally {
+        if (isMounted) {
+          setIsLoadingCountries(false)
+        }
+      }
+    }
+
+    void fetchCountries()
+
+    return () => {
+      isMounted = false
+    }
+  }, [countriesRetry])
 
   const resetForm = () => {
     setForm(INITIAL_FORM)
@@ -446,9 +510,16 @@ export function HowToEnterAndFormSection({
                           >
                             <SelectTrigger
                               id="country"
+                              disabled={isLoadingCountries || !!countriesError}
                               className="mt-2 h-11 w-full rounded border-[#d6cfc0] bg-[#FFFEFA] px-3.5 text-sm text-[#17263d]"
                             >
-                              <SelectValue placeholder="Select your country" />
+                              <SelectValue
+                                placeholder={
+                                  isLoadingCountries
+                                    ? "Loading countries..."
+                                    : "Select your country"
+                                }
+                              />
                             </SelectTrigger>
 
                             <SelectContent className="rounded-lg border-[#e5dfd2] bg-[#FFFEFA] text-[#17263d]">
@@ -462,6 +533,22 @@ export function HowToEnterAndFormSection({
                               ))}
                             </SelectContent>
                           </Select>
+                          {countriesError && (
+                            <div className="mt-2 flex items-center justify-between gap-3 text-xs text-[#7c3f28]">
+                              <p role="alert">{countriesError}</p>
+                              <button
+                                type="button"
+                                onClick={() => {
+                                  setCountriesError("")
+                                  setIsLoadingCountries(true)
+                                  setCountriesRetry((retry) => retry + 1)
+                                }}
+                                className="shrink-0 cursor-pointer font-bold underline underline-offset-2"
+                              >
+                                Try again
+                              </button>
+                            </div>
+                          )}
                         </div>
 
                         <div>
