@@ -9,82 +9,88 @@ import {
   Mail,
   MapPin,
   ShieldCheck,
-} from 'lucide-react';
+} from "lucide-react"
 import { motion } from "framer-motion"
-import { Button } from '@/components/ui/button';
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import { Button } from "@/components/ui/button"
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import {
   ABOUT_DEMO_STORY,
   ABOUT_PRINCIPLES,
   DEMO_ORG,
   PRIZE_COLLECTION_OFFICES,
-} from '../../data/christmasDemoData';
+} from "../../data/christmasDemoData"
 // import { ResilientImage } from '';
 // import { RevealFromBottom, StaggerGroup, StaggerItem } from '../ScrollReveal';
-import { ResilientImage } from '@/components/ResilientImage';
-import { RevealFromBottom, ScrollProgressBar, StaggerGroup, StaggerItem } from '@/components/ScrollReveal';
-import { useRouter } from 'next/navigation';
-import Link from 'next/link';
-import { Footer } from '@/components/Footer';
-import { BranchInfoModal } from '@/components/BranchInfoModal';
-import type { InfoModalKey } from '@/data/aboutData';
-import FAQ from "@/components/Faq";
-import { Navbar } from "@/components/Navbar";
-
-
+import { ResilientImage } from "@/components/ResilientImage"
+import {
+  RevealFromBottom,
+  ScrollProgressBar,
+  StaggerGroup,
+  StaggerItem,
+} from "@/components/ScrollReveal"
+import { useRouter } from "next/navigation"
+import Link from "next/link"
+import { Footer } from "@/components/Footer"
+import { BranchInfoModal } from "@/components/BranchInfoModal"
+import type { InfoModalKey } from "@/data/aboutData"
+import FAQ from "@/components/Faq"
+import { Navbar } from "@/components/Navbar"
 
 export default function AboutPage() {
   const [activeInfoKey, setActiveInfoKey] = useState<InfoModalKey | null>(null)
 
   const scrollToOffices = () => {
-    const el = document.querySelector('#prize-offices');
+    const el = document.querySelector("#prize-offices")
     if (el) {
-      el.scrollIntoView({ behavior: 'smooth' });
+      el.scrollIntoView({ behavior: "smooth" })
     }
-  };
+  }
 
-  const router = useRouter();
+  const router = useRouter()
 
   return (
     <>
-    <ScrollProgressBar />
-    
-            <a
-              href="#main-content"
-              className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:rounded focus:bg-[#162842] focus:px-4 focus:py-2 focus:text-sm focus:font-bold focus:text-[#FFFEFA]"
-            >
-              Skip to main content
-            </a>
-    
-            <Navbar
-              onOpenInfo={(key) => setActiveInfoKey(key)}
-              onContactClick={() => router.push("/#contact-cta")}
-            />
+      <ScrollProgressBar />
+
+      <a
+        href="#main-content"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:rounded focus:bg-[#162842] focus:px-4 focus:py-2 focus:text-sm focus:font-bold focus:text-[#FFFEFA]"
+      >
+        Skip to main content
+      </a>
+
+      <Navbar
+        onOpenInfo={(key) => setActiveInfoKey(key)}
+        onContactClick={() => router.push("/#contact-cta")}
+      />
       {/* About Us Hero */}
       <section
         aria-labelledby="about-page-hero-heading"
         className="relative overflow-hidden bg-gradient-to-br from-[#162842] via-[#1A3150] to-[#213C5C] text-[#FFFEFA]"
       >
-        <div className="hero-dot-pattern pointer-events-none absolute inset-0 opacity-55" aria-hidden="true" />
+        <div
+          className="hero-dot-pattern pointer-events-none absolute inset-0 opacity-55"
+          aria-hidden="true"
+        />
         <motion.div
           initial={{ opacity: 0, scale: 0.94 }}
           animate={{ opacity: 1, scale: 1 }}
           transition={{ duration: 0.9, ease: [0.16, 1, 0.3, 1] }}
-          className="pointer-events-none absolute -left-44 top-10 h-[360px] w-[360px] rounded-full border border-[#DBCEAC]/15"
+          className="pointer-events-none absolute top-10 -left-44 h-[360px] w-[360px] rounded-full border border-[#DBCEAC]/15"
           aria-hidden="true"
         />
         <motion.div
           initial={{ opacity: 0, scale: 0.94 }}
           animate={{ opacity: 1, scale: 1 }}
           transition={{ duration: 1, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
-          className="pointer-events-none absolute -bottom-60 -right-52 h-[500px] w-[500px] rounded-full border border-[#DBCEAC]/15"
+          className="pointer-events-none absolute -right-52 -bottom-60 h-[500px] w-[500px] rounded-full border border-[#DBCEAC]/15"
           aria-hidden="true"
         />
 
         <div className="relative z-10 mx-auto max-w-[1200px] px-4 py-14 sm:px-6 sm:py-20 lg:px-8">
           <div className="max-w-3xl">
             <RevealFromBottom immediate distance={24} delay={0.02}>
-              <div className="flex items-center gap-3 text-[11px] font-bold uppercase tracking-[0.2em] text-[#C6B993]">
+              <div className="flex items-center gap-3 text-[11px] font-bold tracking-[0.2em] text-[#C6B993] uppercase">
                 <span className="h-px w-7 bg-[#C6B993]" aria-hidden="true" />
                 <span>About {DEMO_ORG.name} </span>
               </div>
@@ -93,18 +99,23 @@ export default function AboutPage() {
             <RevealFromBottom immediate distance={34} delay={0.08}>
               <h1
                 id="about-page-hero-heading"
-                className="text-balance mt-5 font-display text-[clamp(2.2rem,4vw,3.35rem)] font-extrabold leading-[1.08] tracking-[-0.04em] text-[#FFFEFA]"
+                className="font-display mt-5 text-[clamp(2.2rem,4vw,3.35rem)] leading-[1.08] font-extrabold tracking-[-0.04em] text-balance text-[#FFFEFA]"
               >
-                People-Led Seasonal Care.{' '}
-                <span className="text-[#C6B993]">Built on Openness &amp; Trust.</span>
+                People-Led Seasonal Care.{" "}
+                <span className="text-[#C6B993]">
+                  Built on Openness &amp; Trust.
+                </span>
               </h1>
             </RevealFromBottom>
 
             <RevealFromBottom immediate distance={30} delay={0.14}>
               <p className="mt-6 max-w-2xl text-base leading-[1.75] text-[#FFFEFA]/88 sm:text-[17px]">
-                Learn how our fictional demonstration organisation approaches community gatherings,
-                transparent seasonal giving, and our two illustrative UK reception offices where
-                confirmed recipients can collect awards in person with zero fees.
+                Discover how Helping Hands brings people together through
+                meaningful community events, transparent seasonal giving, and
+                initiatives that make a positive difference. We are committed to
+                creating welcoming experiences, supporting our communities, and
+                ensuring every interaction is guided by care, fairness, and
+                integrity.
               </p>
             </RevealFromBottom>
 
@@ -115,17 +126,17 @@ export default function AboutPage() {
                   onClick={scrollToOffices}
                   className="h-12 cursor-pointer gap-2.5 rounded bg-[#C6B993] px-6 text-sm font-bold text-[#162842] transition-transform duration-150 hover:-translate-y-0.5 hover:bg-[#DBCEAC]"
                 >
-                  <span>View Two Prize Offices</span>
+                  <span>Explore Prize</span>
                   <ArrowRight className="h-4 w-4" aria-hidden="true" />
                 </Button>
 
                 <Button
                   type="button"
                   variant="outline"
-                  onClick={() => router.push('/christmas-campaign')}
+                  onClick={() => router.push("/christmas-campaign")}
                   className="h-12 cursor-pointer rounded border-[#C6B993]/50 bg-[#162842]/50 px-6 text-sm font-semibold text-[#FFFEFA] hover:border-[#C6B993] hover:bg-[#162842] hover:text-[#FFFEFA]"
                 >
-                  Go to Giveaway 2026
+                  Christmas Giveaway 2026
                 </Button>
               </div>
             </RevealFromBottom>
@@ -158,15 +169,17 @@ export default function AboutPage() {
 
             <div className="flex flex-col justify-center lg:col-span-7">
               <RevealFromBottom distance={28} delay={0.04}>
-                <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-[#B66D50]">
+                <p className="text-[11px] font-bold tracking-[0.2em] text-[#B66D50] uppercase">
                   {ABOUT_DEMO_STORY.kicker}
                 </p>
                 <h2
                   id="about-story-heading"
-                  className="text-balance mt-3 font-display text-[clamp(1.85rem,3vw,2.65rem)] font-extrabold leading-[1.12] tracking-[-0.035em] text-[#1A3150]"
+                  className="font-display mt-3 text-[clamp(1.85rem,3vw,2.65rem)] leading-[1.12] font-extrabold tracking-[-0.035em] text-balance text-[#1A3150]"
                 >
-                  {ABOUT_DEMO_STORY.headline}{' '}
-                  <span className="text-[#8a7040]">{ABOUT_DEMO_STORY.headlineAccent}</span>
+                  {ABOUT_DEMO_STORY.headline}{" "}
+                  <span className="text-[#8a7040]">
+                    {ABOUT_DEMO_STORY.headlineAccent}
+                  </span>
                 </h2>
               </RevealFromBottom>
 
@@ -180,7 +193,10 @@ export default function AboutPage() {
 
               <RevealFromBottom distance={24} delay={0.16}>
                 <div className="mt-7 flex items-center gap-2.5 border-t border-[#e5dfd2] pt-5 text-xs font-semibold text-[#627285]">
-                  <ShieldCheck className="h-4 w-4 shrink-0 text-[#B66D50]" aria-hidden="true" />
+                  <ShieldCheck
+                    className="h-4 w-4 shrink-0 text-[#B66D50]"
+                    aria-hidden="true"
+                  />
                   <span>{ABOUT_DEMO_STORY.directorNote}</span>
                 </div>
               </RevealFromBottom>
@@ -193,10 +209,10 @@ export default function AboutPage() {
               <StaggerItem key={principle.number} className="flex">
                 <article className="flex w-full flex-col justify-between rounded-lg border border-[#e5dfd2] bg-[#FEFDFA] p-6">
                   <div>
-                    <span className="font-display text-xs font-extrabold tabular-nums tracking-[0.14em] text-[#8a7040]">
+                    <span className="font-display text-xs font-extrabold tracking-[0.14em] text-[#8a7040] tabular-nums">
                       {principle.number}
                     </span>
-                    <h3 className="mt-3 font-display text-lg font-extrabold tracking-[-0.02em] text-[#1A3150]">
+                    <h3 className="font-display mt-3 text-lg font-extrabold tracking-[-0.02em] text-[#1A3150]">
                       {principle.title}
                     </h3>
                     <p className="mt-2.5 text-sm leading-[1.7] text-[#4a5a6f]">
@@ -220,18 +236,16 @@ export default function AboutPage() {
           <RevealFromBottom distance={32}>
             <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
               <div className="max-w-2xl">
-                <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-[#B66D50]">
+                <p className="text-[11px] font-bold tracking-[0.2em] text-[#B66D50] uppercase">
                   Prize Collection · Personal Assistance
                 </p>
 
                 <h2
                   id="prize-offices-heading"
-                  className="text-balance mt-3 font-display text-[clamp(1.85rem,3vw,2.65rem)] font-extrabold leading-[1.12] tracking-[-0.035em] text-[#1A3150]"
+                  className="font-display mt-3 text-[clamp(1.85rem,3vw,2.65rem)] leading-[1.12] font-extrabold tracking-[-0.035em] text-balance text-[#1A3150]"
                 >
-                  Convenient prize collection{' '}
-                  <span className="text-[#8a7040]">
-                    with a personal touch.
-                  </span>
+                  Convenient prize collection{" "}
+                  <span className="text-[#8a7040]">with a personal touch.</span>
                 </h2>
               </div>
 
@@ -248,15 +262,20 @@ export default function AboutPage() {
           {/* Alternating Image + Text Content Blocks for the Two Offices */}
           <div className="mt-12 space-y-10">
             {PRIZE_COLLECTION_OFFICES.map((office, index) => {
-              const isReversed = index % 2 === 1;
+              const isReversed = index % 2 === 1
               return (
-                <RevealFromBottom key={office.id} distance={38} delay={index * 0.06}>
+                <RevealFromBottom
+                  key={office.id}
+                  distance={38}
+                  delay={index * 0.06}
+                >
                   <Card className="overflow-hidden rounded-xl border border-[#e5dfd2] bg-[#FEFDFA] p-0 shadow-sm ring-0">
                     <div className="grid grid-cols-1 items-stretch lg:grid-cols-12">
                       {/* Office Image */}
                       <div
-                        className={`relative bg-[#162842] lg:col-span-6 ${isReversed ? 'lg:order-2' : 'lg:order-1'
-                          }`}
+                        className={`relative bg-[#162842] lg:col-span-6 ${
+                          isReversed ? "lg:order-2" : "lg:order-1"
+                        }`}
                       >
                         <ResilientImage
                           src={office.imageSrc}
@@ -268,13 +287,14 @@ export default function AboutPage() {
 
                       {/* Office Text Content */}
                       <div
-                        className={`flex flex-col justify-between p-6 sm:p-8 lg:col-span-6 lg:p-10 ${isReversed ? 'lg:order-1' : 'lg:order-2'
-                          }`}
+                        className={`flex flex-col justify-between p-6 sm:p-8 lg:col-span-6 lg:p-10 ${
+                          isReversed ? "lg:order-1" : "lg:order-2"
+                        }`}
                       >
                         <div>
                           <CardHeader className="p-0">
                             <div className="flex items-center justify-between gap-3">
-                              <span className="text-[11px] font-bold uppercase tracking-[0.18em] text-[#B66D50]">
+                              <span className="text-[11px] font-bold tracking-[0.18em] text-[#B66D50] uppercase">
                                 {office.officeLabel}
                               </span>
                               <Building2
@@ -282,7 +302,7 @@ export default function AboutPage() {
                                 aria-hidden="true"
                               />
                             </div>
-                            <CardTitle className="mt-2 font-display text-2xl font-extrabold tracking-[-0.025em] text-[#1A3150]">
+                            <CardTitle className="font-display mt-2 text-2xl font-extrabold tracking-[-0.025em] text-[#1A3150]">
                               {office.name}
                             </CardTitle>
                           </CardHeader>
@@ -299,7 +319,9 @@ export default function AboutPage() {
                                   className="mt-0.5 h-4 w-4 shrink-0 text-[#B66D50]"
                                   aria-hidden="true"
                                 />
-                                <span className="font-semibold">{office.address}</span>
+                                <span className="font-semibold">
+                                  {office.address}
+                                </span>
                               </div>
                               <div className="flex items-start gap-2.5">
                                 <Clock3
@@ -333,12 +355,15 @@ export default function AboutPage() {
 
                             {/* How Prize Collection Works at This Office */}
                             <div className="mt-5">
-                              <p className="text-xs font-bold uppercase tracking-[0.14em] text-[#1A3150]">
+                              <p className="text-xs font-bold tracking-[0.14em] text-[#1A3150] uppercase">
                                 How to Receive Your Prize Here
                               </p>
                               <ul className="mt-3 space-y-2 text-sm leading-[1.65] text-[#4a5a6f]">
                                 {office.handoverDetails.map((detail) => (
-                                  <li key={detail} className="flex items-start gap-2.5">
+                                  <li
+                                    key={detail}
+                                    className="flex items-start gap-2.5"
+                                  >
                                     <CheckCircle2
                                       className="mt-0.5 h-4 w-4 shrink-0 text-[#B66D50]"
                                       aria-hidden="true"
@@ -354,7 +379,7 @@ export default function AboutPage() {
                     </div>
                   </Card>
                 </RevealFromBottom>
-              );
+              )
             })}
           </div>
         </div>
@@ -413,5 +438,5 @@ export default function AboutPage() {
         }
       />
     </>
-  );
+  )
 }

@@ -1,4 +1,4 @@
-import { AdvertisementCampaign } from "../types/ad-popup";
+import { AdvertisementCampaign } from "../types/ad-popup"
 
 /**
  * Explicitly ordered campaign sequence:
@@ -92,4 +92,4 @@ export const AD_CAMPAIGNS: AdvertisementCampaign[] = [
     theme: "light",
     accent: "forest",
   },
-];
+]

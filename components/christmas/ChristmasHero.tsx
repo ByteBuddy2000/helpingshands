@@ -110,7 +110,7 @@ export function ChristmasHero({
                     className="h-4 w-4 shrink-0 text-[#C6B993]"
                     aria-hidden="true"
                   />
-                  <span>27 Nov – 26 Dec 2026 (Demo)</span>
+                  <span>27 Nov – 26 Dec 2026</span>
                 </span>
               </div>
             </RevealFromBottom>

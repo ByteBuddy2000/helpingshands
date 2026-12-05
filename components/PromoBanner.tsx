@@ -1,4 +1,3 @@
-
 "use client"
 
 import { useState } from "react"
@@ -37,9 +36,7 @@ export default function PromoBanner({
   return (
     <div
       className={`w-full overflow-hidden transition-all duration-300 ease-out ${
-        visible
-          ? "max-h-[80px] opacity-100"
-          : "max-h-0 opacity-0"
+        visible ? "max-h-[80px] opacity-100" : "max-h-0 opacity-0"
       }`}
     >
       <div
@@ -52,7 +49,7 @@ export default function PromoBanner({
             router.push(destination)
           }
         }}
-        className="group relative cursor-pointer bg-background px-4 py-2.5"
+        className="group bg-background relative cursor-pointer px-4 py-2.5"
       >
         {/* Animated gradient glow */}
         <div
@@ -68,28 +65,22 @@ export default function PromoBanner({
 
         {/* Banner content */}
         <div className="mx-auto w-full max-w-[1280px] px-5 text-center sm:px-8 sm:pr-6">
-          <span className="text-xs tracking-tight text-muted-foreground transition-all duration-200 group-hover:text-foreground group-hover:underline group-hover:decoration-muted-foreground/50 group-hover:underline-offset-4 sm:text-sm">
+          <span className="text-muted-foreground group-hover:text-foreground group-hover:decoration-muted-foreground/50 text-xs tracking-tight transition-all duration-200 group-hover:underline group-hover:underline-offset-4 sm:text-sm">
             🎁 {message} -{" "}
-            <span className="font-medium text-foreground">
-              {discount}
-            </span>{" "}
-            lifetime plans with{" "}
-
-            {/* Promo code */}
+            <span className="text-foreground font-medium">{discount}</span>{" "}
+            lifetime plans with {/* Promo code */}
             <button
               type="button"
               onClick={copyCode}
-              className="inline-flex cursor-pointer items-center gap-1 rounded-md border border-border bg-muted/25 px-2 py-0.5 align-middle font-mono text-xs font-bold text-foreground transition-colors duration-150 hover:bg-muted/50"
+              className="border-border bg-muted/25 text-foreground hover:bg-muted/50 inline-flex cursor-pointer items-center gap-1 rounded-md border px-2 py-0.5 align-middle font-mono text-xs font-bold transition-colors duration-150"
               aria-label={`Copy promo code ${code}`}
             >
-              <span className="uppercase">
-                {copied ? "COPIED" : code}
-              </span>
+              <span className="uppercase">{copied ? "COPIED" : code}</span>
 
               {copied ? (
                 <Check className="h-3 w-3 text-emerald-600" />
               ) : (
-                <Copy className="h-3 w-3 text-muted-foreground" />
+                <Copy className="text-muted-foreground h-3 w-3" />
               )}
             </button>
           </span>
@@ -103,7 +94,7 @@ export default function PromoBanner({
             setVisible(false)
           }}
           aria-label="Dismiss banner"
-          className="absolute right-4 top-1/2 hidden -translate-y-1/2 cursor-pointer rounded p-1 text-muted-foreground/50 transition-colors duration-150 hover:text-muted-foreground sm:block"
+          className="text-muted-foreground/50 hover:text-muted-foreground absolute top-1/2 right-4 hidden -translate-y-1/2 cursor-pointer rounded p-1 transition-colors duration-150 sm:block"
         >
           <X className="h-3.5 w-3.5" />
         </button>

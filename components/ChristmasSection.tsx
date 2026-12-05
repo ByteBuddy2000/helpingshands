@@ -42,7 +42,7 @@ const ChristmasSection = () => {
 
                 <Button
                   onClick={() => showPopup("second", { reopen: true })}
-                  className="cursor-pointer mt-8 inline-flex min-h-[48px] items-center gap-3 rounded-sm bg-[#142943] px-7 py-3.5 text-sm font-bold text-white transition-all duration-300 hover:bg-[#A95F48]"
+                  className="mt-8 inline-flex min-h-[48px] cursor-pointer items-center gap-3 rounded-sm bg-[#142943] px-7 py-3.5 text-sm font-bold text-white transition-all duration-300 hover:bg-[#A95F48]"
                 >
                   Ask about the campaign
                   <ArrowRight size={16} className="text-[#D8C18B]" />
@@ -121,8 +121,8 @@ const ChristmasSection = () => {
               </strong>
 
               <p className="mt-4 text-sm leading-7 text-[#4a5a6f]">
-                Proposed support level, subject to confirmed funding and published
-                terms.
+                Proposed support level, subject to confirmed funding and
+                published terms.
               </p>
             </article>
 
@@ -159,18 +159,18 @@ const ChristmasSection = () => {
               </h4>
 
               <p className="mt-3 text-sm leading-[1.8] text-[#4a5a6f]">
-                There is no application fee, release fee, tax payment or purchase
-                required to receive a genuine award. We will publish the
-                organiser&apos;s verified details, eligibility rules, closing
-                date, selection method and confirmed funding before accepting
-                applications. Never send passwords, bank login details or one-time
-                security codes.
+                There is no application fee, release fee, tax payment or
+                purchase required to receive a genuine award. We will publish
+                the organiser&apos;s verified details, eligibility rules,
+                closing date, selection method and confirmed funding before
+                accepting applications. Never send passwords, bank login details
+                or one-time security codes.
               </p>
 
               <p className="mt-4 text-xs leading-6 font-medium text-[#8a8174]">
                 This is a proposed campaign, not a confirmation that funds or
-                prizes are currently available. No applications are being accepted
-                at this time.
+                prizes are currently available. No applications are being
+                accepted at this time.
               </p>
             </div>
           </div>

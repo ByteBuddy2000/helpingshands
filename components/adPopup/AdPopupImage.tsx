@@ -1,13 +1,13 @@
-import { useState } from "react";
-import { motion, useReducedMotion } from "framer-motion";
-import { HeartHandshake } from "lucide-react";
-import { CampaignAccent, CampaignTheme } from "../../types/ad-popup";
+import { useState } from "react"
+import { motion, useReducedMotion } from "framer-motion"
+import { HeartHandshake } from "lucide-react"
+import { CampaignAccent, CampaignTheme } from "../../types/ad-popup"
 
 interface AdPopupImageProps {
-  src: string;
-  alt: string;
-  theme?: CampaignTheme;
-  accent?: CampaignAccent;
+  src: string
+  alt: string
+  theme?: CampaignTheme
+  accent?: CampaignAccent
 }
 
 export function AdPopupImage({
@@ -16,21 +16,23 @@ export function AdPopupImage({
   theme = "light",
   accent = "navy",
 }: AdPopupImageProps) {
-  const [hasError, setHasError] = useState(false);
-  const prefersReducedMotion = useReducedMotion();
+  const [hasError, setHasError] = useState(false)
+  const prefersReducedMotion = useReducedMotion()
 
   const fallbackBg =
     theme === "dark"
       ? "bg-[#1d3354] text-[#DBCEAC]"
       : accent === "forest"
         ? "bg-[#29483c] text-[#FFFEFA]"
-        : "bg-[#162842] text-[#FFFEFA]";
+        : "bg-[#162842] text-[#FFFEFA]"
 
   return (
     <div className="relative aspect-[1280/1024] w-full overflow-hidden bg-[#162842]">
       {!hasError ? (
         <motion.div
-          initial={prefersReducedMotion ? false : { scale: 1.02, opacity: 0.92 }}
+          initial={
+            prefersReducedMotion ? false : { scale: 1.02, opacity: 0.92 }
+          }
           animate={{ scale: 1, opacity: 1 }}
           transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
           className="relative h-full w-full"
@@ -65,5 +67,5 @@ export function AdPopupImage({
         </div>
       )}
     </div>
-  );
+  )
 }

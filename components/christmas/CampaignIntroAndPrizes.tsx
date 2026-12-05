@@ -40,16 +40,12 @@ export function CampaignIntroAndPrizes() {
                   <strong className="font-semibold text-[#1A3150]">
                     {DEMO_ORG.name}
                   </strong>{" "}
-                  presents this Christmas Giveaway 2026 under
-                  the theme <em>&ldquo;{DEMO_ORG.theme}&rdquo;</em>. It
-                  illustrates how a community seasonal initiative communicates
-                  clear eligibility, transparent prize schedules, and accessible
-                  local events.
+                  presents this Christmas Giveaway 2026 under the theme{" "}
+                  <em>&ldquo;{DEMO_ORG.theme}&rdquo;</em>. It illustrates how a
+                  community seasonal initiative communicates clear eligibility,
+                  transparent prize schedules, and accessible local events.
                 </p>
-              
               </div>
-
-             
             </RevealFromBottom>
           </div>
         </div>
@@ -73,13 +69,9 @@ export function CampaignIntroAndPrizes() {
                   className="font-display mt-3 text-[clamp(1.85rem,3vw,2.65rem)] leading-[1.12] font-extrabold tracking-[-0.035em] text-balance text-[#1A3150]"
                 >
                   Five award tiers{" "}
-                  <span className="text-[#8a7040]">
-                    totalling £65,000.
-                  </span>
+                  <span className="text-[#8a7040]">totalling £65,000.</span>
                 </h2>
               </div>
-
-              
             </div>
           </RevealFromBottom>
 
@@ -148,7 +140,7 @@ export function CampaignIntroAndPrizes() {
                       </p>
 
                       <div
-                        className={`hidden mt-6 border-t pt-4 text-xs font-semibold ${
+                        className={`mt-6 hidden border-t pt-4 text-xs font-semibold ${
                           prize.featured
                             ? "border-[#FFFEFA]/15 text-[#DBCEAC]"
                             : "border-[#e5dfd2] text-[#627285]"
@@ -172,7 +164,7 @@ export function CampaignIntroAndPrizes() {
                 <Card className="flex w-full flex-col justify-between rounded-lg border border-[#C6B993] bg-[#DBCEAC]/35 p-6 text-[#1A3150] ring-0">
                   <CardHeader className="p-0">
                     <span className="text-[11px] font-bold tracking-[0.16em] text-[#8a7040] uppercase">
-                      Combined Demo Schedule
+                      Combined Schedule
                     </span>
                     <CardTitle className="font-display mt-4 text-4xl font-extrabold tracking-[-0.04em] text-[#1A3150] tabular-nums">
                       £65,000
@@ -180,11 +172,12 @@ export function CampaignIntroAndPrizes() {
                   </CardHeader>
                   <CardContent className="mt-4 flex flex-1 flex-col justify-between p-0">
                     <p className="text-sm leading-[1.7] text-[#1A3150]/85">
-                     A combined prize pool of £65,000 across five award categories. 
-                     Enter for an opportunity to win, subject to eligibility requirements and the official campaign Terms & Conditions. 
-                     {/* No purchase necessary. */}
+                      A combined prize pool of £65,000 across five award
+                      categories. Enter for an opportunity to win, subject to
+                      eligibility requirements and the official campaign Terms &
+                      Conditions.
+                      {/* No purchase necessary. */}
                     </p>
-                    
                   </CardContent>
                 </Card>
               </motion.div>

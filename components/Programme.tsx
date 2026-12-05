@@ -66,7 +66,7 @@ const INFO_SECTIONS = [
       "At present, this website accepts enquiries only. It does not yet provide document uploads or a secure application-status dashboard. If a programme opens, its eligibility rules and process will be published here first.",
     ],
     linkText: "Make an assistance enquiry",
-    href: "#contact",
+    href: "#contact-cta",
     button: true,
   },
   {
@@ -79,7 +79,7 @@ const INFO_SECTIONS = [
       "All roles and partnerships are subject to suitability checks, safeguarding requirements and confirmation by the organisation. No role is offered until details have been agreed in writing.",
     ],
     linkText: "Ask about volunteering or partnership",
-    href: "#contact",
+    href: "#contact-cta",
   },
   {
     id: "donations",
@@ -92,7 +92,7 @@ const INFO_SECTIONS = [
       "Please do not send money in response to unsolicited messages claiming to represent this website.",
     ],
     linkText: "Ask a question about partnerships",
-    href: "#contact",
+    href: "#contact-cta",
   },
   {
     id: "news",

@@ -42,7 +42,7 @@ const GOVERNANCE_POLICIES = [
       "Disqualification: The organisers reserve the right to reject entries that contain materially inaccurate information, breach the published rules or involve attempted manipulation of the selection process.",
       "Campaign Amendments: Any material change to campaign arrangements, dates or participation conditions will be communicated through the official campaign website.",
       "Publicity and Consent: A winner's name, image or testimonial will only be published where appropriate consent has been obtained and applicable privacy requirements have been satisfied.",
-      "Final Decisions: Campaign decisions will be made in accordance with the published Terms & Conditions and applicable law. Participants retain any statutory rights available to them."
+      "Final Decisions: Campaign decisions will be made in accordance with the published Terms & Conditions and applicable law. Participants retain any statutory rights available to them.",
     ],
   },
   {
@@ -60,7 +60,7 @@ const GOVERNANCE_POLICIES = [
       "Participant Rights: Subject to applicable data protection law, participants may request access to their personal information, correction of inaccurate details, deletion or restriction of processing where applicable.",
       "Marketing Communications: Participation does not automatically constitute consent to unrelated promotional communications. Separate consent will be obtained where required.",
       "Cookies and Website Usage: The campaign website may use essential cookies and limited analytics technologies to support functionality, security and website performance. Additional tracking technologies will be subject to applicable consent requirements.",
-      "Privacy Enquiries: Participants may direct privacy-related questions or requests to the official campaign contact email."
+      "Privacy Enquiries: Participants may direct privacy-related questions or requests to the official campaign contact email.",
     ],
   },
   {
@@ -77,7 +77,7 @@ const GOVERNANCE_POLICIES = [
       "Impersonation: Helping Hands Company does not authorise individuals or unofficial social media accounts to collect payments or personal financial credentials on its behalf.",
       "Reporting Suspicious Activity: Participants are encouraged to report suspicious communications to the campaign team using the official contact email.",
       "Platform Independence: Unless expressly stated, the campaign is independently organised and is not sponsored, administered or endorsed by Facebook, Instagram, Meta, X or other social media platforms.",
-      "Participant Responsibility: Always check the website domain and verify campaign announcements before responding to requests involving personal information."
+      "Participant Responsibility: Always check the website domain and verify campaign announcements before responding to requests involving personal information.",
     ],
   },
 ]
@@ -167,24 +167,21 @@ export function GovernanceAndContactSection({
                 className="font-display mt-3 text-[clamp(1.85rem,3vw,2.65rem)] leading-[1.12] font-extrabold tracking-[-0.035em] text-balance text-[#1A3150]"
               >
                 Your participation deserves{" "}
-                <span className="text-[#8a7040]">
-                  clarity and confidence.
-                </span>
+                <span className="text-[#8a7040]">clarity and confidence.</span>
               </h2>
 
               <p className="mt-4 text-[15px] leading-[1.8] text-[#4a5a6f]">
-                At Helping Hands Company, transparency and responsible
-                campaign administration are central to our community
-                initiatives. We believe every participant should understand
-                how to enter, what to expect and how their information
-                is handled.
+                At Helping Hands Company, transparency and responsible campaign
+                administration are central to our community initiatives. We
+                believe every participant should understand how to enter, what
+                to expect and how their information is handled.
               </p>
 
               <p className="mt-4 text-[15px] leading-[1.8] text-[#4a5a6f]">
                 Our campaign policies outline the participation requirements,
-                eligibility conditions, winner selection procedures,
-                privacy commitments and safeguards established to protect
-                everyone involved.
+                eligibility conditions, winner selection procedures, privacy
+                commitments and safeguards established to protect everyone
+                involved.
               </p>
 
               <div className="mt-7 flex items-center gap-3">
@@ -254,10 +251,9 @@ export function GovernanceAndContactSection({
 
                 <div className="mt-5 border-t border-[#e5dfd2] pt-5">
                   <p className="text-xs leading-relaxed text-[#627285]">
-                    By participating in this campaign, you acknowledge
-                    that you have had the opportunity to review the
-                    applicable campaign policies and participation
-                    requirements.
+                    By participating in this campaign, you acknowledge that you
+                    have had the opportunity to review the applicable campaign
+                    policies and participation requirements.
                   </p>
 
                   <div className="mt-4 flex flex-wrap gap-4">
@@ -305,21 +301,18 @@ export function GovernanceAndContactSection({
                   className="font-display mt-3 text-[clamp(1.85rem,3vw,2.5rem)] leading-[1.12] font-extrabold tracking-[-0.035em] text-balance text-[#FFFEFA]"
                 >
                   Need assistance with the{" "}
-                  <span className="text-[#C6B993]">
-                    Christmas Giveaway?
-                  </span>
+                  <span className="text-[#C6B993]">Christmas Giveaway?</span>
                 </h2>
 
                 <p className="mt-4 max-w-xl text-[15px] leading-[1.8] text-[#FFFEFA]/85">
-                  Our campaign support team is available to assist
-                  with participation enquiries, eligibility requirements,
-                  entry confirmation and general campaign information.
+                  Our campaign support team is available to assist with
+                  participation enquiries, eligibility requirements, entry
+                  confirmation and general campaign information.
                 </p>
 
                 <p className="mt-4 max-w-xl text-[15px] leading-[1.8] text-[#FFFEFA]/85">
-                  For accurate information and assistance, please
-                  contact us through our published communication
-                  channel.
+                  For accurate information and assistance, please contact us
+                  through our published communication channel.
                 </p>
               </div>
 
@@ -338,7 +331,7 @@ export function GovernanceAndContactSection({
 
                       <a
                         href={`mailto:${CAMPAIGN_ORG.email}`}
-                        className="mt-1 block break-all font-semibold text-[#FFFEFA] underline decoration-[#C6B993]/50 underline-offset-4 hover:text-[#C6B993]"
+                        className="mt-1 block font-semibold break-all text-[#FFFEFA] underline decoration-[#C6B993]/50 underline-offset-4 hover:text-[#C6B993]"
                       >
                         {CAMPAIGN_ORG.email}
                       </a>
@@ -369,7 +362,7 @@ export function GovernanceAndContactSection({
                   </div>
 
                   {/* <Separator className="bg-[#FFFEFA]/15" /> */}
-{/* 
+                  {/* 
                   <div className="flex items-start gap-3">
                     <ShieldCheck
                       className="mt-0.5 h-5 w-5 shrink-0 text-[#C6B993]"
@@ -530,7 +523,8 @@ export function GovernanceAndContactSection({
 
           <div className="mt-6 flex flex-col items-start justify-between gap-3 border-t border-[#FFFEFA]/15 pt-6 text-xs text-[#c0cad5] md:flex-row md:items-center">
             <span>
-              © {new Date().getFullYear()} {CAMPAIGN_ORG.name}. All rights reserved.
+              © {new Date().getFullYear()} {CAMPAIGN_ORG.name}. All rights
+              reserved.
             </span>
 
             <div className="flex flex-wrap gap-4">

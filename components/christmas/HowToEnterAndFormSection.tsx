@@ -1,6 +1,6 @@
 // .src/components/christmas/HowToEnterAndFormSection.tsx
 "use client"
-import { useEffect, useState } from "react"
+import { useMemo, useState } from "react"
 import {
   AlertCircle,
   CheckCircle2,
@@ -71,7 +71,7 @@ function getCountries(): Country[] {
   }
 
   return countries.sort((a, b) =>
-    a.name.localeCompare(b.name, undefined, { sensitivity: "base" })
+    a.name.localeCompare(b.name, "en", { sensitivity: "base" })
   )
 }
 
@@ -100,27 +100,7 @@ export function HowToEnterAndFormSection({
   const [errorMsg, setErrorMsg] = useState<string>("")
   const [receiptCode, setReceiptCode] = useState<string | null>(null)
   const [isSubmitting, setIsSubmitting] = useState(false)
-  const [countries, setCountries] = useState<Country[]>([])
-  const [isLoadingCountries, setIsLoadingCountries] = useState(true)
-
-  useEffect(() => {
-    setCountries(getCountries())
-    setIsLoadingCountries(false)
-  }, [])
-
-  const fillSampleEntry = () => {
-    setErrorMsg("")
-    setReceiptCode(null)
-    setForm({
-      fullName: "Alex Taylor (Demo)",
-      email: "alex.demo@example.com",
-      country: "GB",
-      phone: "07700 900123 (Sample)",
-      isAdult: true,
-      oneEntryConfirmed: true,
-      termsAccepted: true,
-    })
-  }
+  const countries = useMemo(getCountries, [])
 
   const resetForm = () => {
     setForm(INITIAL_FORM)
@@ -242,7 +222,10 @@ export function HowToEnterAndFormSection({
                 </span>
               </h2>
               <p className="mt-4 text-[15px] leading-[1.8] text-[#4a5a6f]">
-                Take your chance to participate in the Christmas Giveaway 2026 for an opportunity to win exciting prizes. Complete your entry, confirm your eligibility, and join the campaign before the closing date.
+                Take your chance to participate in the Christmas Giveaway 2026
+                for an opportunity to win exciting prizes. Complete your entry,
+                confirm your eligibility, and join the campaign before the
+                closing date.
               </p>
             </RevealFromBottom>
 
@@ -265,9 +248,7 @@ export function HowToEnterAndFormSection({
                 </StaggerItem>
               ))}
             </StaggerGroup>
-
           </div>
-
 
           {/* Right: Official Campaign Entry Form */}
           <RevealFromBottom
@@ -288,13 +269,11 @@ export function HowToEnterAndFormSection({
                     </CardTitle>
 
                     <p className="mt-2 text-sm leading-relaxed text-[#627285]">
-                      Complete the form below to register your participation
-                      in the Helping Hands Christmas Community Giveaway.
+                      Complete the form below to register your participation in
+                      the Helping Hands Christmas Community Giveaway.
                     </p>
                   </div>
                 </div>
-
-
               </CardHeader>
 
               <CardContent className="mt-6 p-0">
@@ -350,10 +329,10 @@ export function HowToEnterAndFormSection({
                           </div>
 
                           <p className="mt-4 text-xs leading-relaxed text-[#627285]">
-                            Entry confirmation does not constitute a
-                            guarantee of selection. All entries remain
-                            subject to the published eligibility
-                            requirements and campaign rules.
+                            Entry confirmation does not constitute a guarantee
+                            of selection. All entries remain subject to the
+                            published eligibility requirements and campaign
+                            rules.
                           </p>
 
                           <Button
@@ -467,16 +446,9 @@ export function HowToEnterAndFormSection({
                           >
                             <SelectTrigger
                               id="country"
-                              disabled={isLoadingCountries}
                               className="mt-2 h-11 w-full rounded border-[#d6cfc0] bg-[#FFFEFA] px-3.5 text-sm text-[#17263d]"
                             >
-                              <SelectValue
-                                placeholder={
-                                  isLoadingCountries
-                                    ? "Loading countries..."
-                                    : "Select your country"
-                                }
-                              />
+                              <SelectValue placeholder="Select your country" />
                             </SelectTrigger>
 
                             <SelectContent className="rounded-lg border-[#e5dfd2] bg-[#FFFEFA] text-[#17263d]">
@@ -542,8 +514,8 @@ export function HowToEnterAndFormSection({
                             htmlFor="age"
                             className="cursor-pointer text-xs leading-relaxed font-medium text-[#17263d]"
                           >
-                            I confirm that I am at least 18 years of age
-                            and meet the minimum age requirement.
+                            I confirm that I am at least 18 years of age and
+                            meet the minimum age requirement.
                           </Label>
                         </div>
 
@@ -564,8 +536,8 @@ export function HowToEnterAndFormSection({
                             htmlFor="one-entry"
                             className="cursor-pointer text-xs leading-relaxed font-medium text-[#17263d]"
                           >
-                            I confirm that I am submitting one entry
-                            only and have provided accurate information.
+                            I confirm that I am submitting one entry only and
+                            have provided accurate information.
                           </Label>
                         </div>
 
@@ -630,10 +602,10 @@ export function HowToEnterAndFormSection({
                           disabled={isSubmitting}
                           className="h-12 w-full cursor-pointer rounded bg-[#162842] px-7 text-sm font-bold text-[#FFFEFA] hover:bg-[#213C5C] disabled:cursor-not-allowed disabled:opacity-60"
                         >
-                          {isSubmitting ? "Submitting Entry..." : "Submit Entry"}
+                          {isSubmitting
+                            ? "Submitting Entry..."
+                            : "Submit Entry"}
                         </Button>
-
-
                       </div>
                     </motion.form>
                   )}
@@ -641,7 +613,6 @@ export function HowToEnterAndFormSection({
               </CardContent>
             </Card>
           </RevealFromBottom>
-
         </div>
       </div>
     </section>

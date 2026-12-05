@@ -8,24 +8,24 @@ export interface DemoPrize {
 }
 
 export interface AboutPrinciple {
-  number: string;
-  title: string;
-  description: string;
+  number: string
+  title: string
+  description: string
 }
 
 export interface PrizeOffice {
-  id: string;
-  officeLabel: string;
-  city: string;
-  name: string;
-  address: string;
-  hours: string;
-  email: string;
-  accessibility: string;
-  summary: string;
-  handoverDetails: string[];
-  imageSrc: string;
-  imageAlt: string;
+  id: string
+  officeLabel: string
+  city: string
+  name: string
+  address: string
+  hours: string
+  email: string
+  accessibility: string
+  summary: string
+  handoverDetails: string[]
+  imageSrc: string
+  imageAlt: string
 }
 
 export interface CommunityEvent {
@@ -75,9 +75,9 @@ export const DEMO_ORG = {
   heroImage: "/assets/images/christmas_hero_banner_1795684559790.jpg",
   heroImageAlt:
     "Community members gathered inside a sunlit British town hall decorated with evergreen garlands, golden lights, and seasonal hampers",
-    aboutStoryImage: '/assets/images/hero_uk_caregiver_1794961489470.jpg',
+  aboutStoryImage: "/assets/images/hero_uk_caregiver_1794961489470.jpg",
   aboutStoryImageAlt:
-    'Diverse UK foundation coordinators seated around an oak table in a bright Georgian civic hall reviewing seasonal community plans',
+    "Diverse UK foundation coordinators seated around an oak table in a bright Georgian civic hall reviewing seasonal community plans",
 }
 
 export const DEMO_NAV_LINKS = [
@@ -86,7 +86,7 @@ export const DEMO_NAV_LINKS = [
   { label: "Events", href: "#events" },
   { label: "Timeline", href: "#timeline" },
   { label: "Rules & Privacy", href: "#governance" },
-  { label: "Contact", href: "#contact" },
+  { label: "Contact", href: "#contact-cta" },
 ]
 
 export const DEMO_PRIZES: DemoPrize[] = [
@@ -133,7 +133,6 @@ export const DEMO_PRIZES: DemoPrize[] = [
   },
 ]
 
-
 export const PRIZES: DemoPrize[] = [
   {
     rank: "01",
@@ -176,7 +175,7 @@ export const PRIZES: DemoPrize[] = [
     description:
       "A further £2,000 award providing another eligible recipient with an opportunity to benefit from the campaign.",
   },
-];
+]
 
 export const COMMUNITY_EVENTS: CommunityEvent[] = [
   // {
@@ -198,7 +197,7 @@ export const COMMUNITY_EVENTS: CommunityEvent[] = [
   //   imageAlt:
   //     "Community volunteers preparing Christmas food hampers and winter essentials in a community hall",
   // },
-  
+
   {
     id: "candlelight-carols",
     title: "Lantern & Carols Courtyard Evening",
@@ -213,8 +212,7 @@ export const COMMUNITY_EVENTS: CommunityEvent[] = [
     accessibilityNote:
       "Paved level courtyard access, large-print lyric sheets and priority seating.",
     capacityNote: "Family-friendly community gathering",
-    imageSrc:
-      "/assets/images/event_candlelight_carols_1795684560510.jpg",
+    imageSrc: "/assets/images/event_candlelight_carols_1795684560510.jpg",
     imageAlt:
       "Community members enjoying a candlelit Christmas carol gathering in a historic courtyard",
   },
@@ -232,8 +230,7 @@ export const COMMUNITY_EVENTS: CommunityEvent[] = [
     accessibilityNote:
       "Hearing loop available, dietary options prepared and ground-floor conservatory.",
     capacityNote: "Community companionship gathering",
-    imageSrc:
-      "/assets/images/event_senior_festive_tea_1795684561404.jpg",
+    imageSrc: "/assets/images/event_senior_festive_tea_1795684561404.jpg",
     imageAlt:
       "Older community members sharing afternoon tea and festive refreshments in a welcoming room",
   },
@@ -251,8 +248,7 @@ export const COMMUNITY_EVENTS: CommunityEvent[] = [
     accessibilityNote:
       "Wide table aisles, adjustable chairs and warm non-alcoholic refreshments.",
     capacityNote: "Family and volunteer activity",
-    imageSrc:
-      "/assets/images/event_family_toy_workshop_1795684562014.jpg",
+    imageSrc: "/assets/images/event_family_toy_workshop_1795684562014.jpg",
     imageAlt:
       "Volunteers preparing children's gifts using kraft paper, decorative sprigs and gold ribbons",
   },
@@ -270,31 +266,29 @@ export const COMMUNITY_EVENTS: CommunityEvent[] = [
     accessibilityNote:
       "Vegetarian, vegan and allergen-labelled menu; step-free main hall.",
     capacityNote: "Community dining gathering",
-    imageSrc:
-      "/assets/images/event_new_year_hope_supper_1795684561681.jpg",
+    imageSrc: "/assets/images/event_new_year_hope_supper_1795684561681.jpg",
     imageAlt:
       "Neighbours sharing a festive winter supper around a beautifully decorated communal table",
   },
   {
-  id: "christmas-giveaway",
-  title: "Helping Hands Christmas Giveaway",
-  date: "24 December 2026",
-  time: "12:00 – 15:00 GMT",
-  location: "Helping Hands Community Centre, UK",
-  category: "Christmas Giveaway",
-  summary:
-    "Celebrating the season of giving with a special Christmas Giveaway, bringing joy, appreciation and festive surprises to members of our community.",
-  fullDescription:
-    "The Helping Hands Christmas Giveaway is a special seasonal initiative created to spread kindness, generosity and festive cheer. Following the entry period, selected participants will be announced during our Christmas Giveaway celebration on Christmas Eve. Join us as we celebrate community spirit and make the festive season a little brighter.",
-  accessibilityNote:
-    "Further accessibility and participation information will be provided to selected participants.",
-  capacityNote: "Christmas Giveaway celebration",
-  imageSrc:
-    "/assets/images/event_christmas_giveaway.jpg",
-  imageAlt:
-    "Festive Christmas giveaway presentation featuring beautifully wrapped gifts, gold ribbons and seasonal decorations",
-},
-];
+    id: "christmas-giveaway",
+    title: "Helping Hands Christmas Giveaway",
+    date: "24 December 2026",
+    time: "12:00 – 15:00 GMT",
+    location: "Helping Hands Community Centre, UK",
+    category: "Christmas Giveaway",
+    summary:
+      "Celebrating the season of giving with a special Christmas Giveaway, bringing joy, appreciation and festive surprises to members of our community.",
+    fullDescription:
+      "The Helping Hands Christmas Giveaway is a special seasonal initiative created to spread kindness, generosity and festive cheer. Following the entry period, selected participants will be announced during our Christmas Giveaway celebration on Christmas Eve. Join us as we celebrate community spirit and make the festive season a little brighter.",
+    accessibilityNote:
+      "Further accessibility and participation information will be provided to selected participants.",
+    capacityNote: "Christmas Giveaway celebration",
+    imageSrc: "/assets/images/event_christmas_giveaway.jpg",
+    imageAlt:
+      "Festive Christmas giveaway presentation featuring beautifully wrapped gifts, gold ribbons and seasonal decorations",
+  },
+]
 
 export const HOW_TO_ENTER_STEPS: HowToEnterStep[] = [
   {
@@ -327,21 +321,21 @@ export const HOW_TO_ENTER_STEPS: HowToEnterStep[] = [
     description:
       "Follow the published campaign schedule for entry closure, recipient selection, notifications and official winner announcements.",
   },
-];
+]
 
 export const ELIGIBILITY_RULES = [
   "Participants must be at least 18 years old at the time of entry.",
   "Participants must be legal residents of the United Kingdom or another region expressly identified as eligible in the official campaign terms.",
   "Only one valid entry is permitted per person during the campaign period of 1 December – 23 December 2026.",
   "Participants must provide accurate contact information and agree to the published Terms & Conditions and Privacy Notice.",
-];
+]
 
 export const INELIGIBLE_PARTICIPANTS = [
   "Organisers, employees and volunteers directly responsible for administering the campaign or its prize selection process.",
   "Individuals directly involved in winner selection, verification or prize distribution.",
   "Immediate household members of campaign administrators where a conflict of interest exists.",
   "Duplicate, fraudulent, automated or manipulated entries intended to bypass the campaign participation requirements.",
-];
+]
 
 export const CAMPAIGN_TIMELINE: TimelineMilestone[] = [
   {
@@ -386,7 +380,7 @@ export const CAMPAIGN_TIMELINE: TimelineMilestone[] = [
     description:
       "Confirmed campaign winners are announced through the official communication channels, subject to verification and applicable privacy requirements.",
   },
-];
+]
 
 export const GOVERNANCE_POLICIES: PolicyItem[] = [
   {
@@ -433,87 +427,93 @@ export const GOVERNANCE_POLICIES: PolicyItem[] = [
       "Fraud Reporting: Suspicious messages, impersonation attempts and requests for unauthorised payments should be reported to the campaign organiser.",
     ],
   },
-];
+]
 
 export const ABOUT_DEMO_STORY = {
-  kicker: 'About Us — Helping Hands Community',
-  headline: 'Rooted in neighbourly kindness,',
-  headlineAccent: 'guided by transparent stewardship.',
+  kicker: "About Us — Helping Hands Community",
+  headline: "Rooted in neighbourly kindness,",
+  headlineAccent: "guided by transparent stewardship.",
+
   paragraphs: [
-    'Helping Hands Community — UK is an illustrative charitable-style demonstration brand created to showcase clear, human-centred digital design for seasonal community initiatives. Guided by our 2026 theme — "Sharing Love, Hope and Happiness This Christmas" — our work models how community organisations can present programmes with warmth, clarity, and accountability.',
-    'From winter food hamper drives and afternoon teas for older residents to family gift-wrapping workshops, our illustrative calendar focuses on bringing neighbours together across British towns and cities. Every interaction is designed to be welcoming, accessible, and free from confusing jargon.',
-    'Equally important is participant trust. Throughout this educational demonstration, we highlight best-practice safeguards: transparent prize schedules, clear eligibility rules, zero entry or prize-claiming fees, and two dedicated regional UK demonstration offices where verified recipients can receive awards in person without hassle.',
+    'Helping Hands Community — UK is guided by a simple belief: meaningful change begins when people come together to support one another. Inspired by our 2026 theme — "Sharing Love, Hope and Happiness This Christmas" — we are committed to encouraging kindness, strengthening community connections, and creating opportunities to make a positive difference.',
+
+    "From seasonal food hamper initiatives and afternoon gatherings for older residents to family activities and community celebrations, our programmes aim to bring neighbours together across the UK. We value inclusion, compassion, and accessibility, ensuring that everyone feels welcome and respected.",
+
+    "Trust and accountability are central to our approach. We believe in clear communication, transparent programme information, fair participation guidelines, and responsible community engagement. Every initiative should reflect our commitment to treating people with dignity, communicating honestly, and putting community wellbeing first.",
   ],
-directorNote:
-  'A Message of Purpose · Built on Kindness, Transparency & Community Spirit',
-};
+
+  directorNote:
+    "A Message of Purpose · Built on Kindness, Transparency & Community Spirit",
+}
 
 export const ABOUT_PRINCIPLES: AboutPrinciple[] = [
   {
-    number: '01',
-    title: 'People-First Hospitality',
+    number: "01",
+    title: "People-First Hospitality",
     description:
-      'Every community gathering, online form, and reception desk experience is structured around warmth, patience, and dignity.',
+      "Every community gathering, online form, and reception desk experience is structured around warmth, patience, and dignity.",
   },
   {
-    number: '02',
-    title: 'Open & Honest Governance',
+    number: "02",
+    title: "Open & Honest Governance",
     description:
-      'All prize tiers, entry dates, selection methods, and collection steps are stated upfront in plain English before entries open.',
+      "All prize tiers, entry dates, selection methods, and collection steps are stated upfront in plain English before entries open.",
   },
   {
-    number: '03',
-    title: 'Zero-Fee Protection',
+    number: "03",
+    title: "Zero-Fee Protection",
     description:
-      'Participants are never charged entry, claim, verification, delivery, or administrative release fees at any point.',
+      "Participants are never charged entry, claim, verification, delivery, or administrative release fees at any point.",
   },
   {
-    number: '04',
-    title: 'Accessible Regional Presence',
+    number: "04",
+    title: "Accessible Regional Presence",
     description:
-      'Confirmed recipients can choose between secure fee-free bank transfer or attended in-person reception at two UK demo offices.',
+      "Confirmed recipients can choose between secure fee-free bank transfer or attended in-person reception at two UK offices.",
   },
-];
+]
 
 export const PRIZE_COLLECTION_OFFICES: PrizeOffice[] = [
   {
-    id: 'london-office',
-    officeLabel: 'Office 01 · Southern & Midlands Hub',
-    city: 'London',
-    name: 'London Central Reception Office',
-    address: '24 Bloomsbury Civic Row (Demo Address), London, WC1A 2RL',
-    hours: 'Monday – Friday, 09:30 – 16:30 GMT (By Appointment)',
-    email: 'support@helpinghand.site',
-    accessibility: 'Step-free ground-floor entrance, quiet private verification room, and nearby Underground access.',
+    id: "london-office",
+    officeLabel: "Office 01 · Southern & Midlands Hub",
+    city: "London",
+    name: "London Central Reception Office",
+    address: "24 Bloomsbury Civic Row, London, WC1A 2RL",
+    hours: "Monday – Friday, 09:30 – 16:30 GMT (By Appointment)",
+    email: "support@helpinghand.site",
+    accessibility:
+      "Step-free ground-floor entrance, quiet private verification room, and nearby Underground access.",
     summary:
-      'Our London reception office serves confirmed recipients across London, the South East, and the Midlands who prefer in-person prize confirmation and handover.',
+      "Our London reception office serves confirmed recipients across London, the South East, and the Midlands who prefer in-person prize confirmation and handover.",
     handoverDetails: [
-      'Present your written confirmation reference issued after the 24 December 2026 draw alongside standard photo ID.',
-      'Meet with a reception coordinator in a calm, private ground-floor room to confirm your preferred fee-free payout method or ceremonial award presentation.',
-      'Zero collection, handling, or administrative fees are charged; banking passwords and security codes are never requested.',
+      "Present your written confirmation reference issued after the 24 December 2026 draw alongside standard photo ID.",
+      "Meet with a reception coordinator in a calm, private ground-floor room to confirm your preferred fee-free payout method or ceremonial award presentation.",
+      "Zero collection, handling, or administrative fees are charged; banking passwords and security codes are never requested.",
     ],
-    imageSrc: '/assets/images/1000435941.jpg',
+    imageSrc: "/assets/images/1000435941.jpg",
     imageAlt:
-      'Warm London Georgian townhouse reception lobby with oak desk, evergreen garland above the doorway, and staff welcoming a visitor',
+      "Warm London Georgian townhouse reception lobby with oak desk, evergreen garland above the doorway, and staff welcoming a visitor",
   },
   {
-    id: 'manchester-office',
-    officeLabel: 'Office 02 · Northern & Scotland Hub',
-    city: 'Manchester',
-    name: 'Manchester Northern Regional Office',
-    address: '14 St. Peter’s Heritage Walk (Demo Address), Manchester, M2 3AB',
-    hours: 'Monday – Friday, 09:30 – 16:30 GMT (By Appointment)',
-    email: 'support@helpinghand.site',
-    accessibility: 'Level civic courtyard entry, lift access, hearing loop at reception, and accessible parking bay.',
+    id: "manchester-office",
+    officeLabel: "Office 02 · Northern & Scotland Hub",
+    city: "Manchester",
+    name: "Manchester Northern Regional Office",
+    address: "14 St. Peter’s Heritage Walk (Demo Address), Manchester, M2 3AB",
+    hours: "Monday – Friday, 09:30 – 16:30 GMT (By Appointment)",
+    email: "support@helpinghand.site",
+    accessibility:
+      "Level civic courtyard entry, lift access, hearing loop at reception, and accessible parking bay.",
     summary:
-      'Our Manchester regional office supports confirmed recipients across Northern England, Wales, and Scotland with convenient local prize reception.',
+      "Our Manchester regional office supports confirmed recipients across Northern England, Wales, and Scotland with convenient local prize reception.",
     handoverDetails: [
-      'Bring your official written winner confirmation and standard photo identification for straightforward identity matching.',
-      'Receive formal prize documentation and fee-free disbursement confirmation from our regional coordination team.',
-      'All attendance appointments are optional—confirmed winners may alternatively choose fee-free direct transfer without travelling.',
+      "Bring your official written winner confirmation and standard photo identification for straightforward identity matching.",
+      "Receive formal prize documentation and fee-free disbursement confirmation from our regional coordination team.",
+      "All attendance appointments are optional—confirmed winners may alternatively choose fee-free direct transfer without travelling.",
     ],
-    imageSrc: '/assets/images/1000435942.jpg',
+    imageSrc: "/assets/images/1000435942.jpg",
     imageAlt:
-      'Bright Manchester red-brick heritage reception hall with sunlit arched windows, oak-and-brass desk, and friendly staff greeting visitors',
+      "Bright Manchester red-brick heritage reception hall with sunlit arched windows, oak-and-brass desk, and friendly staff greeting visitors",
   },
-];
+]

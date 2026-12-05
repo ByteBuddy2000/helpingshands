@@ -10,7 +10,10 @@ const entrySchema = z.object({
   fullName: z.string().trim().min(2).max(100),
   email: z.string().trim().email().max(254),
   country: z.string().trim().min(2).max(100),
-  countryCode: z.string().trim().regex(/^[A-Z]{2}$/),
+  countryCode: z
+    .string()
+    .trim()
+    .regex(/^[A-Z]{2}$/),
   phone: z.string().trim().min(5).max(30),
   isAdult: z.literal(true),
   oneEntryConfirmed: z.literal(true),

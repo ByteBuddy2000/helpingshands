@@ -1,13 +1,10 @@
-import { create } from "zustand";
-import {
-  clearAdPopupSession,
-  writeAdPopupSession,
-} from "../lib/ad-popup-utils";
+import { create } from "zustand"
+import { clearAdPopupSession, writeAdPopupSession } from "../lib/ad-popup-utils"
 import {
   AdPopupSessionState,
   AdPopupStoreState,
   AdvertisementCampaign,
-} from "../types/ad-popup";
+} from "../types/ad-popup"
 
 export const useAdPopupStore = create<AdPopupStoreState>((set, get) => ({
   campaigns: [],
@@ -24,9 +21,9 @@ export const useAdPopupStore = create<AdPopupStoreState>((set, get) => ({
     campaigns: AdvertisementCampaign[],
     persisted?: Partial<AdPopupSessionState>
   ) => {
-    const dismissedIds = Array.from(new Set(persisted?.dismissedIds ?? []));
-    const completedIds = Array.from(new Set(persisted?.completedIds ?? []));
-    const sequenceCompleted = Boolean(persisted?.sequenceCompleted);
+    const dismissedIds = Array.from(new Set(persisted?.dismissedIds ?? []))
+    const completedIds = Array.from(new Set(persisted?.completedIds ?? []))
+    const sequenceCompleted = Boolean(persisted?.sequenceCompleted)
 
     set({
       campaigns,
@@ -38,14 +35,14 @@ export const useAdPopupStore = create<AdPopupStoreState>((set, get) => ({
       dismissedIds,
       completedIds,
       hydrated: true,
-    });
+    })
   },
 
   openCampaign: (campaign: AdvertisementCampaign, index: number) => {
-    const state = get();
+    const state = get()
     // Enforce invariant: only one advertisement can ever be open at a time.
     if (state.isOpen || state.activeCampaign !== null) {
-      return;
+      return
     }
 
     set({
@@ -53,27 +50,27 @@ export const useAdPopupStore = create<AdPopupStoreState>((set, get) => ({
       currentIndex: index,
       isOpen: true,
       hasStarted: true,
-    });
+    })
   },
 
   closePopup: () => {
     set({
       activeCampaign: null,
       isOpen: false,
-    });
+    })
   },
 
   dismissActiveCampaign: () => {
-    const state = get();
-    if (!state.activeCampaign) return null;
+    const state = get()
+    if (!state.activeCampaign) return null
 
-    const dismissedId = state.activeCampaign.id;
+    const dismissedId = state.activeCampaign.id
     const nextDismissedIds = state.dismissedIds.includes(dismissedId)
       ? state.dismissedIds
-      : [...state.dismissedIds, dismissedId];
+      : [...state.dismissedIds, dismissedId]
 
-    const nextIndex = state.currentIndex + 1;
-    const finished = nextIndex >= state.campaigns.length;
+    const nextIndex = state.currentIndex + 1
+    const finished = nextIndex >= state.campaigns.length
 
     set({
       activeCampaign: null,
@@ -81,29 +78,29 @@ export const useAdPopupStore = create<AdPopupStoreState>((set, get) => ({
       dismissedIds: nextDismissedIds,
       currentIndex: nextIndex,
       isSequenceCompleted: finished,
-    });
+    })
 
     writeAdPopupSession({
       dismissedIds: nextDismissedIds,
       completedIds: state.completedIds,
       sequenceCompleted: finished,
-    });
+    })
 
-    return dismissedId;
+    return dismissedId
   },
 
   completeActiveCampaignAction: () => {
-    const state = get();
-    if (!state.activeCampaign) return null;
+    const state = get()
+    if (!state.activeCampaign) return null
 
-    const completedId = state.activeCampaign.id;
+    const completedId = state.activeCampaign.id
     // Record CTA completion separately; never conflate CTA navigation with dismissal.
     const nextCompletedIds = state.completedIds.includes(completedId)
       ? state.completedIds
-      : [...state.completedIds, completedId];
+      : [...state.completedIds, completedId]
 
-    const nextIndex = state.currentIndex + 1;
-    const finished = nextIndex >= state.campaigns.length;
+    const nextIndex = state.currentIndex + 1
+    const finished = nextIndex >= state.campaigns.length
 
     set({
       activeCampaign: null,
@@ -111,42 +108,42 @@ export const useAdPopupStore = create<AdPopupStoreState>((set, get) => ({
       completedIds: nextCompletedIds,
       currentIndex: nextIndex,
       isSequenceCompleted: finished,
-    });
+    })
 
     writeAdPopupSession({
       dismissedIds: state.dismissedIds,
       completedIds: nextCompletedIds,
       sequenceCompleted: finished,
-    });
+    })
 
-    return completedId;
+    return completedId
   },
 
   advanceToIndex: (nextIndex: number) => {
     set((state) => ({
       currentIndex: Math.max(0, Math.min(nextIndex, state.campaigns.length)),
-    }));
+    }))
   },
 
   markSequenceCompleted: () => {
-    const state = get();
-    if (state.isSequenceCompleted) return;
+    const state = get()
+    if (state.isSequenceCompleted) return
 
     set({
       isSequenceCompleted: true,
       activeCampaign: null,
       isOpen: false,
-    });
+    })
 
     writeAdPopupSession({
       dismissedIds: state.dismissedIds,
       completedIds: state.completedIds,
       sequenceCompleted: true,
-    });
+    })
   },
 
   resetSequence: (campaigns: AdvertisementCampaign[]) => {
-    clearAdPopupSession();
+    clearAdPopupSession()
     set({
       campaigns,
       activeCampaign: null,
@@ -157,6 +154,6 @@ export const useAdPopupStore = create<AdPopupStoreState>((set, get) => ({
       dismissedIds: [],
       completedIds: [],
       hydrated: true,
-    });
+    })
   },
-}));
+}))

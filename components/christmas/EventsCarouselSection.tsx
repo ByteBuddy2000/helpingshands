@@ -32,7 +32,8 @@ export function EventsCarouselSection() {
   const activeEvent = COMMUNITY_EVENTS[currentIndex]
 
   const goToIndex = (nextIndex: number) => {
-    const normalized = (nextIndex + COMMUNITY_EVENTS.length) % COMMUNITY_EVENTS.length
+    const normalized =
+      (nextIndex + COMMUNITY_EVENTS.length) % COMMUNITY_EVENTS.length
     setDirection(nextIndex >= currentIndex ? 1 : -1)
     setCurrentIndex(normalized)
   }
@@ -175,7 +176,7 @@ export function EventsCarouselSection() {
                   </div>
 
                   <div className="mt-7 hidden flex-wrap items-center justify-between gap-4">
-                  {/* <div className="mt-7 flex flex-wrap items-center justify-between gap-4"> */}
+                    {/* <div className="mt-7 flex flex-wrap items-center justify-between gap-4"> */}
                     <Button
                       type="button"
                       onClick={() => setSelectedEvent(activeEvent)}
@@ -295,7 +296,9 @@ export function EventsCarouselSection() {
 
                 <DialogFooter className="-mx-6 mt-6 -mb-6 rounded-b-xl border-t border-[#e5dfd2] bg-[#f5f2eb] px-6 py-4">
                   <p className="mr-auto self-center text-xs text-[#627285]">
-                   Explore our upcoming community events, connect with others, and take part in meaningful activities designed to bring people together and make a positive difference.
+                    Explore our upcoming community events, connect with others,
+                    and take part in meaningful activities designed to bring
+                    people together and make a positive difference.
                   </p>
                   <Button
                     type="button"

@@ -28,7 +28,7 @@ export function Footer({ onOpenInfo }: FooterProps) {
               href="#top"
               onClick={scrollToTop}
               aria-label="Helping Hands Company — Back to top"
-              className="inline-flex items-center rounded-lg bg-[#FFFEFA] px-3.5 py-2 shadow-sm ring-1 ring-[#FFFEFA]/15 transition-transform duration-150 hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#DBCEAC] focus-visible:ring-offset-2 focus-visible:ring-offset-[#162842] motion-reduce:transition-none"
+              className="inline-flex items-center rounded-lg bg-[#FFFEFA] px-3.5 py-2 shadow-sm ring-1 ring-[#FFFEFA]/15 transition-transform duration-150 hover:-translate-y-0.5 focus-visible:ring-2 focus-visible:ring-[#DBCEAC] focus-visible:ring-offset-2 focus-visible:ring-offset-[#162842] focus-visible:outline-none motion-reduce:transition-none"
             >
               <Image
                 src="/resources/helping-hand-logo.png"
@@ -64,7 +64,7 @@ export function Footer({ onOpenInfo }: FooterProps) {
                 <Link
                   key={item.label}
                   href={item.href}
-                  className="group inline-flex min-h-[44px] items-center rounded-md py-1.5 text-[15px] text-[#dce3eb] transition-colors duration-150 hover:text-[#FFFEFA] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#DBCEAC] focus-visible:ring-offset-2 focus-visible:ring-offset-[#162842]"
+                  className="group inline-flex min-h-[44px] items-center rounded-md py-1.5 text-[15px] text-[#dce3eb] transition-colors duration-150 hover:text-[#FFFEFA] focus-visible:ring-2 focus-visible:ring-[#DBCEAC] focus-visible:ring-offset-2 focus-visible:ring-offset-[#162842] focus-visible:outline-none"
                 >
                   <span className="underline decoration-transparent underline-offset-4 transition-colors group-hover:decoration-[#C6B993]">
                     {item.label}
@@ -88,7 +88,7 @@ export function Footer({ onOpenInfo }: FooterProps) {
                 <button
                   type="button"
                   onClick={() => onOpenInfo("news")}
-                  className="group inline-flex min-h-[44px] cursor-pointer items-center gap-2 rounded-md py-1.5 text-[15px] text-[#dce3eb] transition-colors duration-150 hover:text-[#FFFEFA] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#DBCEAC] focus-visible:ring-offset-2 focus-visible:ring-offset-[#162842]"
+                  className="group inline-flex min-h-[44px] cursor-pointer items-center gap-2 rounded-md py-1.5 text-[15px] text-[#dce3eb] transition-colors duration-150 hover:text-[#FFFEFA] focus-visible:ring-2 focus-visible:ring-[#DBCEAC] focus-visible:ring-offset-2 focus-visible:ring-offset-[#162842] focus-visible:outline-none"
                 >
                   <span className="underline decoration-transparent underline-offset-4 transition-colors group-hover:decoration-[#C6B993]">
                     News & Updates
@@ -97,7 +97,7 @@ export function Footer({ onOpenInfo }: FooterProps) {
                 <button
                   type="button"
                   onClick={() => onOpenInfo("privacy")}
-                  className="group inline-flex min-h-[44px] cursor-pointer items-center gap-2 rounded-md py-1.5 text-[15px] text-[#dce3eb] transition-colors duration-150 hover:text-[#FFFEFA] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#DBCEAC] focus-visible:ring-offset-2 focus-visible:ring-offset-[#162842]"
+                  className="group inline-flex min-h-[44px] cursor-pointer items-center gap-2 rounded-md py-1.5 text-[15px] text-[#dce3eb] transition-colors duration-150 hover:text-[#FFFEFA] focus-visible:ring-2 focus-visible:ring-[#DBCEAC] focus-visible:ring-offset-2 focus-visible:ring-offset-[#162842] focus-visible:outline-none"
                 >
                   <span className="underline decoration-transparent underline-offset-4 transition-colors group-hover:decoration-[#C6B993]">
                     Privacy Policy
@@ -106,7 +106,7 @@ export function Footer({ onOpenInfo }: FooterProps) {
                 <button
                   type="button"
                   onClick={() => onOpenInfo("terms")}
-                  className="group inline-flex min-h-[44px] cursor-pointer items-center gap-2 rounded-md py-1.5 text-[15px] text-[#dce3eb] transition-colors duration-150 hover:text-[#FFFEFA] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#DBCEAC] focus-visible:ring-offset-2 focus-visible:ring-offset-[#162842]"
+                  className="group inline-flex min-h-[44px] cursor-pointer items-center gap-2 rounded-md py-1.5 text-[15px] text-[#dce3eb] transition-colors duration-150 hover:text-[#FFFEFA] focus-visible:ring-2 focus-visible:ring-[#DBCEAC] focus-visible:ring-offset-2 focus-visible:ring-offset-[#162842] focus-visible:outline-none"
                 >
                   <span className="underline decoration-transparent underline-offset-4 transition-colors group-hover:decoration-[#C6B993]">
                     Terms of Use
@@ -118,7 +118,7 @@ export function Footer({ onOpenInfo }: FooterProps) {
             <button
               type="button"
               onClick={scrollToTop}
-              className="hidden group  min-h-[44px] w-full cursor-pointer items-center justify-center gap-2 rounded-lg border border-[#FFFEFA]/15 bg-[#1d3354]/60 px-4 py-2.5 text-xs font-semibold tracking-wide text-[#DBCEAC] transition-colors duration-150 hover:border-[#C6B993]/50 hover:bg-[#1d3354] hover:text-[#FFFEFA] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#DBCEAC] focus-visible:ring-offset-2 focus-visible:ring-offset-[#162842] sm:w-auto sm:self-start"
+              className="group hidden min-h-[44px] w-full cursor-pointer items-center justify-center gap-2 rounded-lg border border-[#FFFEFA]/15 bg-[#1d3354]/60 px-4 py-2.5 text-xs font-semibold tracking-wide text-[#DBCEAC] transition-colors duration-150 hover:border-[#C6B993]/50 hover:bg-[#1d3354] hover:text-[#FFFEFA] focus-visible:ring-2 focus-visible:ring-[#DBCEAC] focus-visible:ring-offset-2 focus-visible:ring-offset-[#162842] focus-visible:outline-none sm:w-auto sm:self-start"
             >
               <span>Back to top</span>
               <svg
@@ -138,8 +138,8 @@ export function Footer({ onOpenInfo }: FooterProps) {
         </div>
 
         {/* Bottom Legal & Disclaimer Colophon */}
-        <div className="flex flex-col gap-4 border-t border-[#FFFEFA]/12 py-6 text-xs text-[#b4c0ce] md:flex-row md:items-center md:justify-between md:gap-8 sm:py-7">
-          <p className="text-center shrink-0 font-medium text-[#dce3eb] tabular-nums">
+        <div className="flex flex-col gap-4 border-t border-[#FFFEFA]/12 py-6 text-xs text-[#b4c0ce] sm:py-7 md:flex-row md:items-center md:justify-between md:gap-8">
+          <p className="shrink-0 text-center font-medium text-[#dce3eb] tabular-nums">
             © {new Date().getFullYear()} {BRAND_CONTACT.organisation}
           </p>
 

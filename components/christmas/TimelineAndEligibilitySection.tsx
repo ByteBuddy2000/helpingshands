@@ -27,7 +27,7 @@ export function TimelineAndEligibilitySection() {
             <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
               <div className="max-w-2xl">
                 <p className="text-[11px] font-bold tracking-[0.2em] text-[#C6B993] uppercase">
-                  2026 Campaign Schedule · Educational Demo
+                  2026 Campaign Schedule
                 </p>
                 <h2
                   id="timeline-heading"
@@ -39,10 +39,6 @@ export function TimelineAndEligibilitySection() {
                   </span>
                 </h2>
               </div>
-              <p className="max-w-md text-sm leading-[1.75] text-[#FFFEFA]/82">
-                All timestamps follow Greenwich Mean Time (GMT). Illustrative
-                schedule created for educational demonstration.
-              </p>
             </div>
           </RevealFromBottom>
 
@@ -86,7 +82,7 @@ export function TimelineAndEligibilitySection() {
         <div className="mx-auto max-w-[1200px] px-4 sm:px-6 lg:px-8">
           <RevealFromBottom distance={32} className="max-w-2xl">
             <p className="text-[11px] font-bold tracking-[0.2em] text-[#B66D50] uppercase">
-              Eligibility &amp; Fair Selection · Demo Rules
+              Eligibility &amp; Fair Selection
             </p>
             <h2
               id="eligibility-heading"
@@ -109,7 +105,7 @@ export function TimelineAndEligibilitySection() {
                     aria-hidden="true"
                   />
                   <h3 className="font-display text-xl font-extrabold text-[#1A3150]">
-                    Who Can Participate (Demo Rules)
+                    Who Can Participate
                   </h3>
                 </div>
                 <ul className="mt-5 space-y-3.5 text-sm leading-[1.7] text-[#4a5a6f]">
@@ -175,24 +171,15 @@ export function TimelineAndEligibilitySection() {
                     <Lock className="h-5 w-5" aria-hidden="true" />
                   </div>
                   <h3 className="font-display text-xl font-extrabold text-[#FFFEFA]">
-                    Prize Claiming &amp; Zero-Fee Protection
+                    Prize Claiming
+                    {/* Prize Claiming &amp; Zero-Fee Protection */}
                   </h3>
                 </div>
                 <p className="mt-4 text-sm leading-[1.75] text-[#FFFEFA]/85">
                   Confirmed recipients receive written details outlining the
-                  award and fee-free delivery options. No entry, claim,
-                  delivery, or processing fees are ever charged.
+                  award and fee-free delivery options. No entry or processing
+                  fees are ever charged.
                 </p>
-                <div className="mt-4 hidden items-start gap-2.5 border-t border-[#FFFEFA]/15 pt-4 text-xs text-[#DBCEAC]">
-                  <ShieldAlert
-                    className="mt-0.5 h-4 w-4 shrink-0 text-[#C6B993]"
-                    aria-hidden="true"
-                  />
-                  <span>
-                    We never request banking passwords, one-time security codes
-                    (OTPs), cryptocurrency, or upfront transfer payments.
-                  </span>
-                </div>
               </article>
             </StaggerItem>
           </StaggerGroup>
