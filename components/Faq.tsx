@@ -26,7 +26,7 @@ const FAQ_ITEMS = [
   },
   {
     question: "How do I contact the organisation?",
-    answer: "Use the enquiry form or email info@helpinghand.site. ",
+    answer: "Use the enquiry form or email contact@helpinghand.site. ",
   },
 ]
 

@@ -61,13 +61,15 @@ export function ChristmasHero({
 
             <RevealFromBottom immediate distance={30} delay={0.14}>
               <p className="mt-6 max-w-xl text-base leading-[1.75] text-[#FFFEFA]/88 sm:text-[17px]">
-                Welcome to the{" "}
+                Welcome to{" "}
                 <strong className="font-semibold text-[#FFFEFA]">
                   {DEMO_ORG.name}
-                </strong>{" "}
-                educational demonstration. Explore an illustrative 2026 seasonal
-                community giveaway, upcoming winter gatherings, and fee-free
-                participation standards—built strictly with mock data.
+                </strong>
+                . Discover our Christmas Giveaway 2026, upcoming seasonal gatherings,
+                and community initiatives dedicated to bringing people together,
+                supporting families, and spreading kindness. Together, we can make
+                a meaningful difference through compassion, generosity, and
+                community spirit.
               </p>
             </RevealFromBottom>
 
@@ -93,27 +95,7 @@ export function ChristmasHero({
               </div>
             </RevealFromBottom>
 
-            <RevealFromBottom immediate distance={20} delay={0.26}>
-              <div className="mt-8 flex flex-wrap items-center gap-x-5 gap-y-2 border-t border-[#FFFEFA]/15 pt-5 text-xs text-[#DBCEAC]/90">
-                <span className="inline-flex items-center gap-2">
-                  <ShieldCheck
-                    className="h-4 w-4 shrink-0 text-[#C6B993]"
-                    aria-hidden="true"
-                  />
-                  <span>Zero entry, claim, delivery or processing fees</span>
-                </span>
-                <span aria-hidden="true" className="text-[#C6B993]">
-                  ·
-                </span>
-                <span className="inline-flex items-center gap-1.5">
-                  <CalendarDays
-                    className="h-4 w-4 shrink-0 text-[#C6B993]"
-                    aria-hidden="true"
-                  />
-                  <span>27 Nov – 26 Dec 2026</span>
-                </span>
-              </div>
-            </RevealFromBottom>
+
           </div>
 
           {/* Right Festive Photography */}
@@ -151,22 +133,36 @@ export function ChristmasHero({
         </div>
       </div>
 
-      {/* Bottom Key Dates Strip */}
-      <div className="relative z-10 border-t border-[#FFFEFA]/15 bg-[#162842]/60">
-        <div className="mx-auto flex min-h-[48px] max-w-[1200px] flex-wrap items-center gap-x-6 gap-y-2 px-4 py-3 text-[11px] font-bold tracking-[0.16em] text-[#DBCEAC] uppercase sm:px-6 lg:px-8">
-          <span>Announcement: 27 Nov 2026</span>
-          <span aria-hidden="true" className="text-[#C6B993]">
-            ·
-          </span>
-          <span>Entries Open: 1 Dec 2026</span>
-          <span aria-hidden="true" className="text-[#C6B993]">
-            ·
-          </span>
-          <span>Entries Close: 23 Dec 2026</span>
-          <span aria-hidden="true" className="text-[#C6B993]">
-            ·
-          </span>
-          <span>Draw: 24 Dec 2026</span>
+      {/* Bottom Key Dates Marquee */}
+      <div className="relative z-10 overflow-hidden border-t border-[#FFFEFA]/15 bg-[#162842]/60">
+        <div className="mx-auto flex min-h-[48px] max-w-[1200px] items-center px-4 sm:px-6 lg:px-8">
+          <div className="group flex w-full overflow-hidden">
+            <div className="flex w-max shrink-0 animate-marquee items-center group-hover:[animation-play-state:paused]">
+              {[0, 1].map((copy) => (
+                <div
+                  key={copy}
+                  aria-hidden={copy === 1}
+                  className="flex shrink-0 items-center gap-6 pr-6 text-[11px] font-bold tracking-[0.16em] text-[#DBCEAC] uppercase"
+                >
+                  <span>Announcement: 27 Nov 2026</span>
+
+                  <span className="text-[#C6B993]" aria-hidden="true">✦</span>
+
+                  <span>Entries Open: 1 Dec 2026</span>
+
+                  <span className="text-[#C6B993]" aria-hidden="true">✦</span>
+
+                  <span>Entries Close: 23 Dec 2026</span>
+
+                  <span className="text-[#C6B993]" aria-hidden="true">✦</span>
+
+                  <span>Giveaway Draw: 24 Dec 2026</span>
+
+                  <span className="text-[#C6B993]" aria-hidden="true">✦</span>
+                </div>
+              ))}
+            </div>
+          </div>
         </div>
       </div>
     </section>
