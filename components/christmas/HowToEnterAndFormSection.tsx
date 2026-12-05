@@ -46,9 +46,74 @@ interface Country {
 }
 
 const COUNTRIES_API = "https://countriesnow.space/api/v0.1/countries/flag/images"
+const COUNTRIES_CACHE_KEY = "helping-hands:countries:v1"
 
 function isRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === "object" && value !== null
+}
+
+function normalizeCountries(value: unknown): Country[] {
+  if (!Array.isArray(value)) {
+    return []
+  }
+
+  return value
+    .map((country: unknown): Country | null => {
+      if (!isRecord(country)) {
+        return null
+      }
+
+      return {
+        name: typeof country.name === "string" ? country.name.trim() : "",
+        iso2:
+          typeof country.iso2 === "string"
+            ? country.iso2.trim().toUpperCase()
+            : "",
+      }
+    })
+    .filter(
+      (country): country is Country =>
+        country !== null && country.name !== "" && country.iso2 !== ""
+    )
+    .filter(
+      (country, index, list) =>
+        list.findIndex((item) => item.iso2 === country.iso2) === index
+    )
+    .sort((a, b) =>
+      a.name.localeCompare(b.name, "en", { sensitivity: "base" })
+    )
+}
+
+async function readCachedCountries(): Promise<Country[] | null> {
+  await Promise.resolve()
+
+  try {
+    const cachedValue = window.localStorage.getItem(COUNTRIES_CACHE_KEY)
+    if (!cachedValue) {
+      return null
+    }
+
+    const cachedCountries = normalizeCountries(JSON.parse(cachedValue))
+    if (cachedCountries.length === 0) {
+      throw new Error("Cached country list is invalid.")
+    }
+
+    return cachedCountries
+  } catch (error) {
+    console.warn("Failed to read cached countries:", error)
+    return null
+  }
+}
+
+function cacheCountries(countries: Country[]) {
+  try {
+    window.localStorage.setItem(
+      COUNTRIES_CACHE_KEY,
+      JSON.stringify(countries)
+    )
+  } catch (error) {
+    console.warn("Failed to cache countries:", error)
+  }
 }
 
 const INITIAL_FORM: EntryFormState = {
@@ -82,6 +147,15 @@ export function HowToEnterAndFormSection({
 
     const fetchCountries = async () => {
       try {
+        const cachedCountries = await readCachedCountries()
+        if (cachedCountries) {
+          if (isMounted) {
+            setCountries(cachedCountries)
+            setIsLoadingCountries(false)
+          }
+          return
+        }
+
         const response = await fetch(COUNTRIES_API, {
           method: "GET",
           headers: { Accept: "application/json" },
@@ -110,36 +184,13 @@ export function HowToEnterAndFormSection({
           )
         }
 
-        const normalizedCountries = result.data
-          .map((country: unknown): Country | null => {
-            if (!isRecord(country)) {
-              return null
-            }
-
-            return {
-              name: typeof country.name === "string" ? country.name.trim() : "",
-              iso2:
-                typeof country.iso2 === "string"
-                  ? country.iso2.trim().toUpperCase()
-                  : "",
-            }
-          })
-          .filter(
-            (country): country is Country =>
-              country !== null && country.name !== "" && country.iso2 !== ""
-          )
-          .filter(
-            (country, index, list) =>
-              list.findIndex((item) => item.iso2 === country.iso2) === index
-          )
-          .sort((a, b) =>
-            a.name.localeCompare(b.name, "en", { sensitivity: "base" })
-          )
+        const normalizedCountries = normalizeCountries(result.data)
 
         if (normalizedCountries.length === 0) {
           throw new Error("The Countries API returned no valid countries.")
         }
 
+        cacheCountries(normalizedCountries)
         if (isMounted) {
           setCountries(normalizedCountries)
         }
