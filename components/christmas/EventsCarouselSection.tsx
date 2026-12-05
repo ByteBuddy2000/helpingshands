@@ -1,4 +1,6 @@
-import { useState } from "react"
+"use client"
+
+import { useEffect, useState } from "react"
 import {
   Accessibility,
   CalendarDays,
@@ -22,6 +24,8 @@ import { CommunityEvent, COMMUNITY_EVENTS } from "../../data/christmasDemoData"
 import { ResilientImage } from "../ResilientImage"
 import { RevealFromBottom } from "../ScrollReveal"
 
+const AUTOPLAY_INTERVAL_MS = 4000
+
 export function EventsCarouselSection() {
   const [currentIndex, setCurrentIndex] = useState(0)
   const [direction, setDirection] = useState<1 | -1>(1)
@@ -30,6 +34,19 @@ export function EventsCarouselSection() {
   )
 
   const activeEvent = COMMUNITY_EVENTS[currentIndex]
+
+  useEffect(() => {
+    if (selectedEvent || COMMUNITY_EVENTS.length < 2) {
+      return
+    }
+
+    const intervalId = window.setInterval(() => {
+      setDirection(1)
+      setCurrentIndex((prev) => (prev + 1) % COMMUNITY_EVENTS.length)
+    }, AUTOPLAY_INTERVAL_MS)
+
+    return () => window.clearInterval(intervalId)
+  }, [selectedEvent])
 
   const goToIndex = (nextIndex: number) => {
     const normalized =
