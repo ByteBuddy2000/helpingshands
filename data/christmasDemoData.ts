@@ -476,10 +476,10 @@ export const ABOUT_PRINCIPLES: AboutPrinciple[] = [
 export const PRIZE_COLLECTION_OFFICES: PrizeOffice[] = [
   {
     id: "london-office",
-    officeLabel: "Office 01 · Southern & Midlands Hub",
+    officeLabel: "Office 01",
     city: "London",
     name: "London Central Reception Office",
-    address: "24 Bloomsbury Civic Row, London, WC1A 2RL",
+    address: "Unit 12, 100 Business Park Road, London, SW1A 1AA",
     hours: "Monday – Friday, 09:30 – 16:30 GMT (By Appointment)",
     email: "support@helpinghand.site",
     accessibility:
@@ -497,16 +497,15 @@ export const PRIZE_COLLECTION_OFFICES: PrizeOffice[] = [
   },
   {
     id: "manchester-office",
-    officeLabel: "Office 02 · Northern & Scotland Hub",
-    city: "Manchester",
-    name: "Manchester Northern Regional Office",
-    address: "14 St. Peter’s Heritage Walk, Manchester, M2 3AB",
-    hours: "Monday – Friday, 09:30 – 16:30 GMT (By Appointment)",
+    officeLabel: "Office 02",
+    city: "London",
+    name: "London Northern Regional Office",
+    address: "Unit 12, 100 Business Park Road, London, SW1A 1AA",    hours: "Monday – Friday, 09:30 – 16:30 GMT (By Appointment)",
     email: "support@helpinghand.site",
     accessibility:
       "Level civic courtyard entry, lift access, hearing loop at reception, and accessible parking bay.",
     summary:
-      "Our Manchester regional office supports confirmed recipients across Northern England, Wales, and Scotland with convenient local prize reception.",
+      "Our London northern regional office supports confirmed recipients across Northern England, Wales, and Scotland with convenient local prize reception.",
     handoverDetails: [
       "Bring your official written winner confirmation and standard photo identification for straightforward identity matching.",
       "Receive formal prize documentation and fee-free disbursement confirmation from our regional coordination team.",
